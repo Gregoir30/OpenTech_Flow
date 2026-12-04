@@ -157,7 +157,7 @@ export const EXPERIENCE = [
     start: '2021',
     title: 'Développeur web et mobile indépendant',
     org: 'OpenTech Flow, Lomé',
-    text: "Sites et applications pour des organisations de Lomé (INNOVE CORP, ETTIAM, Business Connect), applications Flutter, sécurisation de serveurs et maintenance informatique.",
+    text: "Sites et applications pour des organisations de Lomé (INNOVE CORP, ETTIAM, Business Connect, TopClean), applications Flutter, sécurisation de serveurs et maintenance informatique.",
   },
   {
     period: 'Septembre 2022 à avril 2026',
@@ -181,10 +181,11 @@ export const EXPERIENCE = [
  */
 export const EDUCATION = [
   {
-    kind: 'Licence terminée',
+    kind: 'Diplôme',
     period: '2023 à 2026',
     title: 'Licence en sciences informatiques, option sécurité informatique',
     org: 'Lucas University College, Lomé',
+    text: 'Diplôme obtenu en 2026.',
   },
   {
     kind: 'Formation certifiante',
@@ -310,6 +311,32 @@ export const PROJECTS: Project[] = [
     image: 'business-connect.png',
     imageAlt: "Page d'accueil du portail Business Connect",
     liveUrl: 'https://business-connect.pro',
+    featured: true,
+  },
+  {
+    slug: 'topclean',
+    category: 'client',
+    type: 'Site vitrine et demandes de devis',
+    title: 'TopClean',
+    client: 'TopClean Togo, entreprise de nettoyage professionnel',
+    summary: "Site d'une entreprise de nettoyage de Lomé, conçu pour présenter ses prestations et recevoir des demandes de devis.",
+    context:
+      "TopClean Togo propose le nettoyage de bureaux et de logements, la désinfection, l'entretien d'espaces verts et des services complémentaires, à Lomé.",
+    problem:
+      "L'entreprise devait présenter une offre variée à des entreprises comme à des particuliers, être trouvée sur Google à Lomé et recevoir des demandes de devis en ligne.",
+    solution:
+      "Site Laravel organisé par prestation, avec un formulaire de devis traité côté serveur, un référencement local complet et le suivi des prises de contact.",
+    features: [
+      'pages et menus par prestation',
+      'formulaire de demande de devis traité côté serveur',
+      'données structurées pour Google (entreprise locale, service de nettoyage, organisation)',
+      'balises Open Graph, plan du site et pages légales',
+      'mesure des conversions via Google Tag Manager',
+    ],
+    stack: ['Laravel', 'Livewire', 'Bootstrap', 'Google Tag Manager'],
+    image: 'topclean.png',
+    imageAlt: "Page d'accueil du site TopClean",
+    liveUrl: 'https://topclean-service.com',
     featured: true,
   },
   {

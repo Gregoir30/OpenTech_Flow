@@ -5,6 +5,7 @@ import { initFilters } from './filters';
 import { initEstimator } from './estimator';
 import { initContact } from './contact';
 import { initConsole } from './console';
+import { initHeroVideo } from './heroVideo';
 import { track } from './utils';
 
 initTheme();
@@ -14,6 +15,7 @@ initFilters();
 initEstimator();
 initContact();
 initConsole();
+initHeroVideo();
 
 // Suivi générique des clics sur les éléments marqués data-track
 document.addEventListener('click', (e) => {

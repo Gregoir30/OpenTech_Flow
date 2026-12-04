@@ -2,27 +2,30 @@
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import portrait from '../../assets/profile.jpg';
-import { CLIENT_PROJECTS, CONTACT } from '../../data/site';
+import { CLIENT_PROJECTS } from '../../data/site';
+import { withBase } from '../../utils/urls';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
+  <!-- Vidéo décorative : muette, sans lecture automatique si l'utilisateur réduit les animations, avec bouton pause (WCAG 2.2.2) -->
+  <div class="hero__media" aria-hidden="true">
+    <video class="hero__video" muted loop playsinline preload="metadata" data-hero-video>
+      <source src={withBase('asset/video/hero.mp4')} type="video/mp4" />
+    </video>
+  </div>
+  <button type="button" class="hero__toggle" data-hero-toggle hidden aria-label="Mettre en pause la vidéo d'arrière-plan">
+    <span data-icon-pause><Icon name="pause" size={16} /></span>
+    <span data-icon-play hidden><Icon name="play" size={16} /></span>
+  </button>
   <div class="container hero__grid">
     <div class="hero__copy">
       <p class="eyebrow">OpenTech Flow · Lomé, Togo</p>
-      <h1 id="hero-title">Des solutions numériques fiables pour faire avancer votre organisation.</h1>
-      <p class="lead">
-        Sites web professionnels, applications métier et mobiles, sécurisation des systèmes :
-        je conçois et développe des outils utiles, rapides et protégés, adaptés au marché togolais.
-      </p>
+      <h1 id="hero-title">Des solutions numériques fiables pour votre organisation.</h1>
+      <p class="lead">Sites web, applications métier et mobiles, sécurité des systèmes.</p>
       <div class="hero__actions">
         <a class="btn btn-primary" href="#contact" data-track="cta_hero_devis">Demander un devis gratuit <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-secondary" href="#realisations" data-track="cta_hero_realisations">Voir les réalisations</a>
       </div>
-      <ul class="hero__facts" aria-label="Engagements">
-        <li><Icon name="clock" size={18} /> Réponse {CONTACT.responseTime}</li>
-        <li><Icon name="file" size={18} /> Devis détaillé et gratuit</li>
-        <li><Icon name="shield" size={18} /> Sécurité intégrée dès la conception</li>
-      </ul>
     </div>
 
     <figure class="hero__visual">
@@ -39,7 +42,6 @@ import { CLIENT_PROJECTS, CONTACT } from '../../data/site';
       <figcaption class="hero__card">
         <strong>Grégoir SABA</strong>
         <span>Fondateur, développeur web et mobile</span>
-        <span class="hero__card-tags"><span class="tag">Laravel</span><span class="tag">Next.js</span><span class="tag">Flutter</span><span class="tag">Linux</span></span>
       </figcaption>
     </figure>
   </div>
@@ -55,15 +57,27 @@ import { CLIENT_PROJECTS, CONTACT } from '../../data/site';
 </section>
 
 <style>
-  .hero { padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--space-7); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--space-7); }
+  .hero__media { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .hero__video { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; filter: saturate(0.9); }
+  /* Voile pour garantir le contraste du texte, dans les deux thèmes */
+  .hero__media::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 45%, color-mix(in srgb, var(--bg) 35%, transparent) 100%),
+      linear-gradient(0deg, var(--bg) 0%, transparent 30%);
+  }
+  .hero__toggle {
+    position: absolute; right: clamp(1rem, 3vw, 2rem); top: clamp(1rem, 3vw, 1.5rem); z-index: 1;
+    display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--text); cursor: pointer;
+  }
+  .hero__toggle:hover { background: var(--bg); }
+  .hero__toggle[hidden], .hero__toggle [hidden] { display: none; }
   .hero__grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
   .hero__copy > * + * { margin-top: var(--space-5); }
   .hero__copy h1 { max-width: 16ch; }
   .hero__copy .lead { max-width: 58ch; }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-2); }
-  .hero__facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); color: var(--text-2); font-size: var(--fs-sm); }
-  .hero__facts li { display: inline-flex; gap: 8px; align-items: center; }
-  .hero__facts :global(svg) { color: var(--brand-text); }
 
   .hero__visual { margin: 0; position: relative; justify-self: center; width: min(100%, 420px); }
   .hero__visual :global(.hero__photo) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); background: var(--surface-2); }
@@ -73,7 +87,6 @@ import { CLIENT_PROJECTS, CONTACT } from '../../data/site';
     border: 1px solid var(--border); box-shadow: var(--shadow); font-size: var(--fs-sm); color: var(--text-2); max-width: 300px;
   }
   .hero__card strong { color: var(--text); font-size: var(--fs-md); }
-  .hero__card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-2); }
 
   .clients { margin-top: clamp(3.5rem, 2rem + 4vw, 5.5rem); padding-top: var(--space-6); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-7); }
   .clients__label { font-size: var(--fs-sm); color: var(--text-3); }

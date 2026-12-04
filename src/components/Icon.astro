@@ -6,7 +6,7 @@
 import {
   Globe, Smartphone, ShieldCheck, Network, Server, ArrowRight, Check, Clock, Moon, Sun, Menu, X,
   Mail, Phone, MapPin, ExternalLink, Copy, ArrowUp, Terminal, Users, Lock, FileText, Download,
-  ChevronDown, Calculator, BadgeCheck, Briefcase, GraduationCap, LayoutDashboard, Search, MessageCircle,
+  ChevronDown, Calculator, BadgeCheck, Briefcase, GraduationCap, LayoutDashboard, Search, MessageCircle, Pause, Play,
 } from 'lucide-static';
 
 const brands: Record<string, string> = {
@@ -21,7 +21,7 @@ const map: Record<string, string> = {
   mail: Mail, phone: Phone, 'map-pin': MapPin, external: ExternalLink, copy: Copy, 'arrow-up': ArrowUp,
   terminal: Terminal, users: Users, lock: Lock, file: FileText, download: Download, 'chevron-down': ChevronDown,
   calculator: Calculator, badge: BadgeCheck, briefcase: Briefcase, graduation: GraduationCap,
-  dashboard: LayoutDashboard, search: Search, message: MessageCircle, ...brands,
+  dashboard: LayoutDashboard, search: Search, message: MessageCircle, pause: Pause, play: Play, ...brands,
 };
 
 interface Props { name: string; size?: number; label?: string; class?: string }

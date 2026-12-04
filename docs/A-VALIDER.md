@@ -8,7 +8,9 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | --- | --- | --- |
 | Adresse email `contact@gregoirservices.tg` | Affichée partout, non testée | Vérifier qu'elle reçoit les messages |
 | Activité indépendante « depuis 2021 » | Reprise de l'ancien site | Confirmer l'année |
-| Licence en sciences informatiques, option sécurité informatique | Terminée (confirmé par Grégoir). Années « 2023 à 2026 » déduites de l'attestation de 2e année (septembre 2024) | Confirmer les années ; ajouter le diplôme ou l'attestation de réussite aux pièces justificatives |
+| Licence en sciences informatiques, option sécurité informatique | Obtenue en 2026 (confirmé par Grégoir) ; année de début 2023 déduite de l'attestation de 2e année (septembre 2024) | Confirmer l'année de début |
+| Vidéo d'arrière-plan du hero (`public/asset/video/hero.mp4`) | Fichier identique à la démo « kingfisher-hero » de thinkingods.com ; licence inconnue. Réintégrée à la demande de Grégoir | Vérifier les droits d'utilisation ou la remplacer par une vidéo libre de droits ou personnelle |
+| TopClean : description et technologies | Établies à partir du site public (Laravel, Livewire, Bootstrap, Google Tag Manager, formulaire de devis) | Confirmer le rôle de Grégoir et les technologies |
 | Niveaux de compétence | Repris de l'ancien site, sans pourcentage | Ajuster si nécessaire |
 | INNOVE CORP : technologies | Ancien site : React, Tailwind, Netlify ; affiché : Laravel, Blade, Livewire | Confirmer |
 | ETTIAM : technologies | Ancien site : HTML, CSS, JavaScript ; affiché : PHP, Bootstrap 5 | Confirmer |
