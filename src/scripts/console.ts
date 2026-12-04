@@ -7,7 +7,7 @@ const RESPONSES: Record<string, string[]> = {
   whoami: ['Grégoir SABA, fondateur d’OpenTech Flow', 'Développeur web et mobile, sécurité informatique', 'Lomé, Togo (UTC+0)'],
   services: ['1. Développement web et applications métier', '2. Développement mobile (Flutter)', '3. Cybersécurité et audit applicatif', '4. Réseaux et infrastructures', '5. Administration système et serveurs'],
   stack: ['Web     : Laravel, PHP, React, Next.js, MySQL', 'Mobile  : Flutter, Dart, Firebase', 'Système : Linux, Nginx, Docker', 'Sécurité: méthode OWASP, Burp Suite, Nmap, Wireshark'],
-  projets: ['INNOVE CORP      https://innove-corp.com', 'ETTIAM           https://ettiam.net', 'Business Connect https://business-connect.pro', 'TopClean         https://topclean-service.com', 'Ahoeflix         location de films, paiement Mobile Money'],
+  projets: ['INNOVE CORP      https://innove-corp.com', 'ETTIAM           https://ettiam.net', 'Business Connect https://business-connect.pro', 'TopClean         https://topclean-service.com', 'Ahoeflix         https://ahoeflix.com'],
   contact: ['Téléphone : +228 90 41 61 17', 'Email     : contact@gregoirservices.tg', 'WhatsApp  : https://wa.me/22890416117'],
 };
 const ALIASES: Record<string, string> = { projects: 'projets', skills: 'stack', aide: 'help', '?': 'help' };

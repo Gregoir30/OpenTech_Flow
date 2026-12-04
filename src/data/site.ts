@@ -354,8 +354,8 @@ export const PROJECTS: Project[] = [
     architecture:
       "Front web Next.js et application Flutter consommant une API Laravel ; paiement externe FedaPay ; hébergement sur serveur privé virtuel (Nginx, PM2).",
     image: 'ahoeflix.png',
-    imageAlt: 'Visuel de présentation du projet Ahoeflix',
-    imageIsIllustration: true,
+    imageAlt: "Page d'accueil du site Ahoeflix",
+    liveUrl: 'https://ahoeflix.com',
     featured: true,
   },
   {
