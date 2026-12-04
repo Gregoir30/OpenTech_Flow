@@ -181,8 +181,8 @@ export const EXPERIENCE = [
  */
 export const EDUCATION = [
   {
-    kind: 'Diplôme en préparation',
-    period: 'Depuis 2023',
+    kind: 'Licence terminée',
+    period: '2023 à 2026',
     title: 'Licence en sciences informatiques, option sécurité informatique',
     org: 'Lucas University College, Lomé',
   },
