@@ -8,8 +8,7 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | --- | --- | --- |
 | Adresse email `contact@gregoirservices.tg` | Affichée partout, non testée | Vérifier qu'elle reçoit les messages |
 | Activité indépendante « depuis 2021 » | Reprise de l'ancien site | Confirmer l'année |
-| Licence professionnelle | Ancien site : « 2022 à aujourd'hui » ; affichée « En cours » | Indiquer l'année de début et l'année d'obtention prévue |
-| Certification D-Clic (OIF) | Ancien site : « Certifié OIF » et « 2026 (en cours) » ; affichée « en cours » | Indiquer le statut exact |
+| Licence en sciences informatiques, option sécurité informatique | L'attestation de Lucas University College (septembre 2024) indique une 2e année en 2024-2025 ; affichée « Diplôme en préparation, depuis 2023 » | Confirmer l'année de début et indiquer si la licence est obtenue (et en quelle année) |
 | Niveaux de compétence | Repris de l'ancien site, sans pourcentage | Ajuster si nécessaire |
 | INNOVE CORP : technologies | Ancien site : React, Tailwind, Netlify ; affiché : Laravel, Blade, Livewire | Confirmer |
 | ETTIAM : technologies | Ancien site : HTML, CSS, JavaScript ; affiché : PHP, Bootstrap 5 | Confirmer |

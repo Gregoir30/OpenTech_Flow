@@ -46,9 +46,10 @@ import { CONTACT, EXPERIENCE, EDUCATION, SKILLS, TOOLS } from '../../data/site';
           <ol class="timeline">
             {EDUCATION.map((e) => (
               <li>
-                <p class="timeline__period">{e.period}</p>
+                <p class="timeline__period">{e.period} <span class="timeline__kind">{e.kind}</span></p>
                 <p class="timeline__title">{e.title}</p>
                 <p class="timeline__org">{e.org}</p>
+                {e.text && <p class="timeline__text">{e.text}</p>}
               </li>
             ))}
           </ol>
@@ -90,6 +91,7 @@ import { CONTACT, EXPERIENCE, EDUCATION, SKILLS, TOOLS } from '../../data/site';
   .timeline li { position: relative; }
   .timeline li::before { content: ''; position: absolute; left: calc(-1 * var(--space-5) - 7px); top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--brand); }
   .timeline__period { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--brand-text); }
+  .timeline__kind { display: inline-block; margin-left: var(--space-2); padding: 0 0.5em; border: 1px solid var(--border); border-radius: 999px; font-family: var(--font-sans); color: var(--text-2); }
   .timeline__title { font-weight: 700; }
   .timeline__org { font-size: var(--fs-sm); color: var(--text-3); }
   .timeline__text { font-size: var(--fs-sm); color: var(--text-2); margin-top: var(--space-1); }

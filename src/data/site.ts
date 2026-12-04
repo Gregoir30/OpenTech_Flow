@@ -162,16 +162,50 @@ export const EXPERIENCE = [
   {
     period: 'Septembre 2022 à avril 2026',
     start: '2022-09',
-    title: 'Formateur en informatique',
-    org: 'CSB EMGE, Vakpossito (Lomé)',
+    title: "Enseignant d'informatique",
+    org: 'Complexe scolaire bilingue E.M.G.E, Vakpossito (Lomé)',
     text: "Enseignement de l'informatique aux élèves du primaire et du collège.",
+  },
+  {
+    period: 'Mai à septembre 2025',
+    start: '2025-05',
+    title: 'Stagiaire développeur web',
+    org: 'Darollo Technologies Corporation (DTC), Lomé',
+    text: "Développement d'une application web au département informatique, de la conception des interfaces à l'intégration des principales fonctionnalités et aux tests techniques.",
   },
 ];
 
+/**
+ * Établi d'après les attestations (voir docs/A-VALIDER.md).
+ * `kind` distingue diplôme, formation certifiante, certificat et formation pratique.
+ */
 export const EDUCATION = [
-  { period: 'En cours', title: 'Licence professionnelle, sécurité informatique', org: 'Lucas University College, Lomé' },
-  { period: '2026, en cours', title: 'Certification développement web et mobile', org: 'Programme D-Clic (OIF)' },
-  { period: '2022', title: 'Technicien en maintenance informatique et réseaux', org: 'IFAID, Lomé' },
+  {
+    kind: 'Diplôme en préparation',
+    period: 'Depuis 2023',
+    title: 'Licence en sciences informatiques, option sécurité informatique',
+    org: 'Lucas University College, Lomé',
+  },
+  {
+    kind: 'Formation certifiante',
+    period: 'Novembre 2025 à mars 2026',
+    title: 'Développement web et mobile',
+    org: "Programme D-CLIC de l'OIF, avec le CUBE et l'ISMB, Lomé",
+    text: "Formation validée : attestation de réussite (OIF et CUBE) et certificat d'aptitude (ISMB).",
+  },
+  {
+    kind: 'Certificat',
+    period: 'Mars 2023',
+    title: 'Fondamentaux du marketing numérique',
+    org: 'Google Ateliers Numériques',
+  },
+  {
+    kind: 'Formation pratique',
+    period: '2022',
+    title: 'Maintenance et réseau informatique',
+    org: 'IFAID, Lomé',
+    text: 'Formation de neuf mois, validée avec la mention Très bien.',
+  },
 ];
 
 /* ─── Réalisations ───────────────────────────────────────── */
