@@ -59,14 +59,20 @@ import { CONTACT, EXPERIENCE, EDUCATION, SKILLS, TOOLS } from '../../data/site';
 
     <div class="skills" id="competences">
       <h3 class="skills__title">Compétences techniques</h3>
-      <p class="muted small">Niveaux déclarés : Confirmé (utilisé en production), Avancé, Opérationnel (projets livrés), Intermédiaire.</p>
+      <p class="muted small">Niveaux déclarés : Confirmé (utilisé en production), Avancé, Opérationnel (projets livrés), Intermédiaire. Valeurs sur 100 : auto-évaluation.</p>
       <div class="skills__grid">
         {SKILLS.map((g) => (
           <div class="skills__group">
             <h4>{g.group}</h4>
             <dl>
               {g.items.map((s) => (
-                <div class="skill"><dt>{s.name}</dt><dd>{s.level}</dd></div>
+                <div class="skill">
+                  <dt>{s.name}</dt>
+                  <dd>{s.level} <span class="skill__value">{s.value}&nbsp;%</span></dd>
+                  <dd class="skill__bar" aria-hidden="true">
+                    <svg width="100%" height="6" preserveAspectRatio="none"><rect class="skill__track" width="100%" height="6" rx="3" /><rect class="skill__fill" width={`${s.value}%`} height="6" rx="3" /></svg>
+                  </dd>
+                </div>
               ))}
             </dl>
           </div>
@@ -101,7 +107,11 @@ import { CONTACT, EXPERIENCE, EDUCATION, SKILLS, TOOLS } from '../../data/site';
   .skills__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-top: var(--space-6); }
   .skills__group h4 { font-size: var(--fs-sm); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: var(--space-3); font-weight: 500; }
   dl { margin: 0; }
-  .skill { display: flex; justify-content: space-between; gap: var(--space-3); padding: 0.625rem 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
+  .skill { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-3); padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
+  .skill__value { margin-left: var(--space-2); color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .skill dd.skill__bar { grid-column: 1 / -1; line-height: 0; }
+  .skill__track { fill: var(--surface-2); }
+  .skill__fill { fill: var(--brand); }
   .skill dt { color: var(--text); }
   .skill dd { margin: 0; color: var(--text-3); white-space: nowrap; }
   .skills__tools { margin-top: var(--space-6); }
