@@ -16,7 +16,9 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
-const pages = walk(DIST).filter((f) => f.endsWith('.html'));
+// Les fichiers de vérification Google Search Console (googleXXXX.html) ne sont pas des pages du site
+const isVerificationFile = (f) => /(^|[\\/])google[0-9a-f]+\.html$/.test(f);
+const pages = walk(DIST).filter((f) => f.endsWith('.html') && !isVerificationFile(f));
 const ids = new Map(pages.map((f) => [f, new Set([...readFileSync(f, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
 
 const resolve = (url) => {
