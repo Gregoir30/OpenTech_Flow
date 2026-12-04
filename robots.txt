@@ -1,7 +1,0 @@
-# robots.txt : OpenTech Flow, Grégoir SABA
-# Tous les moteurs de recherche et assistants IA sont autorisés à explorer le site.
-
-User-agent: *
-Allow: /
-
-Sitemap: https://gregoir30.github.io/OpenTech_Flow/sitemap.xml

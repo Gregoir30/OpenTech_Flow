@@ -1,0 +1,89 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import portrait from '../../assets/profile.jpg';
+import { CLIENT_PROJECTS, CONTACT } from '../../data/site';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">OpenTech Flow · Lomé, Togo</p>
+      <h1 id="hero-title">Des solutions numériques fiables pour faire avancer votre organisation.</h1>
+      <p class="lead">
+        Sites web professionnels, applications métier et mobiles, sécurisation des systèmes :
+        je conçois et développe des outils utiles, rapides et protégés, adaptés au marché togolais.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="#contact" data-track="cta_hero_devis">Demander un devis gratuit <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-secondary" href="#realisations" data-track="cta_hero_realisations">Voir les réalisations</a>
+      </div>
+      <ul class="hero__facts" aria-label="Engagements">
+        <li><Icon name="clock" size={18} /> Réponse {CONTACT.responseTime}</li>
+        <li><Icon name="file" size={18} /> Devis détaillé et gratuit</li>
+        <li><Icon name="shield" size={18} /> Sécurité intégrée dès la conception</li>
+      </ul>
+    </div>
+
+    <figure class="hero__visual">
+      <Picture
+        src={portrait}
+        formats={['avif', 'webp']}
+        widths={[320, 480, 640]}
+        sizes="(max-width: 860px) 70vw, 400px"
+        alt="Portrait de Grégoir SABA, fondateur d'OpenTech Flow"
+        loading="eager"
+        fetchpriority="high"
+        class="hero__photo"
+      />
+      <figcaption class="hero__card">
+        <strong>Grégoir SABA</strong>
+        <span>Fondateur, développeur web et mobile</span>
+        <span class="hero__card-tags"><span class="tag">Laravel</span><span class="tag">Next.js</span><span class="tag">Flutter</span><span class="tag">Linux</span></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="container clients" aria-labelledby="clients-title">
+    <p id="clients-title" class="clients__label">Ils ont confié leur site à OpenTech Flow</p>
+    <ul class="clients__list">
+      {CLIENT_PROJECTS.map((p) => (
+        <li><a href={p.liveUrl} target="_blank" rel="noopener" data-track={`client_${p.slug}`}>{p.title}<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(3rem, 2rem + 5vw, 6rem) var(--space-7); }
+  .hero__grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
+  .hero__copy > * + * { margin-top: var(--space-5); }
+  .hero__copy h1 { max-width: 16ch; }
+  .hero__copy .lead { max-width: 58ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); padding-top: var(--space-2); }
+  .hero__facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); color: var(--text-2); font-size: var(--fs-sm); }
+  .hero__facts li { display: inline-flex; gap: 8px; align-items: center; }
+  .hero__facts :global(svg) { color: var(--brand-text); }
+
+  .hero__visual { margin: 0; position: relative; justify-self: center; width: min(100%, 420px); }
+  .hero__visual :global(.hero__photo) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); background: var(--surface-2); }
+  .hero__card {
+    position: absolute; left: -24px; bottom: -24px; display: grid; gap: 2px;
+    padding: var(--space-4) var(--space-5); border-radius: var(--radius); background: var(--bg);
+    border: 1px solid var(--border); box-shadow: var(--shadow); font-size: var(--fs-sm); color: var(--text-2); max-width: 300px;
+  }
+  .hero__card strong { color: var(--text); font-size: var(--fs-md); }
+  .hero__card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-2); }
+
+  .clients { margin-top: clamp(3.5rem, 2rem + 4vw, 5.5rem); padding-top: var(--space-6); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-7); }
+  .clients__label { font-size: var(--fs-sm); color: var(--text-3); }
+  .clients__list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-7); }
+  .clients__list a { color: var(--text); font-weight: 800; font-size: 1.125rem; letter-spacing: 0.01em; text-decoration: none; opacity: 0.8; }
+  .clients__list a:hover { opacity: 1; text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__visual { width: min(80%, 340px); margin-bottom: var(--space-5); }
+    .hero__card { left: auto; right: -12px; }
+  }
+</style>

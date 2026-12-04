@@ -1,11 +1,23 @@
-// Source unique des informations du site : contact, FAQ, réalisations.
-// Toute modification ici se répercute dans les sections ET dans les données structurées (JSON-LD).
+/**
+ * Source unique du contenu du site.
+ *
+ * Toute information affichée (coordonnées, offres, parcours, réalisations, FAQ)
+ * est définie ici, puis réutilisée par les composants ET par les données structurées.
+ * Les points qui restent à confirmer par Grégoir SABA sont listés dans docs/A-VALIDER.md.
+ */
 
-export const SITE_URL = 'https://gregoir30.github.io/OpenTech_Flow/';
+export const SITE = {
+  url: 'https://gregoir30.github.io/OpenTech_Flow/',
+  name: 'OpenTech Flow',
+  owner: 'Grégoir SABA',
+  locale: 'fr',
+  defaultTitle: 'OpenTech Flow · Grégoir SABA | Développement web, mobile et cybersécurité à Lomé',
+  defaultDescription:
+    "OpenTech Flow conçoit des sites web professionnels, des applications métier et mobiles, et sécurise les systèmes d'information des organisations à Lomé, au Togo et à distance.",
+  lastUpdate: '2026-12-04',
+};
 
-export const contact = {
-  name: 'Grégoir SABA',
-  brand: 'OpenTech Flow',
+export const CONTACT = {
   phoneDisplay: '+228 90 41 61 17',
   phone: '+22890416117',
   whatsapp: '22890416117',
@@ -14,232 +26,418 @@ export const contact = {
   city: 'Lomé',
   region: 'Maritime',
   country: 'TG',
+  countryName: 'Togo',
+  geo: { lat: 6.2056, lng: 1.1813 },
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av%C3%A9dji%2C%20Lom%C3%A9%2C%20Togo',
   github: 'https://github.com/Gregoir30',
   linkedin: 'https://www.linkedin.com/in/gregoirsaba/',
+  cv: 'asset/CV_Gregoir_SABA.pdf',
+  responseTime: 'sous 24 h ouvrées',
 };
 
 export const waLink = (text: string) =>
-  `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+  `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 
-export const faqItems = [
+/* ─── Offres ─────────────────────────────────────────────── */
+
+export interface Service {
+  id: 'web' | 'mobile' | 'audit' | 'reseau' | 'serveur';
+  icon: string;
+  title: string;
+  summary: string;
+  deliverables: string[];
+  stack: string[];
+  priceFrom: number | null;
+}
+
+export const SERVICES: Service[] = [
   {
-    question: 'Combien coûte un site web professionnel à Lomé ?',
-    answer:
-      "Un site vitrine professionnel démarre à 150 000 FCFA. Le prix final dépend du nombre de pages, des fonctionnalités (paiement mobile, espace client, multilingue) et du délai souhaité. Le calculateur de cette page donne une première estimation ; le devis définitif est gratuit et vous est remis après un court échange.",
+    id: 'web',
+    icon: 'globe',
+    title: 'Développement web et applications métier',
+    summary:
+      "Sites institutionnels, plateformes et outils de gestion sur mesure, conçus pour être rapides, référencés et simples à administrer.",
+    deliverables: ['site vitrine ou institutionnel', 'application de gestion et back-office', 'paiement Flooz et T-Money', 'référencement local'],
+    stack: ['Laravel', 'React', 'Next.js', 'MySQL'],
+    priceFrom: 150000,
   },
   {
-    question: 'Quels sont vos délais de réalisation ?',
-    answer:
-      "Comptez en moyenne 7 à 10 jours ouvrés pour un site vitrine, 2 à 4 semaines pour une application mobile Flutter standard et 1 semaine pour un audit de sécurité. Un calendrier précis, avec des étapes de validation, est fixé dans le devis.",
+    id: 'mobile',
+    icon: 'smartphone',
+    title: 'Développement mobile',
+    summary:
+      'Applications Android et iOS développées avec Flutter, reliées à votre back-office et aux moyens de paiement locaux.',
+    deliverables: ['application Android et iOS', 'authentification et rôles', 'notifications', 'publication sur les stores'],
+    stack: ['Flutter', 'Dart', 'Firebase'],
+    priceFrom: 250000,
   },
   {
-    question: 'Comment intégrez-vous les paiements Flooz et T-Money ?',
-    answer:
-      "J'intègre les passerelles de paiement locales (FedaPay, PayGate, CinetPay) pour encaisser Flooz, T-Money, Orange Money ou carte bancaire directement sur votre site ou votre application, avec une confirmation automatique et sécurisée de chaque transaction.",
+    id: 'audit',
+    icon: 'shield',
+    title: 'Cybersécurité et audit applicatif',
+    summary:
+      "Évaluation de la sécurité de vos applications web selon les recommandations OWASP, avec un rapport de corrections priorisées.",
+    deliverables: ['cadrage du périmètre', 'tests OWASP Top 10', 'rapport classé par gravité', 'accompagnement aux corrections'],
+    stack: ['OWASP', 'Burp Suite', 'Nmap'],
+    priceFrom: 180000,
   },
   {
-    question: 'Comment se déroule un audit de sécurité ?',
-    answer:
-      "L'audit commence par la définition du périmètre avec vous. Je teste ensuite votre site ou votre réseau selon les recommandations OWASP, puis je vous remets un rapport clair : failles classées par gravité et corrections à appliquer en priorité.",
+    id: 'reseau',
+    icon: 'network',
+    title: 'Réseaux et infrastructures',
+    summary:
+      "Conception, installation et sécurisation de réseaux d'entreprise : câblage, Wi-Fi, pare-feu, VPN et segmentation.",
+    deliverables: ["plan d'adressage", 'configuration des équipements', 'pare-feu et VPN', 'documentation du réseau'],
+    stack: ['Cisco', 'pfSense', 'VLAN', 'VPN'],
+    priceFrom: 120000,
   },
   {
-    question: 'Travaillez-vous à distance ?',
-    answer:
-      "Oui. Je suis basé à Lomé et j'accompagne aussi des clients à distance. Les échanges se font par WhatsApp, appel vidéo ou email, avec un point d'avancement à chaque étape du projet.",
-  },
-  {
-    question: 'Que se passe-t-il après la livraison ?',
-    answer:
-      "Chaque projet bénéficie de 30 jours de correction gratuite des bugs. Vous pouvez ensuite choisir un forfait de maintenance mensuel : mises à jour de sécurité, sauvegardes et suivi du serveur.",
+    id: 'serveur',
+    icon: 'server',
+    title: 'Administration système et serveurs',
+    summary:
+      'Déploiement, durcissement et maintenance de serveurs Linux pour héberger vos applications de façon stable et protégée.',
+    deliverables: ['déploiement Nginx', 'durcissement (UFW, Fail2Ban, SSH)', 'certificats SSL', 'sauvegardes et supervision'],
+    stack: ['Debian', 'Ubuntu', 'Nginx', 'Docker'],
+    priceFrom: 120000,
   },
 ];
 
-export type ProjectCategory = 'web' | 'mobile' | 'network' | 'misc';
+export const formatFCFA = (n: number) => `${n.toLocaleString('fr-FR').replace(/ /g, ' ')} FCFA`;
+
+/* ─── Méthode ────────────────────────────────────────────── */
+
+export const PROCESS = [
+  { title: 'Cadrage', text: "Échange sur vos objectifs, vos utilisateurs, vos contraintes et votre budget." },
+  { title: 'Spécifications', text: 'Rédaction du périmètre fonctionnel et du devis détaillé, validés avec vous.' },
+  { title: 'Conception', text: "Architecture technique et maquettes de l'interface, soumises à votre accord." },
+  { title: 'Développement', text: 'Réalisation par étapes, avec des versions de démonstration régulières.' },
+  { title: 'Tests', text: 'Vérification fonctionnelle, responsive, accessibilité et sécurité avant mise en ligne.' },
+  { title: 'Livraison', text: 'Mise en production, prise en main et documentation remise.' },
+  { title: 'Maintenance', text: '30 jours de correction incluse, puis maintenance mensuelle possible.' },
+];
+
+/* ─── Compétences (niveaux déclarés par Grégoir SABA) ───── */
+
+export const SKILLS = [
+  {
+    group: 'Développement web et applications métier',
+    items: [
+      { name: 'PHP et Laravel', level: 'Confirmé' },
+      { name: 'Bases de données (MySQL, PostgreSQL)', level: 'Confirmé' },
+      { name: 'HTML, CSS et Tailwind CSS', level: 'Avancé' },
+      { name: 'JavaScript (Node.js, React, Next.js)', level: 'Opérationnel' },
+      { name: 'Python (scripts et automatisation)', level: 'Pratique régulière' },
+    ],
+  },
+  {
+    group: 'Mobile',
+    items: [
+      { name: 'Flutter et Dart', level: 'Confirmé' },
+      { name: 'Firebase (Auth, Firestore, Storage)', level: 'Opérationnel' },
+    ],
+  },
+  {
+    group: 'Sécurité, systèmes et réseaux',
+    items: [
+      { name: 'Administration Linux (Debian, Ubuntu)', level: 'Opérationnel' },
+      { name: 'Sécurité applicative et méthode OWASP', level: 'Opérationnel' },
+      { name: "Réseaux d'entreprise (VPN, VLAN, Cisco)", level: 'Intermédiaire' },
+    ],
+  },
+];
+
+export const TOOLS = ['Git et GitHub', 'GitHub Actions', 'Docker', 'Nginx', 'Wireshark', 'Burp Suite', 'Nmap', 'pfSense', 'Figma'];
+
+/* ─── Parcours ───────────────────────────────────────────── */
+
+export const EXPERIENCE = [
+  {
+    period: '2021 à aujourd’hui',
+    start: '2021',
+    title: 'Développeur web et mobile indépendant',
+    org: 'OpenTech Flow, Lomé',
+    text: "Sites et applications pour des organisations de Lomé (INNOVE CORP, ETTIAM, Business Connect), applications Flutter, sécurisation de serveurs et maintenance informatique.",
+  },
+  {
+    period: 'Septembre 2022 à avril 2026',
+    start: '2022-09',
+    title: 'Formateur en informatique',
+    org: 'CSB EMGE, Vakpossito (Lomé)',
+    text: "Enseignement de l'informatique aux élèves du primaire et du collège.",
+  },
+];
+
+export const EDUCATION = [
+  { period: 'En cours', title: 'Licence professionnelle, sécurité informatique', org: 'Lucas University College, Lomé' },
+  { period: '2026, en cours', title: 'Certification développement web et mobile', org: 'Programme D-Clic (OIF)' },
+  { period: '2022', title: 'Technicien en maintenance informatique et réseaux', org: 'IFAID, Lomé' },
+];
+
+/* ─── Réalisations ───────────────────────────────────────── */
+
+export type ProjectCategory = 'client' | 'produit' | 'securite' | 'personnel';
 
 export interface Project {
   slug: string;
   category: ProjectCategory;
-  categoryLabel: string;
+  type: string;
   title: string;
   client?: string;
-  description: string;
-  image: string;
-  alt: string;
-  externalLink?: string;
-  tags: string[];
-  /** Étude de cas : affichée dans la fenêtre de détail */
-  need: string;
+  year?: string;
+  summary: string;
+  context: string;
+  problem: string;
   solution: string;
-  result: string;
+  features: string[];
+  stack: string[];
+  architecture?: string;
+  /** Uniquement des résultats constatés ; laisser vide sinon */
+  results?: string[];
+  image: string;
+  imageAlt: string;
+  imageIsIllustration?: boolean;
+  liveUrl?: string;
+  repoUrl?: string;
+  featured?: boolean;
 }
 
-export const projects: Project[] = [
+export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  client: 'Projets clients',
+  produit: 'Produits',
+  securite: 'Sécurité et réseau',
+  personnel: 'Projets personnels',
+};
+
+export const PROJECTS: Project[] = [
   {
     slug: 'innove-corp',
-    category: 'web',
-    categoryLabel: 'Site professionnel · Client',
+    category: 'client',
+    type: 'Site institutionnel',
     title: 'INNOVE CORP',
-    client: "INNOVE CORP, bureau d'études BTP (Lomé)",
-    description: "Site d'un bureau d'études BTP, optimisé pour être trouvé sur Google à Lomé.",
-    image: 'asset/img/portfolio/innove-corp.png',
-    alt: "Site web d'INNOVE CORP, bureau d'études BTP à Lomé",
-    externalLink: 'https://innove-corp.com',
-    tags: ['Laravel', 'Livewire', 'SEO local', 'Google Tag Manager'],
-    need: "Présenter les services du bureau d'études et recevoir des demandes de devis de clients locaux.",
+    client: "INNOVE CORP, bureau d'études techniques BTP",
+    summary: "Site d'un bureau d'études BTP de Lomé, conçu pour générer des demandes de devis locales.",
+    context:
+      "INNOVE CORP est un bureau d'études techniques du secteur du bâtiment et des travaux publics, basé à Lomé.",
+    problem:
+      "L'entreprise devait présenter ses prestations, être trouvée par des clients locaux sur Google et mesurer les prises de contact issues du site.",
     solution:
-      "Site Laravel avec formulaire de devis, référencement local (données structurées, fiche Google, pages géolocalisées) et suivi des appels, des clics WhatsApp et des demandes.",
-    result: "Un site en ligne qui mesure chaque prise de contact et renforce la visibilité locale de l'entreprise.",
+      "Site développé avec Laravel, formulaire de demande de devis, référencement local complet et mesure des conversions.",
+    features: [
+      'formulaire de demande de devis',
+      'données structurées pour Google (entreprise locale, coordonnées, zone d’intervention)',
+      'balises Open Graph et URL canonique',
+      'suivi des appels, des clics WhatsApp, des itinéraires et des devis via Google Tag Manager',
+    ],
+    stack: ['Laravel', 'Blade', 'Livewire', 'Google Tag Manager'],
+    architecture: 'Application Laravel (rendu serveur Blade) avec composant Livewire pour le formulaire de devis.',
+    image: 'innove-corp.png',
+    imageAlt: "Page d'accueil du site INNOVE CORP",
+    liveUrl: 'https://innove-corp.com',
+    featured: true,
   },
   {
     slug: 'ettiam',
-    category: 'web',
-    categoryLabel: 'Site professionnel · Client',
+    category: 'client',
+    type: 'Site institutionnel',
     title: 'ETTIAM',
-    client: "ETTIAM, entreprise de BTP et de chaudronnerie (Lomé)",
-    description: "Site institutionnel d'une entreprise de BTP, avec une page dédiée à son atelier métal.",
-    image: 'asset/img/portfolio/ettiam.png',
-    alt: "Site web institutionnel d'ETTIAM, entreprise de BTP à Lomé",
-    externalLink: 'https://ettiam.net',
-    tags: ['PHP', 'Bootstrap 5', 'SEO', 'Responsive'],
-    need: "Valoriser les activités BTP, la location de matériel et l'atelier de chaudronnerie auprès des entreprises et institutions.",
+    client: 'ETTIAM, entreprise de BTP et de maintenance',
+    summary: "Site institutionnel d'une entreprise de BTP, avec une page dédiée à son atelier de chaudronnerie.",
+    context:
+      "ETTIAM intervient dans le bâtiment, le génie civil, l'hydraulique, les voiries et réseaux divers, la location de matériel et la chaudronnerie.",
+    problem:
+      "Ses nombreux domaines d'activité devaient être présentés clairement aux entreprises et aux institutions, références à l'appui.",
     solution:
-      "Site responsive en PHP et Bootstrap, pages par activité, galerie des réalisations par année et référencement optimisé.",
-    result: "Une vitrine claire qui présente des références concrètes (STM, CHU Campus) aux futurs clients.",
+      "Site responsive organisé par activité, avec une galerie des réalisations classée par année et un référencement optimisé.",
+    features: [
+      "pages par domaine d'activité",
+      'page dédiée à l’atelier métal (découpe, pliage, roulage, fabrication)',
+      'réalisations classées par année',
+      'optimisation du référencement',
+    ],
+    stack: ['PHP', 'Bootstrap 5', 'JavaScript'],
+    image: 'ettiam.png',
+    imageAlt: "Page d'accueil du site ETTIAM",
+    liveUrl: 'https://ettiam.net',
+    featured: true,
   },
   {
     slug: 'business-connect',
-    category: 'web',
-    categoryLabel: 'Plateforme B2B · Client',
+    category: 'client',
+    type: 'Plateforme B2B',
     title: 'Business Connect',
     client: 'Business Connect',
-    description: "Portail B2B qui facilite l'importation de marchandises de la Chine vers le Togo.",
-    image: 'asset/img/portfolio/business-connect.png',
-    alt: 'Portail B2B Business Connect entre la Chine et le Togo',
-    externalLink: 'https://business-connect.pro',
-    tags: ['PHP', 'Laravel', 'MySQL'],
-    need: "Mettre en relation importateurs togolais et fournisseurs chinois, et suivre les commandes.",
-    solution: 'Portail web avec présentation des services, demandes en ligne et suivi des commandes.',
-    result: "Une plateforme en ligne qui centralise les demandes d'importation.",
+    summary: "Portail B2B qui facilite l'importation de marchandises de la Chine vers le Togo.",
+    context: 'Business Connect accompagne les importateurs entre la Chine et le Togo.',
+    problem: 'Les demandes des importateurs et le suivi des commandes devaient être centralisés en ligne.',
+    solution: 'Portail web présentant les services, recevant les demandes et permettant le suivi des commandes.',
+    features: ['présentation des services', 'demandes en ligne', 'suivi des commandes'],
+    stack: ['PHP', 'Laravel', 'MySQL'],
+    image: 'business-connect.png',
+    imageAlt: "Page d'accueil du portail Business Connect",
+    liveUrl: 'https://business-connect.pro',
+    featured: true,
   },
   {
     slug: 'ahoeflix',
-    category: 'mobile',
-    categoryLabel: 'Application web et mobile',
+    category: 'produit',
+    type: 'Application web et mobile',
     title: 'Ahoeflix',
-    description: 'Location de films en streaming pour le Togo, avec paiement Flooz, T-Money et Orange Money.',
-    image: 'asset/img/portfolio/ahoeflix.png',
-    alt: "Ahoeflix, plateforme de location de films avec paiement Mobile Money",
-    tags: ['Next.js', 'Flutter', 'Laravel', 'FedaPay'],
-    need: "Permettre au public ouest-africain de louer des films sans carte bancaire.",
+    summary: 'Plateforme de location de films pour le Togo et l’Afrique de l’Ouest, payable par Mobile Money.',
+    context: "En Afrique de l'Ouest, une grande partie du public paie par Mobile Money plutôt que par carte bancaire.",
+    problem: 'Proposer la location de films en ligne avec un paiement adapté aux habitudes locales.',
     solution:
-      "Site Next.js et application Flutter reliés à une API Laravel ; location de 48 heures payée par Mobile Money via FedaPay ; hébergement sur serveur privé virtuel.",
-    result: "Un produit complet, du paiement local au lecteur vidéo, sur le web et sur mobile.",
+      "Site web et application mobile reliés à une API commune ; location de 48 heures payée par Flooz, T-Money ou Orange Money via FedaPay.",
+    features: ['catalogue de films', 'location de 48 heures', 'paiement Mobile Money via FedaPay', 'application mobile Flutter'],
+    stack: ['Next.js', 'Flutter', 'Laravel', 'FedaPay', 'Nginx'],
+    architecture:
+      "Front web Next.js et application Flutter consommant une API Laravel ; paiement externe FedaPay ; hébergement sur serveur privé virtuel (Nginx, PM2).",
+    image: 'ahoeflix.png',
+    imageAlt: 'Visuel de présentation du projet Ahoeflix',
+    imageIsIllustration: true,
+    featured: true,
   },
   {
-    slug: 'e-commerce',
-    category: 'web',
-    categoryLabel: 'Application web',
+    slug: 'boutique-en-ligne',
+    category: 'personnel',
+    type: 'Application web',
     title: 'Boutique en ligne locale',
-    description: 'Site de vente en ligne avec paiement Flooz et T-Money et gestion des stocks.',
-    image: 'asset/img/portfolio/e-commerce.png',
-    alt: 'Boutique en ligne avec paiement Flooz et T-Money',
-    tags: ['Laravel', 'MySQL', 'Mobile Money'],
-    need: 'Vendre en ligne et encaisser les paiements mobiles utilisés au Togo.',
-    solution: 'Catalogue, panier, paiement mobile sécurisé et tableau de gestion des stocks.',
-    result: 'Un parcours d’achat complet, adapté aux habitudes de paiement locales.',
-  },
-  {
-    slug: 'streaming-vod',
-    category: 'web',
-    categoryLabel: 'Projet personnel',
-    title: 'Plateforme de streaming VOD',
-    description: 'Plateforme vidéo avec profils, abonnements et lecteur personnalisé.',
-    image: 'asset/img/portfolio/streaming-vod.png',
-    alt: 'Plateforme de streaming vidéo à la demande',
-    tags: ['React', 'Node.js', 'MongoDB'],
-    need: 'Maîtriser les briques techniques d’une plateforme vidéo à la demande.',
-    solution: 'Gestion des profils, des abonnements et lecteur vidéo personnalisé.',
-    result: 'Une base technique réutilisée ensuite pour Ahoeflix.',
+    summary: 'Site de vente en ligne avec paiement T-Money et Flooz et gestion des stocks.',
+    context: 'Projet de commerce en ligne adapté au marché togolais.',
+    problem: 'Vendre en ligne et encaisser par les paiements mobiles utilisés localement.',
+    solution: 'Catalogue, panier, paiement mobile confirmé par webhooks et gestion des stocks.',
+    features: ['catalogue dynamique', 'panier', 'paiement T-Money et Flooz', 'gestion des stocks'],
+    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    image: 'e-commerce.png',
+    imageAlt: 'Capture de la boutique en ligne',
   },
   {
     slug: 'portail-universitaire',
-    category: 'web',
-    categoryLabel: 'Application métier',
+    category: 'personnel',
+    type: 'Application métier',
     title: 'Portail universitaire',
-    description: 'Intranet pour la gestion des notes, des emplois du temps et des inscriptions.',
-    image: 'asset/img/portfolio/university.png',
-    alt: 'Portail universitaire de gestion des notes',
-    tags: ['PHP', 'MySQL', 'Chart.js'],
-    need: 'Centraliser la vie scolaire : notes, emplois du temps et inscriptions.',
+    summary: 'Intranet pour la consultation des notes, des emplois du temps et des inscriptions.',
+    context: 'Projet de gestion de la vie académique.',
+    problem: 'Centraliser les notes, les emplois du temps et les inscriptions.',
     solution: 'Application web avec espaces étudiant et administration, tableaux de bord et bulletins.',
-    result: 'Moins de papier et des informations disponibles en ligne pour chaque étudiant.',
+    features: ['consultation des notes', 'emplois du temps', 'inscriptions', 'bulletins numériques'],
+    stack: ['PHP', 'MySQL', 'JavaScript', 'Chart.js'],
+    image: 'university.png',
+    imageAlt: 'Capture du portail universitaire',
   },
   {
-    slug: 'hardening-linux',
-    category: 'network',
-    categoryLabel: 'Sécurité serveur',
+    slug: 'streaming-vod',
+    category: 'personnel',
+    type: 'Application web',
+    title: 'Plateforme de vidéo à la demande',
+    summary: 'Plateforme vidéo avec profils utilisateurs, abonnements et lecteur personnalisé.',
+    context: "Projet d'apprentissage autour des plateformes de vidéo à la demande.",
+    problem: "Mettre en œuvre les briques d'une plateforme vidéo : comptes, abonnements, lecture.",
+    solution: 'Gestion des profils et des abonnements, lecteur vidéo personnalisé.',
+    features: ['profils utilisateurs', 'abonnements', 'lecteur vidéo personnalisé'],
+    stack: ['React', 'Node.js', 'MongoDB'],
+    image: 'streaming-vod.png',
+    imageAlt: 'Capture de la plateforme de vidéo à la demande',
+  },
+  {
+    slug: 'securisation-serveur-linux',
+    category: 'securite',
+    type: 'Sécurité serveur',
     title: 'Sécurisation de serveur Linux',
-    description: 'Pare-feu, SSH sécurisé, Fail2Ban et certificats SSL pour une application en ligne.',
-    image: 'asset/img/portfolio/securite.png',
-    alt: 'Sécurisation de serveur Linux avec UFW et Fail2Ban',
-    tags: ['Linux', 'UFW', 'Fail2Ban', 'Nginx'],
-    need: 'Protéger un serveur exposé sur Internet contre les attaques courantes.',
-    solution: 'Pare-feu UFW, accès SSH par clés, Fail2Ban, SSL Let’s Encrypt et configuration Nginx durcie.',
-    result: 'Un serveur moins exposé, avec les tentatives d’intrusion bloquées automatiquement.',
+    summary: 'Durcissement d’un serveur Linux hébergeant une application en ligne.',
+    context: 'Serveur Linux exposé sur Internet.',
+    problem: 'Réduire la surface d’attaque et bloquer les tentatives d’intrusion courantes.',
+    solution: 'Pare-feu UFW, SSH sécurisé, Fail2Ban, certificats SSL et configuration Nginx durcie.',
+    features: ['pare-feu UFW', 'authentification SSH par clés', 'Fail2Ban', 'certificats Let’s Encrypt'],
+    stack: ['Linux', 'UFW', 'Fail2Ban', 'Nginx', 'Docker'],
+    image: 'securite.png',
+    imageAlt: 'Illustration de la sécurisation d’un serveur Linux',
   },
   {
-    slug: 'wireshark',
-    category: 'network',
-    categoryLabel: 'Analyse réseau',
-    title: 'Analyse de trafic Wireshark',
-    description: 'Analyse de paquets pour repérer les protocoles non sécurisés et les intrusions.',
-    image: 'asset/img/portfolio/reseau.png',
-    alt: 'Analyse de trafic réseau avec Wireshark',
-    tags: ['Wireshark', 'TCP/IP'],
-    need: 'Identifier les données qui circulent en clair sur un réseau.',
-    solution: 'Capture et analyse du trafic, repérage des protocoles faibles et des comportements suspects.',
-    result: 'Une liste de corrections concrètes pour sécuriser le réseau.',
+    slug: 'analyse-wireshark',
+    category: 'securite',
+    type: 'Analyse réseau',
+    title: 'Analyse de trafic avec Wireshark',
+    summary: 'Analyse de paquets pour repérer les protocoles non sécurisés et les comportements suspects.',
+    context: 'Étude du trafic d’un réseau local.',
+    problem: 'Identifier les données qui circulent en clair et les tentatives d’usurpation.',
+    solution: 'Capture et analyse du trafic, repérage des protocoles faibles et recommandations.',
+    features: ['capture de trafic', 'détection des protocoles en clair', 'recommandations de sécurisation'],
+    stack: ['Wireshark', 'TCP/IP'],
+    image: 'reseau.png',
+    imageAlt: "Capture d'une analyse de trafic dans Wireshark",
   },
   {
-    slug: 'project-manager',
-    category: 'misc',
-    categoryLabel: 'Projet personnel',
+    slug: 'gestionnaire-de-projets',
+    category: 'personnel',
+    type: 'Application web',
     title: 'Gestionnaire de projets',
-    description: 'Tableau de tâches de type Kanban avec rôles et messagerie.',
-    image: 'asset/img/portfolio/project.png',
-    alt: 'Application de gestion de projets de type Kanban',
-    tags: ['JavaScript', 'Node.js', 'Socket.io'],
-    need: 'Organiser le travail d’une équipe et suivre l’avancement des tâches.',
-    solution: 'Tableau Kanban, attribution des tâches par rôle et messagerie en temps réel.',
-    result: 'Un outil de suivi simple pour les petites équipes.',
+    summary: 'Tableau de tâches de type Kanban avec attribution des rôles et messagerie.',
+    context: 'Outil de suivi pour petites équipes.',
+    problem: 'Organiser les tâches d’une équipe et suivre leur avancement.',
+    solution: 'Tableau Kanban, attribution des tâches et notifications en temps réel.',
+    features: ['tableau Kanban', 'attribution des tâches', 'messagerie en temps réel'],
+    stack: ['JavaScript', 'Node.js', 'Socket.io'],
+    image: 'project.png',
+    imageAlt: "Capture du gestionnaire de projets",
   },
   {
     slug: 'php-adventure',
-    category: 'misc',
-    categoryLabel: 'Projet pédagogique',
+    category: 'personnel',
+    type: 'Projet pédagogique',
     title: 'PHP Adventure',
-    description: 'Jeu éducatif pour apprendre la programmation orientée objet en PHP.',
-    image: 'asset/img/portfolio/php-adventure.png',
-    alt: 'PHP Adventure, jeu éducatif de programmation',
-    tags: ['PHP 8', 'POO'],
-    need: 'Rendre l’apprentissage de la programmation objet plus concret pour les débutants.',
-    solution: 'Un jeu par niveaux où chaque étape illustre une notion de POO.',
-    result: 'Un support de cours utilisable en formation.',
+    summary: 'Jeu éducatif pour apprendre la programmation orientée objet en PHP.',
+    context: 'Support pédagogique pour programmeurs débutants.',
+    problem: 'Rendre la programmation orientée objet plus concrète.',
+    solution: 'Jeu par niveaux où chaque étape illustre une notion de programmation objet.',
+    features: ['progression par niveaux', 'notions de POO illustrées'],
+    stack: ['PHP 8', 'POO'],
+    image: 'php-adventure.png',
+    imageAlt: 'Capture du jeu PHP Adventure',
   },
   {
-    slug: 'sql-query-builder',
-    category: 'misc',
-    categoryLabel: 'Projet personnel',
+    slug: 'generateur-requetes-sql',
+    category: 'personnel',
+    type: 'Outil',
     title: 'Générateur de requêtes SQL',
-    description: 'Interface pour composer et tester des requêtes Oracle sans écrire de code.',
-    image: 'asset/img/portfolio/request_sql.png',
-    alt: 'Interface graphique de génération de requêtes SQL',
-    tags: ['Oracle SQL', 'JavaScript'],
-    need: 'Interroger une base de données sans maîtriser la syntaxe SQL.',
-    solution: 'Interface graphique qui construit, teste et explique les requêtes.',
-    result: 'Un accès aux données simplifié pour les profils non techniques.',
+    summary: 'Interface pour composer et tester des requêtes Oracle sans écrire de code.',
+    context: 'Outil destiné aux utilisateurs non techniques.',
+    problem: 'Interroger une base de données sans maîtriser la syntaxe SQL.',
+    solution: 'Interface graphique qui construit et exécute les requêtes.',
+    features: ['construction visuelle des requêtes', 'test des requêtes'],
+    stack: ['Oracle SQL', 'JavaScript'],
+    image: 'request_sql.png',
+    imageAlt: 'Capture du générateur de requêtes SQL',
   },
 ];
 
-/** Clients dont le site est en ligne (preuve sociale vérifiable) */
-export const clients = projects.filter((p) => p.client);
+export const CLIENT_PROJECTS = PROJECTS.filter((p) => p.category === 'client');
+
+/* ─── FAQ ────────────────────────────────────────────────── */
+
+export const FAQ = [
+  {
+    q: 'Combien coûte un site web professionnel ?',
+    a: "Un site vitrine démarre à 150 000 FCFA. Le prix dépend du nombre de pages, des fonctionnalités (paiement mobile, espace client, multilingue) et du délai. Le calculateur donne une première estimation ; le devis définitif est gratuit.",
+  },
+  {
+    q: 'Quels sont les délais habituels ?',
+    a: "À titre indicatif : 7 à 10 jours ouvrés pour un site vitrine simple, 2 à 4 semaines pour une application mobile standard. Le calendrier exact, avec ses étapes de validation, figure dans le devis.",
+  },
+  {
+    q: 'Comment intégrez-vous les paiements Flooz et T-Money ?',
+    a: "Par l'intermédiaire d'une passerelle de paiement agréée (par exemple FedaPay), qui confirme chaque transaction à votre site ou à votre application. Le choix de la passerelle se fait avec vous, selon ses frais et vos besoins.",
+  },
+  {
+    q: 'Comment se déroule un audit de sécurité ?',
+    a: "Le périmètre et les autorisations sont définis par écrit avant tout test. L'application est ensuite évaluée selon les recommandations OWASP, puis vous recevez un rapport qui classe les failles par gravité et propose les corrections.",
+  },
+  {
+    q: 'Travaillez-vous avec des clients hors de Lomé ?',
+    a: "Oui. Les échanges se font par WhatsApp, appel vidéo ou email, avec un point d'avancement à chaque étape.",
+  },
+  {
+    q: 'Que se passe-t-il après la livraison ?',
+    a: "Les anomalies constatées dans les 30 jours suivant la livraison sont corrigées sans frais. Une maintenance mensuelle (mises à jour de sécurité, sauvegardes, suivi du serveur) peut ensuite être proposée.",
+  },
+];

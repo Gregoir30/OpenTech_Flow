@@ -1,0 +1,85 @@
+/* ============================================================
+   OpenTech Flow · Design tokens
+   Palette dérivée du logo (encre, cyan, violet, vert).
+   Contrastes vérifiés WCAG 2.2 AA pour le texte sur fond.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Couleurs de surface */
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --surface-2: #eef1f5;
+  --border: #e2e6ec;
+  --border-strong: #cbd2dc;
+
+  /* Texte */
+  --text: #0f172a;        /* 17.9:1 sur --bg */
+  --text-2: #3f4b5e;      /* 8.6:1 */
+  --text-3: #5b6678;      /* 5.9:1 */
+
+  /* Marque */
+  --brand: #00bcd4;       /* remplissages et accents graphiques */
+  --brand-text: #0e7490;  /* 5.4:1, texte et liens */
+  --brand-soft: #e6f8fb;
+  --violet: #7b2d8b;
+  --success: #15803d;
+
+  /* Boutons */
+  --btn-bg: #0f172a;
+  --btn-fg: #ffffff;
+  --btn-bg-hover: #1e293b;
+
+  /* Typographie */
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  --fs-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --fs-h1: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+
+  /* Espacements (échelle 4 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(4rem, 3rem + 5vw, 7.5rem);
+
+  /* Formes */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 16px rgb(15 23 42 / 0.06);
+  --container: 1180px;
+  --header-h: 68px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0f17;
+  --surface: #111724;
+  --surface-2: #172033;
+  --border: #1f2a3d;
+  --border-strong: #2c3a52;
+  --text: #f1f5f9;
+  --text-2: #cbd5e1;
+  --text-3: #9aa6b8;
+  --brand-text: #22d3ee;
+  --brand-soft: #0c2a33;
+  --btn-bg: #f1f5f9;
+  --btn-fg: #0b0f17;
+  --btn-bg-hover: #ffffff;
+  --success: #4ade80;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+}

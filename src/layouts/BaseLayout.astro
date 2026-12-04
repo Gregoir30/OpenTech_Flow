@@ -1,0 +1,146 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../utils/urls';
+import { SITE, CONTACT } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Chemin relatif à la racine du site, sans barre initiale (ex. "realisations/ettiam/") */
+  path?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  /** Données structurées propres à la page */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title = SITE.defaultTitle,
+  description = SITE.defaultDescription,
+  path = '',
+  ogImage = `${SITE.url}asset/img/og-image.jpg`,
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const canonical = new URL(path, SITE.url).href;
+
+// Entités communes à toutes les pages
+const baseGraph = [
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}#website`,
+    url: SITE.url,
+    name: 'OpenTech Flow',
+    inLanguage: 'fr',
+    publisher: { '@id': `${SITE.url}#organization` },
+  },
+  {
+    '@type': 'Person',
+    '@id': `${SITE.url}#person`,
+    name: SITE.owner,
+    givenName: 'Grégoir',
+    familyName: 'SABA',
+    jobTitle: 'Développeur web et mobile, sécurité informatique',
+    url: SITE.url,
+    image: `${SITE.url}asset/img/og-image.jpg`,
+    worksFor: { '@id': `${SITE.url}#organization` },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Lucas University College' },
+    sameAs: [CONTACT.github, CONTACT.linkedin],
+  },
+  {
+    '@type': 'ProfessionalService',
+    '@id': `${SITE.url}#organization`,
+    name: 'OpenTech Flow',
+    url: SITE.url,
+    logo: `${SITE.url}asset/img/logo.png`,
+    image: `${SITE.url}asset/img/og-image.jpg`,
+    founder: { '@id': `${SITE.url}#person` },
+    telephone: CONTACT.phone,
+    email: CONTACT.email,
+    priceRange: 'À partir de 120 000 FCFA',
+    currenciesAccepted: 'XOF',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: CONTACT.city,
+      addressRegion: CONTACT.region,
+      addressCountry: CONTACT.country,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: CONTACT.geo.lat, longitude: CONTACT.geo.lng },
+    areaServed: [{ '@type': 'City', name: 'Lomé' }, { '@type': 'Country', name: 'Togo' }],
+    sameAs: [CONTACT.github, CONTACT.linkedin],
+  },
+];
+
+const structuredData = { '@context': 'https://schema.org', '@graph': [...baseGraph, ...jsonLd] };
+---
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="author" content={SITE.owner} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!--
+      Vérification des outils pour webmasters : remplacer les codes, puis décommenter.
+      <meta name="google-site-verification" content="CODE_GOOGLE" />
+      <meta name="msvalidate.01" content="CODE_BING" />
+    -->
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenTech Flow" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OpenTech Flow, Grégoir SABA, développeur web et mobile à Lomé" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('favicon-32.png')} />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    <link rel="sitemap" type="application/xml" href={withBase('sitemap.xml')} />
+
+    <!-- Thème appliqué avant l'affichage pour éviter un flash -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove('no-js');
+        d.classList.add('js');
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

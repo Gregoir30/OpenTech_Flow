@@ -1,46 +1,50 @@
 ---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
 import { withBase } from '../utils/urls';
+import { projectImage } from '../utils/projectImages';
 import type { Project } from '../data/site';
 
-type Props = Project;
-
-const p = Astro.props;
-const img = withBase(p.image.replace(/\.png$/, '.webp'));
+interface Props { project: Project; headingLevel?: 'h3' | 'h4' }
+const { project: p, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const url = withBase(`realisations/${p.slug}/`);
 ---
 
-<article
-  class="portfolio-item fade-in"
-  data-category={p.category}
-  data-title={p.title}
-  data-cat={p.categoryLabel}
-  data-img={img}
-  data-alt={p.alt}
-  data-need={p.need}
-  data-solution={p.solution}
-  data-result={p.result}
-  data-tags={p.tags.join('|')}
-  data-link={p.externalLink || ''}
-  data-slug={p.slug}
->
-  <div class="portfolio-thumb">
-    <img src={img} alt={p.alt} loading="lazy" decoding="async" width="400" height="225" />
-    <div class="portfolio-overlay">
-      <button type="button" class="portfolio-open" aria-label={`Voir l'étude de cas : ${p.title}`}>
-        <i class="bi bi-search" aria-hidden="true"></i>
-      </button>
-      {p.externalLink && (
-        <a href={p.externalLink} target="_blank" rel="noopener" aria-label={`Visiter le site ${p.title}`}>
-          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-        </a>
-      )}
-    </div>
+<article class="project reveal" data-category={p.category}>
+  <div class="project__media">
+    <Image src={projectImage(p.image)} alt="" widths={[400, 640, 800]} sizes="(max-width: 680px) 100vw, (max-width: 1024px) 50vw, 380px" loading="lazy" />
   </div>
-  <div class="portfolio-meta">
-    <p class="portfolio-cat">{p.categoryLabel}</p>
-    <h3 class="portfolio-title">{p.title}</h3>
-    <p>{p.description}</p>
-    <ul class="portfolio-tags">
-      {p.tags.slice(0, 3).map((t) => <li>{t}</li>)}
+  <div class="project__body">
+    <p class="project__type">{p.type}{p.client ? ' · Client' : ''}</p>
+    <Heading class="project__title"><a href={url} class="project__link">{p.title}</a></Heading>
+    <p class="project__summary">{p.summary}</p>
+    <ul class="tags" aria-label="Technologies">
+      {p.stack.slice(0, 4).map((t) => <li class="tag">{t}</li>)}
     </ul>
+    <p class="project__more" aria-hidden="true">Voir l'étude de cas <Icon name="arrow-right" size={16} /></p>
   </div>
 </article>
+
+<style>
+  .project {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .project:hover, .project:focus-within { border-color: var(--border-strong); box-shadow: var(--shadow); }
+  .project__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .project__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.4s var(--ease); }
+  .project:hover .project__media :global(img) { transform: scale(1.02); }
+  .project__body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); flex: 1; }
+  .project__type { font-family: var(--font-mono); font-size: 0.75rem; color: var(--brand-text); letter-spacing: 0.04em; text-transform: uppercase; }
+  .project__title { font-size: var(--fs-h3); }
+  .project__link { color: var(--text); text-decoration: none; }
+  /* Toute la carte est cliquable via le lien du titre */
+  .project__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .project__link:focus-visible { outline: none; }
+  .project:has(.project__link:focus-visible) { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .project__summary { color: var(--text-2); font-size: var(--fs-sm); }
+  .project__more { margin-top: auto; padding-top: var(--space-2); display: inline-flex; gap: 6px; align-items: center; font-size: var(--fs-sm); font-weight: 650; color: var(--brand-text); }
+  .project[hidden] { display: none; }
+</style>

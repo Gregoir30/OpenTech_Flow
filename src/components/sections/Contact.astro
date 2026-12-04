@@ -1,0 +1,90 @@
+---
+import Icon from '../Icon.astro';
+import { CONTACT, SERVICES } from '../../data/site';
+import { withBase } from '../../utils/urls';
+const options = [...SERVICES.map((s) => ({ id: s.id, label: s.title })), { id: 'autre', label: 'Autre demande' }];
+---
+
+<section id="contact" class="section section--alt" aria-labelledby="contact-title">
+  <div class="container contact">
+    <div class="contact__intro">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Parlons de votre projet</h2>
+      <p class="lead">Décrivez votre besoin en quelques lignes. Je vous réponds {CONTACT.responseTime}, avec des questions ou une première proposition.</p>
+
+      <ul class="contact__channels">
+        <li><a href={`tel:${CONTACT.phone}`} data-track="click_telephone"><span class="icon-tile"><Icon name="phone" /></span><span><small>Téléphone</small>{CONTACT.phoneDisplay}</span></a></li>
+        <li><a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener" data-track="click_whatsapp"><span class="icon-tile"><Icon name="whatsapp" /></span><span><small>WhatsApp</small>Écrire sur WhatsApp<span class="visually-hidden"> (nouvel onglet)</span></span></a></li>
+        <li><a href={`mailto:${CONTACT.email}`} data-track="click_email"><span class="icon-tile"><Icon name="mail" /></span><span><small>Email</small>{CONTACT.email}</span></a></li>
+        <li><a href={CONTACT.mapsUrl} target="_blank" rel="noopener" data-track="click_itineraire"><span class="icon-tile"><Icon name="map-pin" /></span><span><small>Localisation</small>{CONTACT.district}, {CONTACT.city}<span class="visually-hidden"> (ouvre Google Maps)</span></span></a></li>
+      </ul>
+    </div>
+
+    <form class="card contact__form" novalidate data-contact-form aria-describedby="contact-privacy">
+      <fieldset class="field">
+        <legend>Type de demande</legend>
+        <div class="choice-group">
+          {options.map((o, i) => (
+            <label class="choice"><input type="radio" name="service" value={o.id} data-label={o.label} checked={i === 0} /><span>{o.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="contact__row">
+        <div class="field">
+          <label for="c-name">Nom ou organisation <span class="hint">(obligatoire)</span></label>
+          <input id="c-name" name="name" class="input" type="text" autocomplete="name" required maxlength="80" aria-describedby="c-name-err" />
+          <p id="c-name-err" class="field-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="c-email">Email <span class="hint">(obligatoire)</span></label>
+          <input id="c-email" name="email" class="input" type="email" autocomplete="email" required maxlength="120" aria-describedby="c-email-err" />
+          <p id="c-email-err" class="field-error" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-phone">Téléphone <span class="hint">(facultatif)</span></label>
+        <input id="c-phone" name="phone" class="input" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+228" />
+      </div>
+      <div class="field">
+        <label for="c-message">Votre projet <span class="hint">(obligatoire, 20 à 1 000 caractères)</span></label>
+        <textarea id="c-message" name="message" class="input" required minlength="20" maxlength="1000" aria-describedby="c-message-err c-message-count"
+          placeholder="Ex. : un site pour notre bureau d'études, avec la présentation des services et un formulaire de devis, avant fin janvier."></textarea>
+        <div class="contact__meta"><p id="c-message-err" class="field-error" aria-live="polite"></p><p id="c-message-count" class="small muted" data-count>0 / 1000</p></div>
+      </div>
+
+      <div class="contact__submit">
+        <button type="submit" class="btn btn-whatsapp" value="whatsapp" data-track="form_whatsapp"><Icon name="whatsapp" size={18} /> Envoyer sur WhatsApp</button>
+        <button type="submit" class="btn btn-secondary" value="email" data-track="form_email"><Icon name="mail" size={18} /> Envoyer par email</button>
+      </div>
+      <p class="small muted" id="contact-privacy">
+        <Icon name="lock" size={14} /> Le formulaire prépare votre message dans WhatsApp ou votre messagerie : rien n'est stocké sur ce site.
+        <a href={withBase('confidentialite/')}>Confidentialité</a>
+      </p>
+      <p class="contact__status" role="status" data-contact-status></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: start; }
+  .contact__intro > * + * { margin-top: var(--space-4); }
+  .contact__channels { list-style: none; display: grid; gap: var(--space-3); margin-top: var(--space-6) !important; }
+  .contact__channels a { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3); border-radius: var(--radius); text-decoration: none; color: var(--text); border: 1px solid transparent; }
+  .contact__channels a:hover { border-color: var(--border); background: var(--bg); }
+  .contact__channels a > span:last-child { display: grid; font-weight: 600; font-size: var(--fs-sm); word-break: break-word; }
+  .contact__channels small { font-weight: 400; color: var(--text-3); font-size: var(--fs-xs); }
+  .contact__form { display: grid; gap: var(--space-5); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { margin-bottom: var(--space-3); padding: 0; }
+  .contact__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .contact__meta { display: flex; justify-content: space-between; gap: var(--space-3); }
+  .contact__submit { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .contact__submit .btn { flex: 1 1 200px; }
+  #contact-privacy { display: block; }
+  #contact-privacy :global(svg) { display: inline; vertical-align: -2px; }
+  .contact__status:empty { display: none; }
+  .contact__status { padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--brand-soft); color: var(--text); font-size: var(--fs-sm); }
+  @media (max-width: 960px) { .contact { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .contact__row { grid-template-columns: 1fr; } }
+</style>

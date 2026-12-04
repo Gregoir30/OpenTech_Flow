@@ -1,0 +1,48 @@
+---
+import Icon from '../Icon.astro';
+import { SERVICES, formatFCFA } from '../../data/site';
+---
+
+<section id="services" class="section section--alt" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Services</p>
+      <h2 id="services-title">Cinq domaines d'intervention, un même niveau d'exigence</h2>
+      <p class="lead">Chaque offre est cadrée, chiffrée et documentée. Les prix indiqués sont des points de départ ; le devis précis dépend de votre besoin.</p>
+    </div>
+
+    <ul class="services">
+      {SERVICES.map((s) => (
+        <li id={`service-${s.id}`} class="card service reveal">
+          <div class="icon-tile"><Icon name={s.icon} /></div>
+          <h3>{s.title}</h3>
+          <p class="service__summary">{s.summary}</p>
+          <ul class="checklist">
+            {s.deliverables.map((d) => <li><Icon name="check" size={18} />{d}</li>)}
+          </ul>
+          <ul class="tags" aria-label="Technologies">
+            {s.stack.map((t) => <li class="tag">{t}</li>)}
+          </ul>
+          <div class="service__footer">
+            <p class="service__price">{s.priceFrom ? <>À partir de <strong>{formatFCFA(s.priceFrom)}</strong></> : 'Sur devis'}</p>
+            <a class="link-arrow" href="#contact" data-service={s.id} data-track={`cta_service_${s.id}`}>
+              Demander un devis<span class="visually-hidden"> : {s.title}</span> <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-5); }
+  .service { grid-column: span 2; display: flex; flex-direction: column; gap: var(--space-4); }
+  .service:nth-child(4), .service:nth-child(5) { grid-column: span 3; }
+  .service__summary { color: var(--text-2); font-size: var(--fs-sm); }
+  .service__footer { margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
+  .service__price { font-size: var(--fs-sm); color: var(--text-2); }
+  .service__price strong { color: var(--text); }
+  @media (max-width: 1024px) { .service, .service:nth-child(4), .service:nth-child(5) { grid-column: span 3; } }
+  @media (max-width: 680px) { .services { grid-template-columns: 1fr; } .service, .service:nth-child(4), .service:nth-child(5) { grid-column: auto; } }
+</style>

@@ -1,0 +1,37 @@
+---
+import Icon from '../Icon.astro';
+import { FAQ } from '../../data/site';
+---
+
+<section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="container faq">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Questions fréquentes</h2>
+      <p class="lead">Prix, délais, paiement, sécurité et suivi : l'essentiel avant de démarrer.</p>
+    </div>
+    <div class="faq__list">
+      {FAQ.map((item) => (
+        <details class="faq__item">
+          <summary><span>{item.q}</span><Icon name="chevron-down" size={20} /></summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--space-7); align-items: start; }
+  .faq__list { border-top: 1px solid var(--border); }
+  .faq__item { border-bottom: 1px solid var(--border); }
+  summary {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
+    min-height: 64px; padding: var(--space-4) 0; cursor: pointer; list-style: none; font-weight: 650;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { color: var(--text-3); transition: transform 0.2s var(--ease); }
+  details[open] summary :global(svg) { transform: rotate(180deg); }
+  details p { padding-bottom: var(--space-5); color: var(--text-2); max-width: 65ch; }
+  @media (max-width: 900px) { .faq { grid-template-columns: 1fr; gap: 0; } }
+</style>

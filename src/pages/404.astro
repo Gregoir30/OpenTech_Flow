@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../utils/urls';
+---
+
+<BaseLayout title="Page introuvable | OpenTech Flow" description="Cette page du site OpenTech Flow n'existe pas ou a été déplacée lors de la refonte. Retrouvez les services et réalisations depuis l'accueil." path="404/" noindex>
+  <section class="section">
+    <div class="container notfound">
+      <p class="eyebrow">Erreur 404</p>
+      <h1>Cette page est introuvable</h1>
+      <p class="lead">L'adresse a peut-être changé lors de la refonte du site. Les contenus sont accessibles depuis l'accueil.</p>
+      <div class="notfound__actions">
+        <a class="btn btn-primary" href={withBase('')}>Retour à l'accueil <Icon name="arrow-right" size={18} /></a>
+        <a class="btn btn-secondary" href={`${withBase('')}#realisations`}>Voir les réalisations</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound { max-width: 640px; display: grid; gap: var(--space-5); padding-block: var(--space-7); }
+  .notfound__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>

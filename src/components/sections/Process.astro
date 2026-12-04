@@ -1,0 +1,34 @@
+---
+import { PROCESS } from '../../data/site';
+---
+
+<section id="methode" class="section" aria-labelledby="methode-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Méthode</p>
+      <h2 id="methode-title">Une démarche structurée, validée avec vous à chaque étape</h2>
+      <p class="lead">Rien n'est développé sans votre accord sur le périmètre et la maquette. Vous savez toujours où en est le projet.</p>
+    </div>
+    <ol class="steps">
+      {PROCESS.map((s, i) => (
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-4); counter-reset: step; }
+  .step { position: relative; display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-5); border-top: 2px solid var(--border); }
+  .step:first-child { border-top-color: var(--brand); }
+  .step__num { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--brand-text); }
+  .step h3 { font-size: 1.0625rem; }
+  .step p { font-size: var(--fs-sm); color: var(--text-2); }
+  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); row-gap: var(--space-6); } }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .steps { grid-template-columns: 1fr; } }
+</style>

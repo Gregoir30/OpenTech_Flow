@@ -1,0 +1,124 @@
+/* ============================================================
+   Composants partagés : boutons, cartes, étiquettes, formulaires
+   ============================================================ */
+
+/* ── Boutons ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0.75rem 1.375rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 18px; height: 18px; }
+
+.btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+.btn-primary:hover { background: var(--btn-bg-hover); text-decoration: none; }
+
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--border-strong); }
+.btn-secondary:hover { border-color: var(--text); text-decoration: none; }
+
+.btn-whatsapp { background: #0f7a35; color: #fff; }
+.btn-whatsapp:hover { background: #0c6a2d; text-decoration: none; }
+
+.btn-sm { min-height: 40px; padding: 0.5rem 1rem; font-size: var(--fs-xs); }
+.btn-block { width: 100%; }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  color: var(--brand-text);
+}
+.link-arrow svg { width: 16px; height: 16px; transition: transform 0.2s var(--ease); }
+.link-arrow:hover svg { transform: translateX(3px); }
+
+/* ── Cartes ────────────────────────────────────────────────── */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+.section--alt .card { background: var(--bg); }
+
+.icon-tile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  color: var(--brand-text);
+}
+.icon-tile svg { width: 22px; height: 22px; }
+
+/* ── Étiquettes ────────────────────────────────────────────── */
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; }
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ── Listes à coches ───────────────────────────────────────── */
+.checklist { list-style: none; display: grid; gap: var(--space-2); }
+.checklist li { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--text-2); font-size: var(--fs-sm); }
+.checklist svg { width: 18px; height: 18px; margin-top: 3px; color: var(--success); }
+
+/* ── Formulaires ───────────────────────────────────────────── */
+.field { display: grid; gap: var(--space-2); }
+.field label, .field legend { font-size: var(--fs-sm); font-weight: 650; color: var(--text); }
+.field .hint { font-size: var(--fs-xs); color: var(--text-3); font-weight: 400; }
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input::placeholder { color: var(--text-3); }
+.input:focus { outline: none; border-color: var(--brand-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 30%, transparent); }
+.input[aria-invalid='true'] { border-color: #dc2626; }
+textarea.input { min-height: 140px; resize: vertical; }
+.field-error { font-size: var(--fs-xs); color: #b91c1c; min-height: 1em; }
+:root[data-theme='dark'] .field-error { color: #fca5a5; }
+
+/* Choix sous forme de pastilles (radios natifs) */
+.choice-group { display: flex; flex-wrap: wrap; gap: var(--space-2); border: 0; padding: 0; margin: 0; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  transition: all 0.2s var(--ease);
+}
+.choice input:checked + span { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.choice input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }

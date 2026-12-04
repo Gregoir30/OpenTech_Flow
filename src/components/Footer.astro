@@ -1,82 +1,84 @@
 ---
+import Icon from './Icon.astro';
+import { withBase } from '../utils/urls';
+import { CONTACT, SERVICES, SITE } from '../data/site';
+const year = new Date().getFullYear();
+const home = withBase('');
 ---
 
-<!-- MODAL PROJET DETAILS -->
-<div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-backdrop" onclick="closeProjectModal()"></div>
-  <div class="modal-content">
-    <button class="modal-close" onclick="closeProjectModal()" aria-label="Fermer la modal"><i
-        class="bi bi-x-lg"></i></button>
-    <div class="modal-grid">
-      <div class="modal-img-wrap">
-        <img id="modal-img" alt="" />
-      </div>
-      <div class="modal-info">
-        <span class="modal-cat" id="modal-cat"></span>
-        <h3 id="modal-title"></h3>
-        <dl class="modal-case">
-          <dt>Le besoin</dt><dd id="modal-need"></dd>
-          <dt>La solution</dt><dd id="modal-solution"></dd>
-          <dt>Le résultat</dt><dd id="modal-result"></dd>
-        </dl>
-        <div class="modal-tags" id="modal-tags"></div>
-        <div class="modal-actions">
-          <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn-outline" hidden>
-            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Visiter le site
-          </a>
-          <a id="modal-quote" href="#contact" class="btn-primary" onclick="closeProjectModal()" data-track="cta_modal_devis">
-            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Je veux un projet similaire
-          </a>
-        </div>
-      </div>
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__about">
+      <p class="site-footer__brand">OpenTech Flow</p>
+      <p class="muted small">Conception et ingénierie numérique à Lomé : sites web, applications métier et mobiles, sécurité des systèmes d'information.</p>
+      <a class="btn btn-primary btn-sm" href={`${home}#contact`} data-track="cta_footer">Demander un devis</a>
     </div>
-  </div>
-</div>
 
-<!-- TOAST CONTAINER -->
-<div id="toast-container" class="toast-container"></div>
-
-<footer role="contentinfo">
-  <div class="footer-inner footer-grid">
-    <div class="footer-col">
-      <div class="footer-logo">Grégoir<span>.</span>SABA</div>
-      <p>Création de sites web, d'applications mobiles et d'outils de gestion à Lomé, Togo.</p>
-      <a href="#contact" class="btn-primary footer-cta" data-track="cta_footer"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Devis gratuit</a>
-    </div>
-    <nav class="footer-col" aria-label="Liens du pied de page">
-      <p class="footer-title">Services</p>
+    <nav aria-label="Services">
+      <p class="site-footer__title">Services</p>
       <ul>
-        <li><a href="#services">Site web professionnel</a></li>
-        <li><a href="#services">Application mobile Flutter</a></li>
-        <li><a href="#services">Application de gestion</a></li>
-        <li><a href="#services">Audit de sécurité</a></li>
+        {SERVICES.map((s) => <li><a href={`${home}#service-${s.id}`}>{s.title}</a></li>)}
       </ul>
     </nav>
-    <address class="footer-col">
-      <p class="footer-title">Contact</p>
-      <ul>
-        <li><a href="tel:+22890416117" data-track="click_telephone">+228 90 41 61 17</a></li>
-        <li><a href="mailto:contact@gregoirservices.tg" data-track="click_email">contact@gregoirservices.tg</a></li>
-        <li>Avédji, Lomé, Togo</li>
-        <li class="footer-social">
-          <a href="https://github.com/Gregoir30" target="_blank" rel="noopener me" aria-label="GitHub"><i class="bi bi-github"></i></a>
-          <a href="https://www.linkedin.com/in/gregoirsaba/" target="_blank" rel="noopener me" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="https://wa.me/22890416117" target="_blank" rel="noopener" aria-label="WhatsApp" data-track="click_whatsapp"><i class="bi bi-whatsapp"></i></a>
-        </li>
+
+    <div>
+      <p class="site-footer__title">Contact</p>
+      <address>
+        <ul>
+          <li><a href={`tel:${CONTACT.phone}`} data-track="click_telephone"><Icon name="phone" size={16} /> {CONTACT.phoneDisplay}</a></li>
+          <li><a href={`mailto:${CONTACT.email}`} data-track="click_email"><Icon name="mail" size={16} /> {CONTACT.email}</a></li>
+          <li><span><Icon name="map-pin" size={16} /> {CONTACT.district}, {CONTACT.city}, {CONTACT.countryName}</span></li>
+        </ul>
+      </address>
+      <ul class="site-footer__social">
+        <li><a href={CONTACT.github} rel="me noopener" target="_blank"><Icon name="github" size={20} label="GitHub de Grégoir SABA" /></a></li>
+        <li><a href={CONTACT.linkedin} rel="me noopener" target="_blank"><Icon name="linkedin" size={20} label="LinkedIn de Grégoir SABA" /></a></li>
+        <li><a href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener" target="_blank" data-track="click_whatsapp"><Icon name="whatsapp" size={20} label="WhatsApp" /></a></li>
       </ul>
-    </address>
+    </div>
   </div>
-  <p class="footer-copy">© 2026 Grégoir SABA, OpenTech Flow. Tous droits réservés.</p>
+  <div class="container site-footer__bottom">
+    <p>© {year} {SITE.owner}, OpenTech Flow</p>
+    <p><a href={withBase('confidentialite/')}>Confidentialité</a></p>
+  </div>
 </footer>
 
-<button id="back-top" aria-label="Retour en haut">
-  <i class="bi bi-arrow-up"></i>
+<a class="fab" href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Bonjour Grégoir, je souhaite parler d’un projet.')}`} target="_blank" rel="noopener" data-track="click_whatsapp_fab">
+  <Icon name="whatsapp" size={26} />
+  <span class="visually-hidden">Discuter sur WhatsApp</span>
+</a>
+
+<button class="back-top" type="button" data-back-top hidden>
+  <Icon name="arrow-up" size={18} />
+  <span class="visually-hidden">Revenir en haut de la page</span>
 </button>
 
-<!-- WhatsApp Floating Button -->
-<a id="whatsapp-fab"
-  href="https://wa.me/22890416117?text=Bonjour%20Gr%C3%A9goir%2C%20je%20souhaite%20discuter%20d%27un%20projet."
-  target="_blank" rel="noopener noreferrer" aria-label="Contacter Grégoir sur WhatsApp">
-  <i class="bi bi-whatsapp"></i>
-  <span class="wa-tip">Discutons sur WhatsApp</span>
-</a>
+<style>
+  .site-footer { border-top: 1px solid var(--border); padding-block: var(--space-8) var(--space-5); background: var(--surface); }
+  .site-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--space-7); }
+  .site-footer__about { display: grid; gap: var(--space-4); align-content: start; justify-items: start; max-width: 360px; }
+  .site-footer__brand { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }
+  .site-footer__title { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: var(--space-4); }
+  ul { list-style: none; display: grid; gap: var(--space-3); }
+  address { font-style: normal; }
+  a:not(.btn), address span { color: var(--text-2); text-decoration: none; font-size: var(--fs-sm); display: inline-flex; gap: 8px; align-items: center; }
+  a:not(.btn):hover { color: var(--text); text-decoration: underline; }
+  .site-footer__social { display: flex; gap: var(--space-2); margin-top: var(--space-5); }
+  .site-footer__social a { width: 40px; height: 40px; justify-content: center; border-radius: 999px; border: 1px solid var(--border-strong); }
+  .site-footer__bottom { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--border); font-size: var(--fs-xs); color: var(--text-3); }
+  .site-footer__bottom a { font-size: var(--fs-xs); }
+  @media (max-width: 860px) { .site-footer__grid { grid-template-columns: 1fr; gap: var(--space-6); } }
+
+  .fab {
+    position: fixed; right: 20px; bottom: 20px; z-index: 40;
+    width: 56px; height: 56px; border-radius: 999px; display: grid; place-items: center;
+    background: #0f7a35; color: #fff; box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+  }
+  .fab:hover { background: #0c6a2d; }
+  .back-top {
+    position: fixed; right: 28px; bottom: 88px; z-index: 40;
+    width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+    background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); cursor: pointer; box-shadow: var(--shadow);
+  }
+  .back-top[hidden] { display: none; }
+</style>

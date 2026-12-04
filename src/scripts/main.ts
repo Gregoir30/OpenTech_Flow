@@ -1,0 +1,22 @@
+import { initTheme } from './theme';
+import { initNav } from './nav';
+import { initReveal } from './reveal';
+import { initFilters } from './filters';
+import { initEstimator } from './estimator';
+import { initContact } from './contact';
+import { initConsole } from './console';
+import { track } from './utils';
+
+initTheme();
+initNav();
+initReveal();
+initFilters();
+initEstimator();
+initContact();
+initConsole();
+
+// Suivi générique des clics sur les éléments marqués data-track
+document.addEventListener('click', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+  if (el && !el.matches('button[type="submit"]')) track(el.dataset.track!);
+});

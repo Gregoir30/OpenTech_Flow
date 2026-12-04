@@ -1,105 +1,105 @@
 ---
+import Icon from './Icon.astro';
 import { withBase } from '../utils/urls';
+import { Image } from 'astro:assets';
+import mark from '../assets/logo-mark.png';
+
+/** Sur les pages secondaires, les ancres renvoient vers l'accueil */
+const home = Astro.url.pathname.replace(/\/$/, '') === import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (hash: string) => (home ? hash : `${withBase('')}${hash}`);
+
+const links = [
+  { hash: '#services', label: 'Services' },
+  { hash: '#realisations', label: 'Réalisations' },
+  { hash: '#methode', label: 'Méthode' },
+  { hash: '#tarifs', label: 'Tarifs' },
+  { hash: '#a-propos', label: 'À propos' },
+  { hash: '#faq', label: 'FAQ' },
+];
 ---
 
-<!-- Curseur personnalisé (masqué sur écrans tactiles) -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursor-follower"></div>
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href={withBase('')} aria-label="OpenTech Flow, accueil">
+      <Image class="brand__mark" src={mark} alt="" width={28} height={28} densities={[1, 2, 3]} loading="eager" />
+      <span class="brand__name">OpenTech<span> Flow</span></span>
+    </a>
 
-<!-- Drawer Overlay -->
-<div class="drawer-overlay" id="drawer-overlay"></div>
-
-<!-- Mobile Drawer Nav -->
-<nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile" aria-hidden="true">
-  <div class="drawer-head">
-    <a href="#home" class="drawer-logo" onclick="closeMobileNav()">Grégoir<span>.</span>SABA</a>
-    <button class="close-nav" id="close-nav" aria-label="Fermer le menu">
-      <i class="bi bi-x-lg"></i>
-    </button>
-  </div>
-  <div class="drawer-links">
-    <a href="#home" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-house-fill"></i></span>
-      <span class="nav-label">Accueil</span>
-    </a>
-    <a href="#about" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-person-fill"></i></span>
-      <span class="nav-label">À propos</span>
-    </a>
-    <a href="#services" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-briefcase-fill"></i></span>
-      <span class="nav-label">Services</span>
-    </a>
-    <a href="#process" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-diagram-2-fill"></i></span>
-      <span class="nav-label">Méthode</span>
-    </a>
-    <a href="#skills" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-code-slash"></i></span>
-      <span class="nav-label">Compétences</span>
-    </a>
-    <a href="#resume" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-file-earmark-text-fill"></i></span>
-      <span class="nav-label">Parcours</span>
-    </a>
-    <a href="#portfolio" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-grid-fill"></i></span>
-      <span class="nav-label">Réalisations</span>
-    </a>
-    <a href="#devis" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-calculator-fill"></i></span>
-      <span class="nav-label">Tarifs</span>
-    </a>
-    <a href="#faq" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-question-circle-fill"></i></span>
-      <span class="nav-label">FAQ</span>
-    </a>
-    <a href="#contact" onclick="closeMobileNav()">
-      <span class="nav-icon"><i class="bi bi-envelope-fill"></i></span>
-      <span class="nav-label">Contact</span>
-    </a>
-  </div>
-  <div class="drawer-footer">
-    <a href={withBase("asset/CV_Gregoir_SABA.pdf")} class="btn-cv-mobile" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-download"></i> Télécharger le CV
-    </a>
-    <div class="drawer-footer-meta">
-      <a href="https://github.com/Gregoir30" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://www.linkedin.com/in/gregoirsaba/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://wa.me/22890416117" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-      <a href="mailto:contact@gregoirservices.tg" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
-    </div>
-  </div>
-</nav>
-
-<!-- Header -->
-<header id="header" role="banner">
-  <div class="header-circle" aria-hidden="true"></div>
-  <div class="header-inner">
-    <div class="logo">
-      <a href="#home">Grégoir<span>.</span>SABA</a>
-    </div>
-    <nav aria-label="Navigation principale">
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#portfolio">Réalisations</a></li>
-        <li><a href="#process">Méthode</a></li>
-        <li><a href="#devis">Tarifs</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#resume">Parcours</a></li>
+    <nav class="nav" id="nav-principale" aria-label="Navigation principale" data-nav>
+      <ul class="nav__list">
+        {links.map((l) => <li><a class="nav__link" href={href(l.hash)}>{l.label}</a></li>)}
       </ul>
+      <a class="btn btn-primary nav__cta-mobile" href={href('#contact')} data-track="cta_menu">Demander un devis</a>
     </nav>
-    <div style="display:flex;gap:12px;align-items:center;">
-      <button id="theme-toggle" aria-label="Basculer le thème clair/sombre">
-        <i class="bi bi-sun-fill icon-sun"></i>
-        <i class="bi bi-moon-fill icon-moon"></i>
+
+    <div class="site-header__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Activer le thème sombre">
+        <span class="icon-btn__sun"><Icon name="sun" size={18} /></span>
+        <span class="icon-btn__moon"><Icon name="moon" size={18} /></span>
       </button>
-      <a href="#contact" class="btn-cv header-cta" data-track="cta_header">
-        <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Devis gratuit
-      </a>
-      <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-controls="mobile-nav" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <a class="btn btn-primary btn-sm header-cta" href={href('#contact')} data-track="cta_header">Demander un devis</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principale" data-nav-toggle>
+        <span class="visually-hidden" data-nav-label>Ouvrir le menu</span>
+        <span class="nav-toggle__open"><Icon name="menu" size={20} /></span>
+        <span class="nav-toggle__close"><Icon name="x" size={20} /></span>
       </button>
     </div>
   </div>
 </header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--border); }
+  .site-header__inner { height: 100%; display: flex; align-items: center; gap: var(--space-5); }
+
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: -0.02em; font-size: 1.0625rem; margin-right: auto; }
+  .brand__mark { width: 28px; height: 28px; border-radius: 7px; background: #fff; padding: 2px; }
+  .brand__name span { color: var(--text-3); font-weight: 600; }
+
+  .nav__list { display: flex; gap: var(--space-1); list-style: none; }
+  .nav__link {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.75rem; border-radius: 999px;
+    color: var(--text-2); font-size: var(--fs-sm); font-weight: 550; text-decoration: none;
+  }
+  .nav__link:hover { color: var(--text); background: var(--surface); }
+  .nav__link[aria-current='true'] { color: var(--text); }
+  .nav__cta-mobile { display: none; }
+
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-2); }
+  .icon-btn {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px;
+    border: 1px solid var(--border); background: transparent; color: var(--text-2); cursor: pointer;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .icon-btn__moon, :global([data-theme='dark']) .icon-btn__sun { display: block; }
+  .icon-btn__sun, :global([data-theme='dark']) .icon-btn__moon { display: none; }
+  .nav-toggle { display: none; }
+  .nav-toggle__close { display: none; }
+  .nav-toggle[aria-expanded='true'] .nav-toggle__open { display: none; }
+  .nav-toggle[aria-expanded='true'] .nav-toggle__close { display: block; }
+
+  @media (max-width: 960px) {
+    .nav-toggle { display: grid; }
+    .header-cta { display: none; }
+    .nav {
+      position: fixed; inset: var(--header-h) 0 auto 0; z-index: 49;
+      padding: var(--space-5) 1.25rem var(--space-6);
+      background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+      display: none;
+    }
+    .nav.is-open { display: block; }
+    .nav__list { flex-direction: column; gap: 0; }
+    .nav__link { width: 100%; min-height: 48px; font-size: var(--fs-md); border-radius: var(--radius-sm); }
+    .nav__cta-mobile { display: flex; margin-top: var(--space-4); width: 100%; }
+  }
+</style>

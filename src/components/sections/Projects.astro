@@ -1,0 +1,43 @@
+---
+import ProjectCard from '../ProjectCard.astro';
+import { PROJECTS, CATEGORY_LABELS, type ProjectCategory } from '../../data/site';
+const categories = Object.entries(CATEGORY_LABELS) as [ProjectCategory, string][];
+const count = (c: ProjectCategory) => PROJECTS.filter((p) => p.category === c).length;
+---
+
+<section id="realisations" class="section" aria-labelledby="realisations-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Réalisations</p>
+      <h2 id="realisations-title">Des projets livrés, documentés en études de cas</h2>
+      <p class="lead">Contexte, problème, solution, fonctionnalités et choix techniques : chaque projet est détaillé sur sa propre page.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrer les réalisations" data-filters>
+      <button type="button" class="filter" aria-pressed="true" data-filter="all">Tous <span class="filter__count">{PROJECTS.length}</span></button>
+      {categories.map(([key, label]) => (
+        <button type="button" class="filter" aria-pressed="false" data-filter={key}>{label} <span class="filter__count">{count(key)}</span></button>
+      ))}
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+    <div class="projects" data-projects>
+      {PROJECTS.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
+  .filter {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0.375rem 0.875rem;
+    border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-2);
+    font-size: var(--fs-sm); font-weight: 550; cursor: pointer;
+  }
+  .filter:hover { color: var(--text); border-color: var(--text-3); }
+  .filter[aria-pressed='true'] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+  .filter__count { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.75; }
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  @media (max-width: 1024px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .projects { grid-template-columns: 1fr; } }
+</style>

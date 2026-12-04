@@ -1,0 +1,35 @@
+---
+import Icon from '../Icon.astro';
+const reasons = [
+  { icon: 'users', title: 'Un interlocuteur unique', text: "Vous échangez directement avec la personne qui conçoit et développe votre projet, du cadrage à la maintenance." },
+  { icon: 'shield', title: 'Sécurité dès la conception', text: "Formé en sécurité informatique, j'intègre la protection des données, des formulaires et des serveurs dès la première version." },
+  { icon: 'globe', title: 'Adapté au contexte local', text: 'Paiement Flooz et T-Money, contact WhatsApp, pages légères pour les connexions mobiles : vos outils suivent les habitudes de vos utilisateurs.' },
+  { icon: 'search', title: 'Visibilité et mesure', text: 'Référencement local, données structurées et suivi des prises de contact sont prévus dès le départ, pas ajoutés après coup.' },
+];
+---
+
+<section class="section section--alt" aria-labelledby="pourquoi-title">
+  <div class="container why">
+    <div class="section-head">
+      <p class="eyebrow">Pourquoi OpenTech Flow</p>
+      <h2 id="pourquoi-title">Une approche d'ingénieur, au service de votre activité</h2>
+    </div>
+    <ul class="why__grid">
+      {reasons.map((r) => (
+        <li class="why__item reveal">
+          <div class="icon-tile"><Icon name={r.icon} /></div>
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why__grid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+  .why__item { display: grid; gap: var(--space-3); align-content: start; }
+  .why__item p { color: var(--text-2); font-size: var(--fs-sm); }
+  @media (max-width: 1024px) { .why__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .why__grid { grid-template-columns: 1fr; } }
+</style>

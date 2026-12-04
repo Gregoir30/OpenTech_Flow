@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT, SITE } from '../data/site';
+---
+
+<BaseLayout title="Confidentialité | OpenTech Flow" description="Comment OpenTech Flow traite les informations que vous transmettez via ce site." path="confidentialite/">
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Confidentialité</p>
+      <h1>Vos données, en toute transparence</h1>
+      <p class="lead">Ce site est volontairement sobre : il ne crée pas de compte, ne dépose pas de cookie publicitaire et ne stocke pas vos messages.</p>
+
+      <h2>Formulaire de contact</h2>
+      <p>Le formulaire prépare un message dans WhatsApp ou dans votre messagerie électronique. Aucune donnée n'est envoyée à un serveur d'OpenTech Flow : c'est vous qui choisissez d'envoyer le message. Les informations reçues (nom, email, téléphone, description du projet) servent uniquement à répondre à votre demande et ne sont ni revendues ni cédées.</p>
+
+      <h2>Mesure d'audience</h2>
+      <p>Le site prépare des événements de mesure (clics sur les boutons de contact, par exemple) destinés à un éventuel outil de mesure d'audience. À la date du {new Date(SITE.lastUpdate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}, aucun outil de ce type n'est activé.</p>
+
+      <h2>Stockage local</h2>
+      <p>Votre choix de thème (clair ou sombre) est enregistré dans votre navigateur. Il n'est jamais transmis.</p>
+
+      <h2>Hébergement</h2>
+      <p>Le site est hébergé par GitHub Pages (GitHub, Inc.), qui peut enregistrer des journaux techniques de connexion, comme l'adresse IP, pour assurer la sécurité du service.</p>
+
+      <h2>Vos droits</h2>
+      <p>Vous pouvez demander l'accès à vos informations, leur correction ou leur suppression en écrivant à <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 720px; display: grid; gap: var(--space-4); }
+  .prose h2 { font-size: var(--fs-h3); margin-top: var(--space-5); }
+  .prose p:not(.eyebrow):not(.lead) { color: var(--text-2); }
+</style>

@@ -1,29 +1,26 @@
-# Grégoir SABA · OpenTech Flow
+# OpenTech Flow · Grégoir SABA
 
-> Développeur web et mobile basé à Lomé (Togo). Création de sites web professionnels, d'applications mobiles Flutter, d'applications de gestion sur mesure, audits de sécurité web et installation réseau. Intégration des paiements Flooz, T-Money et Orange Money.
+> OpenTech Flow est l'activité de Grégoir SABA, développeur web et mobile basé à Lomé (Togo), en formation de sécurité informatique. Conception de sites web professionnels, d'applications métier et mobiles, audits de sécurité applicative, réseaux et administration de serveurs.
 
-## Services
-- Site web professionnel : dès 150 000 FCFA, 7 à 10 jours ouvrés en moyenne, référencement local inclus
-- Application mobile Flutter (Android et iOS) : dès 250 000 FCFA, 2 à 4 semaines en moyenne
-- Application de gestion sur mesure (ventes, stocks, chantiers, écoles) : sur devis
-- Audit de sécurité web (méthode OWASP) : dès 180 000 FCFA
-- Réseau et administration de serveurs Linux : dès 120 000 FCFA
+## Services (prix de départ indicatifs)
+- Développement web et applications métier : à partir de 150 000 FCFA
+- Développement mobile Flutter (Android, iOS) : à partir de 250 000 FCFA
+- Cybersécurité et audit applicatif (méthode OWASP) : à partir de 180 000 FCFA
+- Réseaux et infrastructures : à partir de 120 000 FCFA
+- Administration système et serveurs Linux : à partir de 120 000 FCFA
 
-## Réalisations
-- INNOVE CORP, bureau d'études BTP à Lomé : https://innove-corp.com
-- ETTIAM, entreprise de BTP et de chaudronnerie à Lomé : https://ettiam.net
+## Réalisations clients
+- INNOVE CORP, bureau d'études techniques BTP : https://innove-corp.com
+- ETTIAM, entreprise de BTP et de maintenance : https://ettiam.net
 - Business Connect, portail d'importation Chine-Togo : https://business-connect.pro
-- Ahoeflix : location de films en streaming avec paiement Mobile Money (Next.js, Flutter, Laravel)
 
-## Profil
-- Licence professionnelle en sécurité informatique en cours, Lucas University College (Lomé)
-- Formateur en informatique au CSB EMGE (Lomé), de septembre 2022 à avril 2026
-- Technologies : Laravel, PHP, React, Next.js, Flutter, Firebase, Linux, Nginx
+## Pages
+- Accueil : https://gregoir30.github.io/OpenTech_Flow/
+- Études de cas : https://gregoir30.github.io/OpenTech_Flow/realisations/innove-corp/ (et les autres pages de /realisations/)
 
 ## Contact
 - Téléphone et WhatsApp : +228 90 41 61 17
 - Email : contact@gregoirservices.tg
 - Localisation : Avédji, Lomé, Togo
-- Site : https://gregoir30.github.io/OpenTech_Flow/
 - GitHub : https://github.com/Gregoir30
 - LinkedIn : https://www.linkedin.com/in/gregoirsaba/

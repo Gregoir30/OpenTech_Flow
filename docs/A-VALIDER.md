@@ -1,0 +1,35 @@
+# Points à valider par Grégoir SABA
+
+Les informations ci-dessous sont incertaines ou ont été rédigées pendant la refonte. Elles sont conservées en l'état ou formulées prudemment, en attendant une confirmation. Elles se modifient toutes dans `src/data/site.ts`, sauf mention contraire.
+
+## Contenu à confirmer
+
+| Élément | Situation actuelle | Action attendue |
+| --- | --- | --- |
+| Adresse email `contact@gregoirservices.tg` | Affichée partout, non testée | Vérifier qu'elle reçoit les messages |
+| Activité indépendante « depuis 2021 » | Reprise de l'ancien site | Confirmer l'année |
+| Licence professionnelle | Ancien site : « 2022 à aujourd'hui » ; affichée « En cours » | Indiquer l'année de début et l'année d'obtention prévue |
+| Certification D-Clic (OIF) | Ancien site : « Certifié OIF » et « 2026 (en cours) » ; affichée « en cours » | Indiquer le statut exact |
+| Niveaux de compétence | Repris de l'ancien site, sans pourcentage | Ajuster si nécessaire |
+| INNOVE CORP : technologies | Ancien site : React, Tailwind, Netlify ; affiché : Laravel, Blade, Livewire | Confirmer |
+| ETTIAM : technologies | Ancien site : HTML, CSS, JavaScript ; affiché : PHP, Bootstrap 5 | Confirmer |
+| ETTIAM : adresse | Le site d'ETTIAM déclare `ettiam.com` comme adresse canonique mais ses liens pointent vers `ettiam.net` | Corriger sur le site d'ETTIAM |
+| Business Connect | Description reprise de l'ancien site | Préciser le rôle de Grégoir et les fonctionnalités |
+| Ahoeflix | Statut (en ligne, en test, en développement) non précisé | Indiquer le statut, ajouter un lien et de vraies captures |
+| Projets personnels (boutique, portail universitaire, VOD, etc.) | Descriptions reprises de l'ancien site | Ajouter un lien vers le dépôt GitHub (`repoUrl`) si public |
+| Texte « vision » de la section À propos | Rédigé pendant la refonte | Relire et adapter à vos mots |
+| Délai de réponse « sous 24 h ouvrées » et garantie de 30 jours | Repris de l'ancien site | Confirmer que ces engagements sont tenables |
+| CV PDF | Fichier Canva de novembre 2025, intitulé « Stagiaire en cybersécurité » | Remplacer par un CV à jour, au format texte (accessible) |
+
+## Éléments retirés, à rétablir seulement avec preuve
+
+- **Témoignages** (Jean K., Sarah M., Paul A.) : impossibles à vérifier, photos identiques ; retirés. Pour en ajouter, obtenir un avis écrit et l'autorisation de publier le nom et l'entreprise ;
+- **compteurs** « 50+ projets, 4+ années, 10+ audits » : non justifiés ; retirés ;
+- **références Twitter** (`@GregoirSABA`) : compte non vérifié ; retiré des métadonnées ;
+- **sortie simulée « Security Hardening Audit: PASSED »** dans la console : pouvait laisser croire à un audit réel ; retirée.
+
+## Ressources à fournir
+
+- un logo vectoriel (SVG) : l'icône du site est actuellement découpée dans un PNG de 400 px ;
+- de vraies captures d'écran d'Ahoeflix (le visuel actuel est une illustration) ;
+- les codes de vérification Google Search Console et Bing Webmaster Tools (emplacement prévu dans `src/layouts/BaseLayout.astro`).

@@ -1,0 +1,133 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { PROJECTS, SITE, type Project } from '../../data/site';
+import { projectImage } from '../../utils/projectImages';
+import { withBase } from '../../utils/urls';
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const path = `realisations/${p.slug}/`;
+const img = projectImage(p.image);
+const others = PROJECTS.filter((o) => o.slug !== p.slug && (o.category === p.category || o.featured)).slice(0, 3);
+
+const jsonLd = [
+  {
+    '@type': 'CreativeWork',
+    '@id': `${SITE.url}${path}#projet`,
+    name: p.title,
+    headline: `${p.title} : ${p.type}`,
+    description: p.summary,
+    url: `${SITE.url}${path}`,
+    creator: { '@id': `${SITE.url}#person` },
+    keywords: p.stack.join(', '),
+    inLanguage: 'fr',
+    ...(p.liveUrl ? { sameAs: p.liveUrl } : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${SITE.url}#realisations` },
+      { '@type': 'ListItem', position: 3, name: p.title, item: `${SITE.url}${path}` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${p.title} : ${p.type.toLowerCase()} | Étude de cas OpenTech Flow`}
+  description={`${p.summary} Contexte, solution et technologies (${p.stack.slice(0, 3).join(', ')}).`}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <article class="case">
+    <header class="container case__head">
+      <nav aria-label="Fil d'Ariane" class="crumbs">
+        <ol>
+          <li><a href={withBase('')}>Accueil</a></li>
+          <li><a href={`${withBase('')}#realisations`}>Réalisations</a></li>
+          <li aria-current="page">{p.title}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">{p.type}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+      <dl class="case__meta">
+        {p.client && <div><dt>Client</dt><dd>{p.client}</dd></div>}
+        <div><dt>Technologies</dt><dd>{p.stack.join(', ')}</dd></div>
+        {p.liveUrl && <div><dt>En ligne</dt><dd><a href={p.liveUrl} target="_blank" rel="noopener">{p.liveUrl.replace(/^https?:\/\//, '')}<span class="visually-hidden"> (nouvel onglet)</span></a></dd></div>}
+        {p.repoUrl && <div><dt>Code source</dt><dd><a href={p.repoUrl} target="_blank" rel="noopener">Dépôt GitHub</a></dd></div>}
+      </dl>
+    </header>
+
+    <figure class="container case__figure">
+      <Picture src={img} formats={['avif', 'webp']} widths={[640, 960, 1280]} sizes="(max-width: 1220px) 100vw, 1180px" alt={p.imageAlt} loading="eager" fetchpriority="high" />
+      {p.imageIsIllustration && <figcaption class="small muted">Visuel de présentation ; les captures d'écran seront ajoutées.</figcaption>}
+    </figure>
+
+    <div class="container case__body">
+      <section aria-labelledby="ctx"><h2 id="ctx">Contexte</h2><p>{p.context}</p></section>
+      <section aria-labelledby="pb"><h2 id="pb">Problème</h2><p>{p.problem}</p></section>
+      <section aria-labelledby="sol"><h2 id="sol">Solution</h2><p>{p.solution}</p></section>
+      <section aria-labelledby="fct">
+        <h2 id="fct">Fonctionnalités principales</h2>
+        <ul class="checklist">{p.features.map((f) => <li><Icon name="check" size={18} />{f}</li>)}</ul>
+      </section>
+      {p.architecture && <section aria-labelledby="arch"><h2 id="arch">Architecture technique</h2><p>{p.architecture}</p></section>}
+      {p.results?.length ? (
+        <section aria-labelledby="res"><h2 id="res">Résultats</h2><ul class="checklist">{p.results.map((r) => <li><Icon name="check" size={18} />{r}</li>)}</ul></section>
+      ) : null}
+      <section aria-labelledby="tech">
+        <h2 id="tech">Technologies</h2>
+        <ul class="tags">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+      </section>
+    </div>
+
+    <aside class="container case__cta" aria-label="Demander un projet similaire">
+      <div>
+        <h2>Un projet comparable ?</h2>
+        <p class="muted">Décrivez votre besoin : vous recevez une réponse et un devis gratuit.</p>
+      </div>
+      <a class="btn btn-primary" href={`${withBase('')}#contact`} data-track={`cta_case_${p.slug}`}>Demander un devis <Icon name="arrow-right" size={18} /></a>
+    </aside>
+  </article>
+
+  {others.length > 0 && (
+    <section class="section section--alt" aria-labelledby="autres">
+      <div class="container">
+        <h2 id="autres" class="others__title">Autres réalisations</h2>
+        <div class="others">{others.map((o) => <ProjectCard project={o} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .case__head { padding-top: var(--space-7); max-width: 900px; margin-inline: auto; }
+  .case__head > * + * { margin-top: var(--space-4); }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--fs-sm); color: var(--text-3); }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--border-strong); }
+  .crumbs a { color: var(--text-2); }
+  .case__meta { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-7); margin-top: var(--space-6) !important; padding-top: var(--space-5); border-top: 1px solid var(--border); }
+  .case__meta dt { font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); }
+  .case__meta dd { margin: 4px 0 0; font-size: var(--fs-sm); font-weight: 600; }
+  .case__figure { margin-block: var(--space-7); }
+  .case__figure :global(img) { width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface-2); }
+  .case__figure figcaption { margin-top: var(--space-3); text-align: center; }
+  .case__body { max-width: 760px; margin-inline: auto; display: grid; gap: var(--space-7); padding-bottom: var(--space-8); }
+  .case__body h2 { font-size: var(--fs-h3); margin-bottom: var(--space-3); }
+  .case__body p { color: var(--text-2); }
+  .case__cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-5); padding: var(--space-6); margin-bottom: var(--space-8); border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface); }
+  .case__cta h2 { font-size: var(--fs-h3); }
+  .others__title { font-size: var(--fs-h3); margin-bottom: var(--space-6); }
+  .others { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  @media (max-width: 1024px) { .others { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .others { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,93 @@
+---
+import Icon from '../Icon.astro';
+import { SERVICES, formatFCFA } from '../../data/site';
+
+/** Délais de base (jours ouvrés) par type de projet */
+const baseDays: Record<string, number> = { web: 7, mobile: 14, audit: 5, reseau: 4, serveur: 4 };
+const types = SERVICES.filter((s) => s.priceFrom).map((s) => ({ id: s.id, label: s.title, price: s.priceFrom!, days: baseDays[s.id] }));
+const addons = [
+  { id: 'paiement', label: 'Paiement mobile (Flooz, T-Money)', price: 50000, days: 3 },
+  { id: 'comptes', label: 'Comptes utilisateurs et rôles', price: 40000, days: 2 },
+  { id: 'durcissement', label: 'Sécurisation renforcée du serveur', price: 35000, days: 2 },
+  { id: 'design', label: 'Design sur mesure et animations', price: 30000, days: 2 },
+];
+const first = types[0];
+---
+
+<section id="tarifs" class="section section--alt pricing" aria-labelledby="tarifs-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Tarifs</p>
+      <h2 id="tarifs-title">Estimez votre budget en une minute</h2>
+      <p class="lead">Une première estimation, sans engagement. Le devis définitif, gratuit, est établi après un échange sur votre projet.</p>
+    </div>
+
+    <form class="estimator card" data-estimator aria-describedby="estimator-note">
+      <div class="estimator__options">
+        <fieldset class="field">
+          <legend>Type de projet</legend>
+          <div class="choice-group">
+            {types.map((t, i) => (
+              <label class="choice">
+                <input type="radio" name="type" value={t.id} data-price={t.price} data-days={t.days} data-label={t.label} checked={i === 0} />
+                <span>{t.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Options</legend>
+          <div class="estimator__checks">
+            {addons.map((a) => (
+              <label class="check">
+                <input type="checkbox" name="addons" value={a.id} data-price={a.price} data-days={a.days} data-label={a.label} />
+                <span>{a.label}</span>
+                <span class="check__price">+ {formatFCFA(a.price)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Délai</legend>
+          <div class="choice-group">
+            <label class="choice"><input type="radio" name="urgence" value="standard" data-mult="1" checked /><span>Standard</span></label>
+            <label class="choice"><input type="radio" name="urgence" value="express" data-mult="1.25" /><span>Express (délai réduit d'environ 25 %, tarif +25 %)</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="estimator__result">
+        <p class="estimator__label">Budget estimé à partir de</p>
+        <output class="estimator__price" name="prix" data-out-price aria-live="polite">{formatFCFA(first.price)}</output>
+        <p class="estimator__days">Délai indicatif : <output data-out-days aria-live="polite">{first.days} à {first.days + 3} jours ouvrés</output></p>
+        <button type="submit" class="btn btn-whatsapp btn-block" data-track="estimator_whatsapp">
+          <Icon name="whatsapp" size={18} /> Recevoir mon devis sur WhatsApp
+        </button>
+        <a class="btn btn-secondary btn-block" href="#contact" data-estimator-to-form data-track="estimator_form">Compléter ma demande</a>
+        <p id="estimator-note" class="small muted">Estimation indicative, calculée dans votre navigateur. Aucune donnée n'est envoyée sans votre action.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .estimator { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--space-7); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .estimator__options { display: grid; gap: var(--space-6); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { margin-bottom: var(--space-3); padding: 0; }
+  .estimator__checks { display: grid; gap: var(--space-2); }
+  .check {
+    display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center;
+    min-height: 48px; padding: 0.625rem 0.875rem; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; font-size: var(--fs-sm);
+  }
+  .check:has(input:checked) { border-color: var(--text); }
+  .check input { width: 18px; height: 18px; accent-color: var(--text); }
+  .check__price { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
+  .estimator__result { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-6); border-radius: var(--radius); background: var(--surface); position: sticky; top: calc(var(--header-h) + 16px); }
+  .estimator__label { font-size: var(--fs-sm); color: var(--text-3); }
+  .estimator__price { font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .estimator__days { font-size: var(--fs-sm); color: var(--text-2); margin-bottom: var(--space-3); }
+  @media (max-width: 900px) { .estimator { grid-template-columns: 1fr; } .estimator__result { position: static; } }
+</style>

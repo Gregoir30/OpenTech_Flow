@@ -1,32 +1,61 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import CyberTerminal from '../components/CyberTerminal.astro';
-import Services from '../components/Services.astro';
-import Process from '../components/Process.astro';
-import Skills from '../components/Skills.astro';
-import Resume from '../components/Resume.astro';
-import Portfolio from '../components/Portfolio.astro';
-import Devis from '../components/Devis.astro';
-import WhyMe from '../components/WhyMe.astro';
-import ClientsStrip from '../components/ClientsStrip.astro';
-import FAQ from '../components/FAQ.astro';
-import ContactCTA from '../components/ContactCTA.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Services from '../components/sections/Services.astro';
+import Projects from '../components/sections/Projects.astro';
+import Why from '../components/sections/Why.astro';
+import Process from '../components/sections/Process.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import About from '../components/sections/About.astro';
+import Console from '../components/sections/Console.astro';
+import Faq from '../components/sections/Faq.astro';
+import Contact from '../components/sections/Contact.astro';
+import { SITE, SERVICES, PROJECTS, FAQ } from '../data/site';
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    '@id': `${SITE.url}#webpage`,
+    url: SITE.url,
+    name: SITE.defaultTitle,
+    isPartOf: { '@id': `${SITE.url}#website` },
+    about: { '@id': `${SITE.url}#organization` },
+    dateModified: SITE.lastUpdate,
+    inLanguage: 'fr',
+  },
+  {
+    '@type': 'OfferCatalog',
+    '@id': `${SITE.url}#offres`,
+    name: 'Services OpenTech Flow',
+    itemListElement: SERVICES.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.summary, provider: { '@id': `${SITE.url}#organization` } },
+      ...(s.priceFrom ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: s.priceFrom, priceCurrency: 'XOF' } } : {}),
+    })),
+  },
+  {
+    '@type': 'ItemList',
+    '@id': `${SITE.url}#realisations`,
+    name: 'Réalisations OpenTech Flow',
+    itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}realisations/${p.slug}/`, name: p.title })),
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE.url}#faq`,
+    mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
 ---
 
-<MainLayout>
+<BaseLayout jsonLd={jsonLd}>
   <Hero />
-  <ClientsStrip />
   <Services />
-  <Portfolio />
-  <WhyMe />
+  <Projects />
+  <Why />
   <Process />
-  <Devis />
+  <Pricing />
   <About />
-  <CyberTerminal />
-  <Resume />
-  <Skills />
-  <FAQ />
-  <ContactCTA />
-</MainLayout>
+  <Console />
+  <Faq />
+  <Contact />
+</BaseLayout>
