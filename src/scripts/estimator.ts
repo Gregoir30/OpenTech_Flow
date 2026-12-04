@@ -19,7 +19,22 @@ export function initEstimator() {
     return { type, addons, urg, est };
   };
 
+  /** N'affiche que les options pertinentes pour le type de prestation choisi */
+  const filterAddons = () => {
+    const type = form.querySelector<HTMLInputElement>('input[name="type"]:checked')!.value;
+    let visible = 0;
+    form.querySelectorAll<HTMLElement>('[data-addon-for]').forEach((label) => {
+      const applies = (label.dataset.addonFor ?? '').split(' ').includes(type);
+      label.hidden = !applies;
+      if (applies) visible++;
+      else label.querySelector<HTMLInputElement>('input')!.checked = false;
+    });
+    const none = form.querySelector<HTMLElement>('[data-no-addons]');
+    if (none) none.hidden = visible > 0;
+  };
+
   const render = () => {
+    filterAddons();
     const { est } = read();
     outPrice.value = formatFCFA(est.price);
     outDays.value = `${est.days} à ${est.daysMax} jours ouvrés`;

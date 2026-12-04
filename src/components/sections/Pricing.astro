@@ -6,10 +6,10 @@ import { SERVICES, formatFCFA } from '../../data/site';
 const baseDays: Record<string, number> = { web: 7, mobile: 14, audit: 5, reseau: 4, serveur: 4 };
 const types = SERVICES.filter((s) => s.priceFrom).map((s) => ({ id: s.id, label: s.title, price: s.priceFrom!, days: baseDays[s.id] }));
 const addons = [
-  { id: 'paiement', label: 'Paiement mobile (Flooz, T-Money)', price: 50000, days: 3 },
-  { id: 'comptes', label: 'Comptes utilisateurs et rôles', price: 40000, days: 2 },
-  { id: 'durcissement', label: 'Sécurisation renforcée du serveur', price: 35000, days: 2 },
-  { id: 'design', label: 'Design sur mesure et animations', price: 30000, days: 2 },
+  { id: 'paiement', label: 'Paiement mobile (Flooz, T-Money)', price: 50000, days: 3, for: ['web', 'mobile'] },
+  { id: 'comptes', label: 'Comptes utilisateurs et rôles', price: 40000, days: 2, for: ['web', 'mobile'] },
+  { id: 'durcissement', label: 'Sécurisation renforcée du serveur', price: 35000, days: 2, for: ['web', 'serveur'] },
+  { id: 'design', label: 'Design sur mesure et animations', price: 30000, days: 2, for: ['web', 'mobile'] },
 ];
 const first = types[0];
 ---
@@ -40,12 +40,13 @@ const first = types[0];
           <legend>Options</legend>
           <div class="estimator__checks">
             {addons.map((a) => (
-              <label class="check">
+              <label class="check" data-addon-for={a.for.join(' ')} hidden={!a.for.includes(first.id)}>
                 <input type="checkbox" name="addons" value={a.id} data-price={a.price} data-days={a.days} data-label={a.label} />
                 <span>{a.label}</span>
                 <span class="check__price">+ {formatFCFA(a.price)}</span>
               </label>
             ))}
+            <p class="small muted" data-no-addons hidden={addons.some((a) => a.for.includes(first.id))}>Pas d'option pour ce type de prestation : le périmètre est précisé lors du devis.</p>
           </div>
         </fieldset>
 
@@ -82,6 +83,7 @@ const first = types[0];
     display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center;
     min-height: 48px; padding: 0.625rem 0.875rem; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; font-size: var(--fs-sm);
   }
+  .check[hidden] { display: none; }
   .check:has(input:checked) { border-color: var(--text); }
   .check input { width: 18px; height: 18px; accent-color: var(--text); }
   .check__price { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); }
