@@ -2,27 +2,31 @@
 ---
 
 <!-- MODAL PROJET DETAILS -->
-<div class="project-modal" id="project-modal" aria-hidden="true" role="dialog">
+<div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-backdrop" onclick="closeProjectModal()"></div>
   <div class="modal-content">
     <button class="modal-close" onclick="closeProjectModal()" aria-label="Fermer la modal"><i
         class="bi bi-x-lg"></i></button>
     <div class="modal-grid">
       <div class="modal-img-wrap">
-        <img id="modal-img" src="" alt="Aperçu du projet" />
+        <img id="modal-img" alt="" />
       </div>
       <div class="modal-info">
-        <span class="modal-cat" id="modal-cat">Développement Web</span>
-        <h3 id="modal-title">Nom du Projet</h3>
-        <p id="modal-desc">Description détaillée de la réalisation, architecture mise en place et technologies exploitées.</p>
+        <span class="modal-cat" id="modal-cat"></span>
+        <h3 id="modal-title"></h3>
+        <dl class="modal-case">
+          <dt>Le besoin</dt><dd id="modal-need"></dd>
+          <dt>La solution</dt><dd id="modal-solution"></dd>
+          <dt>Le résultat</dt><dd id="modal-result"></dd>
+        </dl>
         <div class="modal-tags" id="modal-tags"></div>
         <div class="modal-actions">
-          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            <i class="bi bi-box-arrow-up-right"></i> Démo en direct
+          <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn-outline" hidden>
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Visiter le site
           </a>
-          <button type="button" class="btn-outline" onclick="closeProjectModal()">
-            <i class="bi bi-x-circle"></i> Fermer
-          </button>
+          <a id="modal-quote" href="#contact" class="btn-primary" onclick="closeProjectModal()" data-track="cta_modal_devis">
+            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Je veux un projet similaire
+          </a>
         </div>
       </div>
     </div>
@@ -33,11 +37,36 @@
 <div id="toast-container" class="toast-container"></div>
 
 <footer role="contentinfo">
-  <div class="footer-inner">
-    <div class="footer-logo">Grégoir<span>.</span>SABA</div>
-    <p>© 2026 Grégoir SABA — Développeur Web &amp; Applications Métier | OpenTech Flow, Lomé, Togo.</p>
-    <p style="font-size:0.75rem;color:var(--text-dim);">Tous droits réservés.</p>
+  <div class="footer-inner footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">Grégoir<span>.</span>SABA</div>
+      <p>Création de sites web, d'applications mobiles et d'outils de gestion à Lomé, Togo.</p>
+      <a href="#contact" class="btn-primary footer-cta" data-track="cta_footer"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Devis gratuit</a>
+    </div>
+    <nav class="footer-col" aria-label="Liens du pied de page">
+      <p class="footer-title">Services</p>
+      <ul>
+        <li><a href="#services">Site web professionnel</a></li>
+        <li><a href="#services">Application mobile Flutter</a></li>
+        <li><a href="#services">Application de gestion</a></li>
+        <li><a href="#services">Audit de sécurité</a></li>
+      </ul>
+    </nav>
+    <address class="footer-col">
+      <p class="footer-title">Contact</p>
+      <ul>
+        <li><a href="tel:+22890416117" data-track="click_telephone">+228 90 41 61 17</a></li>
+        <li><a href="mailto:contact@gregoirservices.tg" data-track="click_email">contact@gregoirservices.tg</a></li>
+        <li>Avédji, Lomé, Togo</li>
+        <li class="footer-social">
+          <a href="https://github.com/Gregoir30" target="_blank" rel="noopener me" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/gregoirsaba/" target="_blank" rel="noopener me" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://wa.me/22890416117" target="_blank" rel="noopener" aria-label="WhatsApp" data-track="click_whatsapp"><i class="bi bi-whatsapp"></i></a>
+        </li>
+      </ul>
+    </address>
   </div>
+  <p class="footer-copy">© 2026 Grégoir SABA, OpenTech Flow. Tous droits réservés.</p>
 </footer>
 
 <button id="back-top" aria-label="Retour en haut">

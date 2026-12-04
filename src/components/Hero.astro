@@ -5,7 +5,7 @@ import { withBase } from '../utils/urls';
 <!-- HERO SECTION AVEC VIDÉO LOCALE -->
 <section id="home" class="hero hero-kingfisher is-revealed" aria-label="Introduction">
   <!-- Background Video (fichier local optimisé) -->
-  <video id="hero-video" class="hero-video" autoplay loop muted playsinline preload="metadata">
+  <video id="hero-video" class="hero-video" autoplay loop muted playsinline preload="none" aria-hidden="true">
     <source src={withBase("asset/video/hero.mp4")} type="video/mp4" />
   </video>
 
@@ -24,30 +24,36 @@ import { withBase } from '../utils/urls';
         <div class="hero-badge-wrap rv" style="--d: 1;">
           <div class="kingfisher-badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            <span>DÉVELOPPEMENT WEB · APPLICATIONS MÉTIER · SOLUTIONS NUMÉRIQUES</span>
+            <span>DÉVELOPPEUR WEB &amp; MOBILE · LOMÉ, TOGO</span>
           </div>
         </div>
 
         <h1 class="hero-title rv" style="--d: 2;">
-          Transformez vos idées en solutions numériques <span class="highlight">utiles à votre activité.</span>
+          Un site ou une application qui vous apporte <span class="highlight">de vrais clients.</span>
         </h1>
 
         <p class="hero-lede rv" style="--d: 3;">
-          Je conçois des sites web professionnels et des applications métier sur mesure pour aider les entreprises, les organisations et les entrepreneurs à mieux gérer leurs activités, servir leurs clients et développer leur présence numérique.
+          Je crée des sites web, des applications mobiles et des outils de gestion pour les entreprises du Togo : rapides, sécurisés, visibles sur Google et prêts à encaisser par Flooz ou T-Money.
         </p>
 
         <div class="hero-author-tag rv" style="--d: 3;">
-          <strong>Grégoir SABA</strong> — Développeur web et mobile | Fondateur d’OpenTech Flow, Lomé, Togo.
+          <strong>Grégoir SABA</strong>, développeur web et mobile, fondateur d’OpenTech Flow
         </div>
 
         <div class="hero-actions rv" style="--d: 4;">
-          <a href="#contact" class="btn-primary" style="font-weight:700;letter-spacing:0.02em;">
-            <i class="bi bi-chat-dots-fill"></i> Discutons de votre projet
+          <a href="#contact" class="btn-primary" style="font-weight:700;letter-spacing:0.02em;" data-track="cta_hero_devis">
+            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Obtenir un devis gratuit
           </a>
-          <a href="#portfolio" class="btn-secondary" style="font-weight:600;">
-            <i class="bi bi-grid-fill"></i> Découvrir mes réalisations
+          <a href="#portfolio" class="btn-secondary" style="font-weight:600;" data-track="cta_hero_portfolio">
+            <i class="bi bi-grid-fill" aria-hidden="true"></i> Voir mes réalisations
           </a>
         </div>
+
+        <ul class="hero-reassurance rv" style="--d: 4;" aria-label="Engagements">
+          <li><i class="bi bi-clock-history" aria-hidden="true"></i> Réponse sous 24 h</li>
+          <li><i class="bi bi-cash-coin" aria-hidden="true"></i> Devis gratuit et détaillé</li>
+          <li><i class="bi bi-shield-check" aria-hidden="true"></i> 30 jours de garantie</li>
+        </ul>
 
         <div class="hero-quick-contact rv" style="--d: 4;">
           <button class="chip-copy" onclick="copyContact('contact@gregoirservices.tg')" title="Cliquer pour copier l'email">
@@ -64,19 +70,19 @@ import { withBase } from '../utils/urls';
         <div class="hero-img-ring" aria-hidden="true"></div>
         <div class="hero-img-ring-2" aria-hidden="true"></div>
         <img
-          src={withBase("asset/images/my_profile.png")}
-          alt="Grégoir SABA — Développeur Web et Applications Métier à Lomé, Togo | Fondateur OpenTech Flow"
+          src={withBase("asset/images/my_profile.webp")}
+          alt="Portrait de Grégoir SABA, développeur web et mobile à Lomé"
           class="hero-photo"
           loading="eager"
           fetchpriority="high"
           decoding="async"
           width="400"
-          height="380"
+          height="400"
         />
         <div class="hero-stats">
-          <div class="stat-chip"><strong>50+</strong><span>Projets</span></div>
-          <div class="stat-chip"><strong>4+</strong><span>Années</span></div>
-          <div class="stat-chip"><strong>10+</strong><span>Audits</span></div>
+          <div class="stat-chip"><strong>Web</strong><span>Laravel · Next.js</span></div>
+          <div class="stat-chip"><strong>Mobile</strong><span>Flutter</span></div>
+          <div class="stat-chip"><strong>Paiement</strong><span>Flooz · T-Money</span></div>
         </div>
       </div>
     </div>
@@ -107,7 +113,9 @@ import { withBase } from '../utils/urls';
 <script is:inline>
   (function () {
     const video = document.getElementById('hero-video');
-    if (video) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (video && reduce) { video.removeAttribute('autoplay'); video.pause(); }
+    else if (video) {
       video.muted = true;
       const playPromise = video.play();
       if (playPromise !== undefined) {

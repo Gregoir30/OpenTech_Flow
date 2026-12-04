@@ -5,37 +5,52 @@ const services = [
   {
     number: "01",
     icon: "bi-globe2",
-    title: "Développement Web",
-    description: "Création de sites et d'applications web modernes — E-commerce, Vitrine, SaaS, Portails — avec PHP/Laravel, JavaScript (React, Node.js) et les meilleures pratiques OWASP intégrées dès la conception.",
-    tags: ["Laravel", "React", "Node.js", "MySQL"]
+    service: "web",
+    title: "Site web professionnel",
+    audience: "Entreprises, commerces, ONG",
+    description: "Un site rapide, adapté au mobile et bien placé sur Google à Lomé, qui transforme vos visiteurs en appels, messages WhatsApp et demandes de devis.",
+    price: "Dès 150 000 FCFA",
+    tags: ["Laravel", "React", "SEO local"]
   },
   {
     number: "02",
     icon: "bi-phone-fill",
-    title: "Développement Mobile",
-    description: "Conception d'applications mobiles cross-platform iOS & Android avec <strong>Flutter & Dart</strong>, intégration <strong>Firebase</strong> (Auth, Firestore, Cloud Storage, Notifications push) pour des apps performantes et scalables.",
-    tags: ["Flutter", "Dart", "Firebase", "Android / iOS"]
+    service: "mobile",
+    title: "Application mobile",
+    audience: "Services, livraison, vente",
+    description: "Une application Android et iOS développée avec <strong>Flutter</strong>, avec paiement <strong>Flooz, T-Money</strong> ou carte et notifications pour fidéliser vos clients.",
+    price: "Dès 250 000 FCFA",
+    tags: ["Flutter", "Firebase", "Mobile Money"]
   },
   {
     number: "03",
-    icon: "bi-shield-lock-fill",
-    title: "Audit & Pentesting",
-    description: "Tests d'intrusion éthiques (OWASP Top 10) pour identifier les vulnérabilités de vos systèmes avant les attaquants. Rapport détaillé et roadmap de remédiation priorisée.",
-    tags: ["OWASP", "Kali Linux", "Burp Suite", "Nmap"]
+    icon: "bi-kanban-fill",
+    service: "web",
+    title: "Application de gestion",
+    audience: "PME, écoles, chantiers",
+    description: "Un outil sur mesure pour suivre ventes, stocks, chantiers ou élèves, accessible partout et pensé pour les personnes qui l'utilisent chaque jour.",
+    price: "Sur devis",
+    tags: ["Laravel", "Next.js", "Tableaux de bord"]
   },
   {
     number: "04",
-    icon: "bi-diagram-3-fill",
-    title: "Configuration Réseau",
-    description: "Installation, configuration et sécurisation d'équipements réseau : routeurs, switches, points d'accès Wi-Fi, pare-feux (pfSense, UFW), VPN et VLAN. Câblage structuré et plan d'adressage IP.",
-    tags: ["Cisco", "pfSense", "VPN", "VLAN"]
+    icon: "bi-shield-lock-fill",
+    service: "audit",
+    title: "Audit de sécurité",
+    audience: "Sites et plateformes en ligne",
+    description: "Je teste votre site comme le ferait un attaquant (méthode OWASP) et je vous remets un rapport clair : failles classées par gravité et corrections prioritaires.",
+    price: "Dès 180 000 FCFA",
+    tags: ["OWASP", "Burp Suite", "Nmap"]
   },
   {
     number: "05",
-    icon: "bi-server",
-    title: "Administration Serveur",
-    description: "Déploiement et maintenance de serveurs Linux (Debian/Ubuntu), mise en place de monitoring (Fail2Ban, Zabbix), configuration Apache/Nginx, et hardening complet pour une disponibilité maximale.",
-    tags: ["Linux", "Nginx", "Docker", "Fail2Ban"]
+    icon: "bi-hdd-network-fill",
+    service: "reseau",
+    title: "Réseau et serveurs",
+    audience: "Bureaux, écoles, commerces",
+    description: "Installation et sécurisation de votre réseau (Wi-Fi, pare-feu, VPN) et de vos serveurs Linux, pour un service stable et protégé.",
+    price: "Dès 120 000 FCFA",
+    tags: ["Linux", "pfSense", "Nginx"]
   }
 ];
 ---
@@ -44,8 +59,8 @@ const services = [
 <section id="services" class="services" aria-label="Mes services">
   <div class="container">
     <div class="section-label">Services</div>
-    <h2 class="section-title">Ce que je fais</h2>
-    <p class="section-desc">Une offre complète alliant développement web & mobile sur-mesure, cybersécurité et infrastructure réseau.</p>
+    <h2 class="section-title">Ce que je peux faire pour vous</h2>
+    <p class="section-desc">Des solutions concrètes, avec un prix de départ affiché et un devis gratuit pour votre projet.</p>
     <div class="services-grid">
       {services.map((service) => (
         <ServiceCard {...service} />

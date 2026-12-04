@@ -4,41 +4,40 @@
 <!-- DEVIS EXPRESS -->
 <section id="devis" class="devis-section" aria-label="Calculateur de Devis Express">
   <div class="container">
-    <div class="section-label">Estimation Express</div>
-    <h2 class="section-title">Configurez votre projet en 1 min</h2>
-    <p class="section-desc">Sélectionnez vos besoins pour obtenir une estimation instantanée de coût et de délai,
-      puis envoyez-la directement sur WhatsApp.</p>
+    <div class="section-label">Tarifs</div>
+    <h2 class="section-title">Estimez votre budget en 1 minute</h2>
+    <p class="section-desc">Choisissez vos besoins : le prix et le délai s'affichent aussitôt. Envoyez ensuite l'estimation sur WhatsApp pour recevoir votre devis gratuit.</p>
 
     <div class="devis-wrapper fade-in">
       <div class="devis-options">
         <div class="devis-group">
-          <label class="devis-label"><i class="bi bi-layers-fill"></i> Type de projet principal</label>
+          <p class="devis-label"><i class="bi bi-layers-fill"></i> Type de projet principal</p>
           <div class="devis-grid-options" id="devis-type-group">
             <button type="button" class="devis-opt active" data-type="web" data-base="150000" data-days="7">
               <i class="bi bi-globe"></i>
-              <strong>Site / App Web</strong>
+              <strong>Site ou application web</strong>
               <small>Laravel, React, Node.js</small>
             </button>
             <button type="button" class="devis-opt" data-type="mobile" data-base="250000" data-days="14">
               <i class="bi bi-phone"></i>
-              <strong>App Mobile Flutter</strong>
-              <small>iOS &amp; Android Cross-Platform</small>
+              <strong>Application mobile</strong>
+              <small>Android et iOS (Flutter)</small>
             </button>
             <button type="button" class="devis-opt" data-type="audit" data-base="180000" data-days="5">
               <i class="bi bi-shield-check"></i>
-              <strong>Audit Pentest OWASP</strong>
-              <small>Test d'intrusion &amp; Rapport</small>
+              <strong>Audit de sécurité</strong>
+              <small>Tests OWASP et rapport</small>
             </button>
             <button type="button" class="devis-opt" data-type="network" data-base="120000" data-days="4">
               <i class="bi bi-router"></i>
-              <strong>Config Réseau / Server</strong>
+              <strong>Réseau et serveur</strong>
               <small>Linux, Cisco, pfSense, VPN</small>
             </button>
           </div>
         </div>
 
         <div class="devis-group">
-          <label class="devis-label"><i class="bi bi-puzzle-fill"></i> Fonctionnalités &amp; Options sur-mesure</label>
+          <p class="devis-label"><i class="bi bi-puzzle-fill"></i> Fonctionnalités &amp; Options sur-mesure</p>
           <div class="devis-checkboxes">
             <label class="devis-check">
               <input type="checkbox" class="devis-addon" data-price="50000" data-add-days="3"
@@ -68,15 +67,15 @@
         </div>
 
         <div class="devis-group">
-          <label class="devis-label"><i class="bi bi-clock-history"></i> Niveau d'urgence</label>
+          <p class="devis-label"><i class="bi bi-clock-history"></i> Niveau d'urgence</p>
           <div class="devis-radio-group">
             <label class="devis-radio active">
               <input type="radio" name="devis-urgency" value="Standard" data-mult="1" checked />
-              <span>Standard (Délai normal)</span>
+              <span>Standard (délai normal)</span>
             </label>
             <label class="devis-radio">
               <input type="radio" name="devis-urgency" value="Prioritaire (Express)" data-mult="1.25" />
-              <span>Prioritaire Express (+25% rapidité renforcée)</span>
+              <span>Express : délai réduit d’environ 25 %, tarif majoré de 25 %</span>
             </label>
           </div>
         </div>
@@ -92,10 +91,15 @@
         <div class="summary-delay-box">
           <i class="bi bi-calendar-check"></i> Délai estimé : <strong id="devis-delay-display">7 à 10 jours ouvrés</strong>
         </div>
-        <p class="summary-note">Cette estimation indicative varie selon la spécificité exacte de vos spécifications techniques.</p>
-        <button type="button" class="btn-primary devis-send-btn" onclick="sendDevisWhatsApp()">
-          <i class="bi bi-whatsapp"></i> Valider &amp; Envoyer sur WhatsApp
+        <p class="summary-note">Estimation indicative, sans engagement. Le devis définitif, gratuit, est établi après un court échange sur votre projet.</p>
+        <button type="button" class="btn-primary devis-send-btn" onclick="sendDevisWhatsApp()" data-track="devis_whatsapp">
+          <i class="bi bi-whatsapp" aria-hidden="true"></i> Recevoir mon devis sur WhatsApp
         </button>
+        <ul class="summary-guarantees">
+          <li><i class="bi bi-check2" aria-hidden="true"></i> Devis gratuit et sans engagement</li>
+          <li><i class="bi bi-check2" aria-hidden="true"></i> Flooz, T-Money ou virement</li>
+          <li><i class="bi bi-check2" aria-hidden="true"></i> 30 jours de garantie après livraison</li>
+        </ul>
       </div>
     </div>
   </div>

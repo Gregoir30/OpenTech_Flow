@@ -1,37 +1,46 @@
 ---
 import { withBase } from '../utils/urls';
+import type { Project } from '../data/site';
 
-interface Props {
-  category: 'web' | 'network' | 'misc';
-  categoryLabel: string;
-  title: string;
-  description: string;
-  image: string;
-  previewImage?: string;
-  externalLink?: string;
-  alt: string;
-}
+type Props = Project;
 
-const { category, categoryLabel, title, description, image, previewImage, externalLink, alt } = Astro.props;
-const resolvedImg = withBase(image);
-const resolvedPreview = withBase(previewImage || image);
+const p = Astro.props;
+const img = withBase(p.image.replace(/\.png$/, '.webp'));
 ---
 
-<article class="portfolio-item fade-in" data-category={category}>
+<article
+  class="portfolio-item fade-in"
+  data-category={p.category}
+  data-title={p.title}
+  data-cat={p.categoryLabel}
+  data-img={img}
+  data-alt={p.alt}
+  data-need={p.need}
+  data-solution={p.solution}
+  data-result={p.result}
+  data-tags={p.tags.join('|')}
+  data-link={p.externalLink || ''}
+  data-slug={p.slug}
+>
   <div class="portfolio-thumb">
-    <img src={resolvedImg} alt={alt} loading="lazy" width="400" height="200" />
+    <img src={img} alt={p.alt} loading="lazy" decoding="async" width="400" height="225" />
     <div class="portfolio-overlay">
-      <a href={resolvedPreview} aria-label="Voir l'aperçu"><i class="bi bi-search"></i></a>
-      {externalLink && (
-        <a href={externalLink} target="_blank" rel="noopener noreferrer" aria-label="Visiter le site">
-          <i class="bi bi-box-arrow-up-right"></i>
+      <button type="button" class="portfolio-open" aria-label={`Voir l'étude de cas : ${p.title}`}>
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+      {p.externalLink && (
+        <a href={p.externalLink} target="_blank" rel="noopener" aria-label={`Visiter le site ${p.title}`}>
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
         </a>
       )}
     </div>
   </div>
   <div class="portfolio-meta">
-    <p class="portfolio-cat">{categoryLabel}</p>
-    <h4>{title}</h4>
-    <p>{description}</p>
+    <p class="portfolio-cat">{p.categoryLabel}</p>
+    <h3 class="portfolio-title">{p.title}</h3>
+    <p>{p.description}</p>
+    <ul class="portfolio-tags">
+      {p.tags.slice(0, 3).map((t) => <li>{t}</li>)}
+    </ul>
   </div>
 </article>

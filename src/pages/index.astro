@@ -9,22 +9,24 @@ import Skills from '../components/Skills.astro';
 import Resume from '../components/Resume.astro';
 import Portfolio from '../components/Portfolio.astro';
 import Devis from '../components/Devis.astro';
-import Testimonials from '../components/Testimonials.astro';
+import WhyMe from '../components/WhyMe.astro';
+import ClientsStrip from '../components/ClientsStrip.astro';
 import FAQ from '../components/FAQ.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 ---
 
 <MainLayout>
   <Hero />
+  <ClientsStrip />
+  <Services />
+  <Portfolio />
+  <WhyMe />
+  <Process />
+  <Devis />
   <About />
   <CyberTerminal />
-  <Services />
-  <Process />
-  <Skills />
   <Resume />
-  <Portfolio />
-  <Devis />
-  <Testimonials />
+  <Skills />
   <FAQ />
   <ContactCTA />
 </MainLayout>

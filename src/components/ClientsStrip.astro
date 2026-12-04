@@ -1,0 +1,20 @@
+---
+import { clients } from '../data/site';
+---
+
+<!-- PREUVE SOCIALE : clients dont le site est en ligne -->
+<section class="clients-strip" aria-label="Clients">
+  <div class="container clients-strip-inner">
+    <p class="clients-strip-label">Ils m'ont confié leur site</p>
+    <ul class="clients-strip-list">
+      {clients.map((c) => (
+        <li>
+          <a href={c.externalLink} target="_blank" rel="noopener" data-track={`client_${c.slug}`}>
+            {c.title}
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+# Grégoir SABA · OpenTech Flow
+
+> Développeur web et mobile basé à Lomé (Togo). Création de sites web professionnels, d'applications mobiles Flutter, d'applications de gestion sur mesure, audits de sécurité web et installation réseau. Intégration des paiements Flooz, T-Money et Orange Money.
+
+## Services
+- Site web professionnel : dès 150 000 FCFA, 7 à 10 jours ouvrés en moyenne, référencement local inclus
+- Application mobile Flutter (Android et iOS) : dès 250 000 FCFA, 2 à 4 semaines en moyenne
+- Application de gestion sur mesure (ventes, stocks, chantiers, écoles) : sur devis
+- Audit de sécurité web (méthode OWASP) : dès 180 000 FCFA
+- Réseau et administration de serveurs Linux : dès 120 000 FCFA
+
+## Réalisations
+- INNOVE CORP, bureau d'études BTP à Lomé : https://innove-corp.com
+- ETTIAM, entreprise de BTP et de chaudronnerie à Lomé : https://ettiam.net
+- Business Connect, portail d'importation Chine-Togo : https://business-connect.pro
+- Ahoeflix : location de films en streaming avec paiement Mobile Money (Next.js, Flutter, Laravel)
+
+## Profil
+- Licence professionnelle en sécurité informatique en cours, Lucas University College (Lomé)
+- Formateur en informatique au CSB EMGE (Lomé), de septembre 2022 à avril 2026
+- Technologies : Laravel, PHP, React, Next.js, Flutter, Firebase, Linux, Nginx
+
+## Contact
+- Téléphone et WhatsApp : +228 90 41 61 17
+- Email : contact@gregoirservices.tg
+- Localisation : Avédji, Lomé, Togo
+- Site : https://gregoir30.github.io/OpenTech_Flow/
+- GitHub : https://github.com/Gregoir30
+- LinkedIn : https://www.linkedin.com/in/gregoirsaba/

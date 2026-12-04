@@ -1,3 +1,25 @@
+    // ─── SUIVI DES CONVERSIONS ───────────────────────────────
+    // Envoie les événements dans window.dataLayer : prêt pour Google Tag Manager / GA4.
+    window.dataLayer = window.dataLayer || [];
+    function track(event, params) {
+      window.dataLayer.push(Object.assign({ event: event }, params || {}));
+    }
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-track]');
+      if (el) track(el.dataset.track);
+    });
+
+    // Accessibilité clavier : Entrée / Espace activent les éléments role="tab" et role="radio"
+    document.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="tab"], [role="radio"]')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+
 
     // ─── THEME TOGGLE ─────────────────────────────────────────
     const html = document.documentElement;
@@ -15,24 +37,30 @@
     // ─── CURSOR ───────────────────────────────────────────────
     const cursor = document.getElementById('cursor');
     const follower = document.getElementById('cursor-follower');
-    let mx = 0, my = 0, fx = 0, fy = 0;
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.style.left = mx - 5 + 'px';
-      cursor.style.top = my - 5 + 'px';
-    });
-    function animFollower() {
-      fx += (mx - fx - 18) * 0.12;
-      fy += (my - fy - 18) * 0.12;
-      follower.style.left = fx + 'px';
-      follower.style.top = fy + 'px';
-      requestAnimationFrame(animFollower);
+    if (cursor && follower && finePointer && !reduceMotion) {
+      let mx = 0, my = 0, fx = 0, fy = 0;
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        cursor.style.left = mx - 5 + 'px';
+        cursor.style.top = my - 5 + 'px';
+      });
+      function animFollower() {
+        fx += (mx - fx - 18) * 0.12;
+        fy += (my - fy - 18) * 0.12;
+        follower.style.left = fx + 'px';
+        follower.style.top = fy + 'px';
+        requestAnimationFrame(animFollower);
+      }
+      animFollower();
+      document.querySelectorAll('a,button,.portfolio-item,.service-card,.process-card').forEach(el => {
+        el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; follower.style.transform = 'scale(1.5)'; });
+        el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; follower.style.transform = 'scale(1)'; });
+      });
+    } else {
+      if (cursor) cursor.remove();
+      if (follower) follower.remove();
+      document.documentElement.classList.add('no-custom-cursor');
     }
-    animFollower();
-    document.querySelectorAll('a,button,.portfolio-item,.service-card,.process-card').forEach(el => {
-      el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; follower.style.transform = 'scale(1.5)'; });
-      el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; follower.style.transform = 'scale(1)'; });
-    });
 
     // ─── TOAST NOTIFICATIONS ──────────────────────────────────
     function showToast(msg, icon = 'bi-info-circle-fill') {
@@ -162,6 +190,7 @@
     const drawerOverlay = document.getElementById('drawer-overlay');
 
     function openMobileNav() {
+      burger.setAttribute('aria-expanded', 'true');
       mobileNav.classList.add('open');
       mobileNav.setAttribute('aria-hidden', 'false');
       drawerOverlay.classList.add('open');
@@ -170,6 +199,7 @@
     }
 
     function closeMobileNav() {
+      burger.setAttribute('aria-expanded', 'false');
       mobileNav.classList.remove('open');
       mobileNav.setAttribute('aria-hidden', 'true');
       drawerOverlay.classList.remove('open');
@@ -372,24 +402,36 @@ PORT     STATE SERVICE       VERSION<br>
       ];
 
       const waUrl = `https://wa.me/22890416117?text=${encodeURIComponent(lines.join('\n'))}`;
+      track('generate_lead', { method: 'whatsapp_devis' });
       window.open(waUrl, '_blank');
     }
 
     // ─── FAQ ACCORDION ────────────────────────────────────────
     document.querySelectorAll('.faq-question').forEach(btn => {
       btn.addEventListener('click', () => {
-        const item = btn.parentElement;
+        const item = btn.closest('.faq-item');
         const isActive = item.classList.contains('active');
-        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-        if (!isActive) item.classList.add('active');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('active');
+          const q = i.querySelector('.faq-question');
+          if (q) q.setAttribute('aria-expanded', 'false');
+        });
+        if (!isActive) {
+          item.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+        }
       });
     });
 
     // ─── PORTFOLIO FILTER ─────────────────────────────────────
     document.querySelectorAll('.portfolio-filters li').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.portfolio-filters li').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.portfolio-filters li').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
         const filter = btn.dataset.filter;
         document.querySelectorAll('.portfolio-item').forEach(item => {
           if (filter === '*' || item.dataset.category === filter) {
@@ -404,111 +446,50 @@ PORT     STATE SERVICE       VERSION<br>
     });
 
     // ─── PROJECT MODAL LIGHTBOX ───────────────────────────────
-    const projectDetailsData = {
-      'Plateforme E-Commerce Locale': {
-        cat: 'Développement Web & Mobile',
-        desc: 'Architecture e-commerce complète avec catalogue dynamique, panier réactif et passerelle de paiement mobile (T-Money & Flooz) sécurisée par webhooks.',
-        tags: ['Laravel', 'T-Money', 'Flooz', 'MySQL', 'Bootstrap'],
-        link: 'https://wa.me/22890416117?text=Demande%20de%20d%C3%A9mo%20E-Commerce'
-      },
-      'Plateforme Streaming VOD': {
-        cat: 'Développement Web Full Stack',
-        desc: 'Clone de Netflix haute performance avec player vidéo personnalisé, gestion des profils utilisateurs et abonnements récurrents.',
-        tags: ['JavaScript', 'Node.js', 'React', 'Video.js', 'MongoDB'],
-        link: 'https://wa.me/22890416117?text=Demande%20de%20d%C3%A9mo%20VOD'
-      },
-      'Business Connect': {
-        cat: 'Plateforme B2B Transcontinentale',
-        desc: 'Portail B2B facilitant le commerce et l\'importation de marchandises entre la Chine et le Togo avec suivi de commandes en temps réel.',
-        tags: ['PHP', 'Laravel', 'REST API', 'MySQL', 'CSS3'],
-        link: 'https://business-connect.pro'
-      },
-      'Ettiam BTP': {
-        cat: 'Site Institutionnel BTP',
-        desc: 'Site vitrine haut de gamme et responsive pour une entreprise transcontinentale de BTP, architecture et maintenance d\'infrastructures.',
-        tags: ['HTML5', 'Vanilla CSS', 'JavaScript', 'SEO'],
-        link: 'https://ettiam.net'
-      },
-      'Innove-Corp': {
-        cat: 'Plateforme d\'Ingénierie',
-        desc: 'Plateforme de présentation des services d\'ingénierie et d\'architecture avec galerie de projets dynamique et formulaire interactif.',
-        tags: ['React', 'TailwindCSS', 'Netlify', 'UX Design'],
-        link: 'https://innove-corp.netlify.app'
-      },
-      'Portail Universitaire': {
-        cat: 'Intranet Académique',
-        desc: 'Système de gestion scolaire pour la consultation des notes, emplois du temps, inscriptions et génération de bulletins numérisés.',
-        tags: ['PHP', 'MySQL', 'JavaScript', 'Chart.js'],
-        link: 'https://wa.me/22890416117?text=Demande%20d%27info%20Portail%20Universitaire'
-      },
-      'Wireshark Analysis': {
-        cat: 'Réseau & Cybersécurité',
-        desc: 'Analyse approfondie de trafic réseau pour détecter les fuites de données en clair, les tentatives d\'usurpation d\'IP et sécuriser les protocoles.',
-        tags: ['Wireshark', 'TCP/IP', 'OSINT', 'Analyse Réseau'],
-        link: 'https://wa.me/22890416117?text=Demande%20d%27audit%20R%C3%A9seau'
-      },
-      'Hardening Serveur Linux': {
-        cat: 'Sécurité Serveur & DevOps',
-        desc: 'Hardening complet d\'infrastructures Linux Ubuntu/Debian : UFW Firewall, Fail2Ban, clés SSH à double facteur et certificats SSL Let\'s Encrypt.',
-        tags: ['Linux', 'UFW', 'Fail2Ban', 'Docker', 'Nginx'],
-        link: 'https://wa.me/22890416117?text=Demande%20de%20Hardening%20Serveur'
-      },
-      'Project Manager Tool': {
-        cat: 'Projet Innovant SaaS',
-        desc: 'Application web de gestion de projets type Trello avec tableau Kanban, assignation de tâches et système de notifications.',
-        tags: ['JavaScript', 'Node.js', 'Socket.io', 'CSS Glassmorphism'],
-        link: 'https://wa.me/22890416117?text=Demande%20Project%20Manager'
-      },
-      'PHP Adventure': {
-        cat: 'Projet Innovant EdTech',
-        desc: 'Serious Game ludo-éducatif conçu pour enseigner la programmation orientée objet en PHP aux étudiants débutants.',
-        tags: ['PHP 8', 'POO', 'Gamification', 'CSS Animations'],
-        link: 'https://wa.me/22890416117?text=Info%20PHP%20Adventure'
-      },
-      'SQL Query Builder': {
-        cat: 'Projet Innovant Base de Données',
-        desc: 'Interface graphique intuitive pour composer, tester et optimiser visuellement des requêtes complexes Oracle SQL sans saisir de code.',
-        tags: ['Oracle SQL', 'JavaScript', 'Query Parser'],
-        link: 'https://wa.me/22890416117?text=Info%20SQL%20Query%20Builder'
-      }
-    };
+    // Les détails de chaque projet sont lus dans les attributs data-* générés par Astro (src/data/site.ts)
+    function openProjectModal(item) {
+      const modal = document.getElementById('project-modal');
+      if (!modal) return;
+      const d = item.dataset;
+      document.getElementById('modal-title').textContent = d.title;
+      const img = document.getElementById('modal-img');
+      img.src = d.img;
+      img.alt = d.alt || '';
+      document.getElementById('modal-cat').textContent = d.cat;
+      document.getElementById('modal-need').textContent = d.need;
+      document.getElementById('modal-solution').textContent = d.solution;
+      document.getElementById('modal-result').textContent = d.result;
+
+      const link = document.getElementById('modal-link');
+      if (d.link) { link.href = d.link; link.hidden = false; }
+      else { link.removeAttribute('href'); link.hidden = true; }
+
+      const tagsContainer = document.getElementById('modal-tags');
+      tagsContainer.innerHTML = '';
+      (d.tags || '').split('|').filter(Boolean).forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'tag';
+        span.textContent = t;
+        tagsContainer.appendChild(span);
+      });
+
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const closeBtn = modal.querySelector('.modal-close');
+      if (closeBtn) closeBtn.focus();
+      track('portfolio_open', { project: d.slug });
+    }
 
     document.querySelectorAll('.portfolio-item').forEach(item => {
       item.addEventListener('click', (e) => {
         if (e.target.closest('a[target="_blank"]')) return;
-        const titleEl = item.querySelector('h4');
-        if (!titleEl) return;
-        const title = titleEl.textContent.trim();
-        const imgEl = item.querySelector('.portfolio-thumb img');
-        const imgSrc = imgEl ? imgEl.getAttribute('src') : '';
-        const data = projectDetailsData[title] || {
-          cat: 'Réalisation Tech',
-          desc: 'Projet d\'ingénierie et de développement sur-mesure réalisé par Grégoir SABA.',
-          tags: ['Full Stack', 'Security'],
-          link: 'https://wa.me/22890416117'
-        };
-
-        const modal = document.getElementById('project-modal');
-        if (!modal) return;
-        document.getElementById('modal-title').textContent = title;
-        document.getElementById('modal-img').src = imgSrc;
-        document.getElementById('modal-cat').textContent = data.cat;
-        document.getElementById('modal-desc').textContent = data.desc;
-        document.getElementById('modal-link').href = data.link;
-
-        const tagsContainer = document.getElementById('modal-tags');
-        tagsContainer.innerHTML = '';
-        data.tags.forEach(t => {
-          const span = document.createElement('span');
-          span.className = 'tag';
-          span.textContent = t;
-          tagsContainer.appendChild(span);
-        });
-
-        modal.classList.add('active');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        openProjectModal(item);
       });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeProjectModal();
     });
 
     function closeProjectModal() {
@@ -555,12 +536,18 @@ PORT     STATE SERVICE       VERSION<br>
     document.querySelectorAll('.skills-layout > div').forEach(el => skillObserver.observe(el));
 
     // ─── SERVICE PILLS ────────────────────────────────────────
-    document.querySelectorAll('.service-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.service-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        document.getElementById('selected-service').value = pill.dataset.value;
+    function selectPill(pill) {
+      document.querySelectorAll('.service-pill').forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-checked', 'false');
       });
+      pill.classList.add('active');
+      pill.setAttribute('aria-checked', 'true');
+      const sel = document.getElementById('selected-service');
+      if (sel) sel.value = pill.dataset.value;
+    }
+    document.querySelectorAll('.service-pill').forEach(pill => {
+      pill.addEventListener('click', () => selectPill(pill));
     });
 
     // ─── CONTACT FORM → WHATSAPP ──────────────────────────────
@@ -603,12 +590,12 @@ PORT     STATE SERVICE       VERSION<br>
         ].filter(l => l !== null).join('\n');
 
         const waUrl = `https://wa.me/22890416117?text=${encodeURIComponent(text)}`;
+        track('generate_lead', { method: 'whatsapp_form', service });
 
         const successEl = document.getElementById('form-success');
         if (successEl) successEl.style.display = 'flex';
         this.reset();
-        document.querySelectorAll('.service-pill').forEach((p,i) => p.classList.toggle('active', i===0));
-        document.getElementById('selected-service').value = 'web';
+        selectPill(document.querySelector('.service-pill'));
         setTimeout(() => {
           window.open(waUrl, '_blank');
           if (successEl) setTimeout(() => successEl.style.display = 'none', 5000);
@@ -617,7 +604,7 @@ PORT     STATE SERVICE       VERSION<br>
     }
 
     // ─── 3D TILT EFFECT FOR CARDS ─────────────────────────────
-    document.querySelectorAll('.service-card, .process-card, .certif-card').forEach(card => {
+    if (!reduceMotion && finePointer) document.querySelectorAll('.service-card, .process-card, .certif-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left - rect.width / 2;
@@ -645,15 +632,10 @@ PORT     STATE SERVICE       VERSION<br>
     }
 
     // ─── SERVICE CARD CLICK TO CONTACT FORM PREFILL ──────────
-    document.querySelectorAll('.service-card').forEach((card, index) => {
+    document.querySelectorAll('.service-card').forEach(card => {
       card.addEventListener('click', () => {
-        const pills = document.querySelectorAll('.service-pill');
-        if (pills[index]) {
-          pills.forEach(p => p.classList.remove('active'));
-          pills[index].classList.add('active');
-          const selService = document.getElementById('selected-service');
-          if (selService) selService.value = pills[index].dataset.value;
-        }
+        const pill = document.querySelector(`.service-pill[data-value="${card.dataset.service}"]`);
+        if (pill) selectPill(pill);
         const contactSection = document.getElementById('contact');
         if (contactSection) {
           contactSection.scrollIntoView({ behavior: 'smooth' });
@@ -688,4 +670,28 @@ PORT     STATE SERVICE       VERSION<br>
     // Safety fallback to guarantee visibility for all screen tools & print
     setTimeout(() => {
       document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
-    }, 1200);
+    }, 1200);
+
+
+    // ─── FORMULAIRE → EMAIL (alternative à WhatsApp) ─────────
+    const emailBtn = document.getElementById('submit-email');
+    if (emailBtn) {
+      emailBtn.addEventListener('click', () => {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const pill = document.querySelector('.service-pill.active');
+        const service = pill ? pill.textContent.trim() : '';
+        const body = [
+          `Nom : ${name}`,
+          `Email : ${email}`,
+          phone ? `Téléphone : ${phone}` : '',
+          `Service : ${service}`,
+          '',
+          message
+        ].filter(Boolean).join('\n');
+        track('generate_lead', { method: 'email_form' });
+        window.location.href = `mailto:contact@gregoirservices.tg?subject=${encodeURIComponent('Demande de devis : ' + service)}&body=${encodeURIComponent(body)}`;
+      });
+    }

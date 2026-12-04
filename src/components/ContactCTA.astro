@@ -5,37 +5,36 @@
 <section id="contact" class="contact" aria-label="Contact">
   <div class="container">
     <div class="section-label">Contact</div>
-    <h2 class="section-title">Travaillons ensemble</h2>
-    <p class="section-desc">Un projet web, une app mobile, un audit de sécurité ou une infrastructure réseau à
-      configurer ? Je suis là.</p>
+    <h2 class="section-title">Parlons de votre projet</h2>
+    <p class="section-desc">Décrivez votre besoin en quelques lignes : je vous réponds sous 24 h avec des questions ou une première proposition. C'est gratuit et sans engagement.</p>
 
     <div class="contact-layout">
       <!-- Formulaire -->
       <div class="contact-form-panel fade-in">
-        <h3>Envoyez-moi un message</h3>
+        <h3>Demande de devis gratuit</h3>
         <p class="form-subtitle">
           <span class="dot"></span>
-          Réponse garantie sous 24h — souvent moins
+          Réponse sous 24 h, souvent dans la journée
         </p>
 
         <div class="service-pills-label">
           <i class="bi bi-tag-fill"></i> Type de demande
         </div>
-        <div class="service-pills" id="service-pills">
-          <span class="service-pill active" data-value="web">Développement Web</span>
-          <span class="service-pill" data-value="mobile">App Mobile</span>
-          <span class="service-pill" data-value="audit">Audit / Pentest</span>
-          <span class="service-pill" data-value="reseau">Config Réseau</span>
-          <span class="service-pill" data-value="formation">Formation</span>
-          <span class="service-pill" data-value="autre">Autre</span>
+        <div class="service-pills" id="service-pills" role="radiogroup" aria-label="Type de demande">
+          <span class="service-pill active" role="radio" aria-checked="true" tabindex="0" data-value="web">Développement Web</span>
+          <span class="service-pill" role="radio" aria-checked="false" tabindex="0" data-value="mobile">App Mobile</span>
+          <span class="service-pill" role="radio" aria-checked="false" tabindex="0" data-value="audit">Audit / Pentest</span>
+          <span class="service-pill" role="radio" aria-checked="false" tabindex="0" data-value="reseau">Config Réseau</span>
+          <span class="service-pill" role="radio" aria-checked="false" tabindex="0" data-value="formation">Formation</span>
+          <span class="service-pill" role="radio" aria-checked="false" tabindex="0" data-value="autre">Autre</span>
         </div>
         <input type="hidden" id="selected-service" value="web" />
 
         <form id="contact-form" novalidate>
           <div class="form-row">
             <div class="form-group">
-              <label for="name"><i class="bi bi-person-fill"></i> Nom complet</label>
-              <input type="text" id="name" name="name" placeholder="Votre nom complet" autocomplete="name" required />
+              <label for="name"><i class="bi bi-person-fill" aria-hidden="true"></i> Nom ou entreprise</label>
+              <input type="text" id="name" name="name" placeholder="Ex. : Koffi A., Boutique Avédji" autocomplete="name" required />
             </div>
             <div class="form-group">
               <label for="email"><i class="bi bi-envelope-fill"></i> Email</label>
@@ -50,22 +49,26 @@
           <div class="form-group">
             <label for="message"><i class="bi bi-chat-dots-fill"></i> Décrivez votre projet</label>
             <textarea id="message" name="message" maxlength="600"
-              placeholder="Contexte, objectif, délai, budget estimé... Donnez-moi un maximum de détails !"
+              placeholder="Ex. : je veux un site pour mon restaurant avec le menu et la commande sur WhatsApp, avant fin janvier."
               required></textarea>
             <div class="char-count-bar"><span id="char-counter">0 / 600 caractères</span></div>
           </div>
-          <button type="submit" class="submit-btn">
-            <i class="bi bi-whatsapp"></i>
-            Envoyer via WhatsApp
-            <i class="bi bi-arrow-right" style="margin-left:auto;opacity:0.7;"></i>
+          <button type="submit" class="submit-btn" data-track="form_whatsapp">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            Envoyer ma demande sur WhatsApp
+            <i class="bi bi-arrow-right" style="margin-left:auto;opacity:0.7;" aria-hidden="true"></i>
           </button>
+          <button type="button" class="submit-alt" id="submit-email" data-track="form_email">
+            <i class="bi bi-envelope" aria-hidden="true"></i> Pas de WhatsApp ? Envoyer par email
+          </button>
+          <p class="form-privacy"><i class="bi bi-lock-fill" aria-hidden="true"></i> Vos informations servent uniquement à répondre à votre demande.</p>
           <div class="form-success" id="form-success">
             <i class="bi bi-whatsapp" style="font-size:1.2rem;"></i>
             Ouverture WhatsApp avec votre message pré-rempli…
           </div>
           <div class="form-error" id="form-error">
             <i class="bi bi-exclamation-circle-fill" style="font-size:1.2rem;"></i>
-            Erreur d'envoi. Contactez-moi directement sur WhatsApp ou par email.
+            Merci de renseigner votre nom, votre email et votre message.
           </div>
         </form>
       </div>
@@ -76,13 +79,13 @@
         <div class="availability-card">
           <div class="avail-pulse"><i class="bi bi-check-circle-fill"></i></div>
           <div class="avail-text">
-            <strong>Disponible pour nouveaux projets</strong>
-            <span>Freelance actif — Lomé, Togo &amp; remote</span>
+            <strong>Disponible pour de nouveaux projets</strong>
+            <span>Lomé, Togo, et à distance</span>
           </div>
         </div>
 
         <!-- Coordonnées cliquables -->
-        <a href="tel:+22890416117" class="cinfo-card" aria-label="Appeler">
+        <a href="tel:+22890416117" data-track="click_telephone" class="cinfo-card" aria-label="Appeler">
           <div class="cinfo-icon blue"><i class="bi bi-telephone-fill"></i></div>
           <div class="cinfo-text">
             <small>Téléphone</small>
@@ -91,7 +94,7 @@
           <i class="bi bi-chevron-right cinfo-arrow"></i>
         </a>
 
-        <a href="mailto:contact@gregoirservices.tg" class="cinfo-card" aria-label="Envoyer un email">
+        <a href="mailto:contact@gregoirservices.tg" data-track="click_email" class="cinfo-card" aria-label="Envoyer un email">
           <div class="cinfo-icon purple"><i class="bi bi-envelope-fill"></i></div>
           <div class="cinfo-text">
             <small>Email</small>
@@ -101,7 +104,7 @@
         </a>
 
         <a href="https://wa.me/22890416117?text=Bonjour%20Gr%C3%A9goir%2C%20je%20voudrais%20discuter%20d%27un%20projet."
-          target="_blank" rel="noopener noreferrer" class="cinfo-card" aria-label="WhatsApp">
+          target="_blank" rel="noopener noreferrer" data-track="click_whatsapp" class="cinfo-card" aria-label="WhatsApp">
           <div class="cinfo-icon wa"><i class="bi bi-whatsapp"></i></div>
           <div class="cinfo-text">
             <small>WhatsApp</small>
@@ -115,7 +118,7 @@
           <div class="cinfo-icon green"><i class="bi bi-geo-alt-fill"></i></div>
           <div class="cinfo-text">
             <small>Localisation</small>
-            <strong>Avédji, Lomé — Togo</strong>
+            <strong>Avédji, Lomé, Togo</strong>
           </div>
           <i class="bi bi-chevron-right cinfo-arrow"></i>
         </a>

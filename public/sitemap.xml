@@ -1,59 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd
-        http://www.google.com/schemas/sitemap-image/1.1
-        http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd">
-  
-  <!-- URL Canonique Unique de la Page d'Accueil -->
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://gregoir30.github.io/OpenTech_Flow/</loc>
-    <lastmod>2026-10-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr-TG" href="https://gregoir30.github.io/OpenTech_Flow/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://gregoir30.github.io/OpenTech_Flow/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gregoir30.github.io/OpenTech_Flow/"/>
-    
-    <!-- Image de profil professionnel -->
+    <lastmod>2026-12-04</lastmod>
     <image:image>
-      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/images/my_profile.png</image:loc>
-      <image:title>Grégoir SABA — Développeur Web &amp; Applications Métier | OpenTech Flow</image:title>
-      <image:caption>Portrait professionnel de Grégoir SABA, développeur et fondateur d'OpenTech Flow à Lomé, Togo</image:caption>
-    </image:image>
-    
-    <!-- Réalisations présentées sur la page d'accueil -->
-    <image:image>
-      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/e-commerce.png</image:loc>
-      <image:title>Plateforme E-Commerce avec intégration des paiements T-Money et Flooz</image:title>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/og-image.jpg</image:loc>
+      <image:title>Grégoir SABA, développeur web et mobile à Lomé, Togo</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/netflix.png</image:loc>
-      <image:title>Application Plateforme Streaming VOD sécurisée</image:title>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/innove-corp.webp</image:loc>
+      <image:title>INNOVE CORP</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/business%20connect.png</image:loc>
-      <image:title>Portail B2B Business Connect Togo - Chine</image:title>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/ettiam.webp</image:loc>
+      <image:title>ETTIAM</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/ettiam.png</image:loc>
-      <image:title>Site institutionnel d'ingénierie et BTP Ettiam</image:title>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/business-connect.webp</image:loc>
+      <image:title>Business Connect</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/innove-corp.png</image:loc>
-      <image:title>Plateforme de services d'ingénierie Innove-Corp</image:title>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/ahoeflix.webp</image:loc>
+      <image:title>Ahoeflix</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/s%C3%A9curit%C3%A9.png</image:loc>
-      <image:title>Sécurisation et administration de serveur Linux UFW et Fail2ban</image:title>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/e-commerce.webp</image:loc>
+      <image:title>Boutique en ligne locale</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/r%C3%A9seau.png</image:loc>
-      <image:title>Audit réseau et analyse de trafic</image:title>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/streaming-vod.webp</image:loc>
+      <image:title>Plateforme de streaming VOD</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/university.webp</image:loc>
+      <image:title>Portail universitaire</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/securite.webp</image:loc>
+      <image:title>Sécurisation de serveur Linux</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/reseau.webp</image:loc>
+      <image:title>Analyse de trafic Wireshark</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/project.webp</image:loc>
+      <image:title>Gestionnaire de projets</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/php-adventure.webp</image:loc>
+      <image:title>PHP Adventure</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gregoir30.github.io/OpenTech_Flow/asset/img/portfolio/request_sql.webp</image:loc>
+      <image:title>Générateur de requêtes SQL</image:title>
     </image:image>
   </url>
-
 </urlset>
