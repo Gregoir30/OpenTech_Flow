@@ -17,7 +17,7 @@
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "astro": "^7.3.8",
-    "lucide-static": "^1.87.0"
+    "lucide-static": "^1.88.0"
   },
   "description": "Site vitrine d'OpenTech Flow (Grégoir SABA) : Astro, statique, publié sur GitHub Pages."
 }
