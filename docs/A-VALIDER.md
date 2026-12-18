@@ -6,7 +6,6 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 
 | Élément | Situation actuelle | Action attendue |
 | --- | --- | --- |
-| Adresse email `contact@gregoirservices.tg` | Affichée partout, non testée | Vérifier qu'elle reçoit les messages |
 | Activité indépendante « depuis 2021 » | Reprise de l'ancien site | Confirmer l'année |
 | Licence en sciences informatiques, option sécurité informatique | Obtenue en 2026 (confirmé par Grégoir) ; année de début 2023 déduite de l'attestation de 2e année (septembre 2024) | Confirmer l'année de début |
 | Vidéo d'arrière-plan du hero (`public/asset/video/hero.mp4`) | Fichier identique à la démo « kingfisher-hero » de thinkingods.com ; licence inconnue. Réintégrée à la demande de Grégoir | Vérifier les droits d'utilisation ou la remplacer par une vidéo libre de droits ou personnelle |

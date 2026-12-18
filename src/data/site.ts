@@ -21,7 +21,7 @@ export const CONTACT = {
   phoneDisplay: '+228 90 41 61 17',
   phone: '+22890416117',
   whatsapp: '22890416117',
-  email: 'contact@gregoirservices.tg',
+  email: 'gregoiresaba15@gmail.com',
   district: 'Avédji',
   city: 'Lomé',
   region: 'Maritime',

@@ -1,6 +1,6 @@
 /** Numéro WhatsApp et adresse email publics (pas de secret côté client) */
 export const WHATSAPP = '22890416117';
-export const EMAIL = 'contact@gregoirservices.tg';
+export const EMAIL = 'gregoiresaba15@gmail.com';
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
