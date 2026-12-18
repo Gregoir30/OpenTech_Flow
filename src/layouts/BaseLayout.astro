@@ -5,6 +5,7 @@ import '../styles/base.css';
 import '../styles/components.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
 import { withBase } from '../utils/urls';
 import { SITE, CONTACT } from '../data/site';
 
@@ -139,6 +140,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [...baseGra
       <slot />
     </main>
     <Footer />
+    <ContactPrompt />
     <script>
       import '../scripts/main';
     </script>

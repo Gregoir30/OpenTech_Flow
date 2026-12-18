@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.jpg';
+import { withBase } from '../utils/urls';
+---
+
+<dialog
+  id="contact-prompt"
+  class="contact-prompt"
+  aria-labelledby="contact-prompt-title"
+  aria-describedby="contact-prompt-desc"
+>
+  <div class="contact-prompt__inner">
+    <Image src={profile} alt="" width={72} height={72} class="contact-prompt__photo" />
+    <p class="contact-prompt__name">Grégoir SABA</p>
+    <p class="contact-prompt__role">Concepteur de solutions numériques · OpenTech Flow</p>
+    <h2 id="contact-prompt-title" class="contact-prompt__title">Enregistrer mes coordonnées ?</h2>
+    <p id="contact-prompt-desc" class="contact-prompt__desc">
+      Ajoutez-moi à vos contacts pour me joindre facilement par appel, WhatsApp ou e-mail.
+    </p>
+    <div class="contact-prompt__actions">
+      <a
+        class="btn btn-primary btn-block"
+        href={withBase('contact/gregoir-saba.vcf')}
+        download="Gregoir-SABA.vcf"
+        data-contact-add
+        data-track="ajout_contact_vcard"
+      >
+        Ajouter à mes contacts
+      </a>
+      <button type="button" class="btn btn-secondary btn-block" data-contact-close>Accéder au site</button>
+    </div>
+  </div>
+</dialog>

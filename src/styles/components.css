@@ -122,3 +122,44 @@ textarea.input { min-height: 140px; resize: vertical; }
 }
 .choice input:checked + span { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
 .choice input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* ── Fenêtre « Enregistrer mes coordonnées » (mobile) ─────── */
+.contact-prompt {
+  width: min(100% - 2rem, 380px);
+  max-width: none;
+  margin: auto auto 1rem;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.contact-prompt::backdrop { background: rgb(11 15 23 / 0.55); }
+.contact-prompt[open] { animation: contact-prompt-in 0.35s var(--ease); }
+.contact-prompt__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  text-align: center;
+}
+.contact-prompt__photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--brand);
+}
+.contact-prompt__name { margin: var(--space-1) 0 0; font-size: var(--fs-md); font-weight: 700; }
+.contact-prompt__role { margin: 0; font-size: var(--fs-xs); color: var(--text-3); }
+.contact-prompt__title { margin: var(--space-3) 0 0; font-size: var(--fs-h3); }
+.contact-prompt__desc { margin: 0; font-size: var(--fs-sm); color: var(--text-2); }
+.contact-prompt__actions { display: grid; gap: var(--space-2); width: 100%; margin-top: var(--space-3); }
+@keyframes contact-prompt-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-prompt[open] { animation: none; }
+}
