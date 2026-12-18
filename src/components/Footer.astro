@@ -61,24 +61,49 @@ const home = withBase('');
   .site-footer__title { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: var(--space-4); }
   ul { list-style: none; display: grid; gap: var(--space-3); }
   address { font-style: normal; }
-  a:not(.btn), address span { color: var(--text-2); text-decoration: none; font-size: var(--fs-sm); display: inline-flex; gap: 8px; align-items: center; }
-  a:not(.btn):hover { color: var(--text); text-decoration: underline; }
+  .site-footer a:not(.btn), address span { color: var(--text-2); text-decoration: none; font-size: var(--fs-sm); display: inline-flex; gap: 8px; align-items: center; }
+  .site-footer a:not(.btn):hover { color: var(--text); text-decoration: underline; }
   .site-footer__social { display: flex; gap: var(--space-2); margin-top: var(--space-5); }
   .site-footer__social a { width: 40px; height: 40px; justify-content: center; border-radius: 999px; border: 1px solid var(--border-strong); }
   .site-footer__bottom { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--border); font-size: var(--fs-xs); color: var(--text-3); }
   .site-footer__bottom a { font-size: var(--fs-xs); }
   @media (max-width: 860px) { .site-footer__grid { grid-template-columns: 1fr; gap: var(--space-6); } }
 
-  .fab {
-    position: fixed; right: 20px; bottom: 20px; z-index: 40;
-    width: 56px; height: 56px; border-radius: 999px; display: grid; place-items: center;
-    background: #0f7a35; color: #fff; box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+  /* Boutons flottants : WhatsApp en bas à droite, « haut de page » centré au-dessus.
+     Les marges tiennent compte de l'encoche et de la barre d'accueil (safe-area). */
+  .fab, .back-top {
+    --fab-size: 56px;
+    --fab-gap: max(16px, env(safe-area-inset-right));
+    --fab-bottom: calc(16px + env(safe-area-inset-bottom));
+    position: fixed; z-index: 40;
+    display: grid; place-items: center;
+    border-radius: 999px;
+    transition: transform 0.2s var(--ease), background-color 0.2s, box-shadow 0.2s;
   }
-  .fab:hover { background: #0c6a2d; }
+  .fab {
+    right: var(--fab-gap); bottom: var(--fab-bottom);
+    width: var(--fab-size); height: var(--fab-size);
+    background: #0f7a35; color: #fff;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgb(15 122 53 / 0.35), 0 2px 6px rgb(0 0 0 / 0.15);
+  }
+  .fab:hover { background: #0c6a2d; transform: translateY(-2px); box-shadow: 0 8px 22px rgb(15 122 53 / 0.4), 0 2px 6px rgb(0 0 0 / 0.15); }
+  .fab:active { transform: translateY(0); }
+  .fab:focus-visible, .back-top:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
   .back-top {
-    position: fixed; right: 28px; bottom: 88px; z-index: 40;
-    width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
+    right: calc(var(--fab-gap) + 8px); bottom: calc(var(--fab-bottom) + var(--fab-size) + 12px);
+    width: 40px; height: 40px;
     background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); cursor: pointer; box-shadow: var(--shadow);
   }
+  .back-top:hover { transform: translateY(-2px); border-color: var(--text); }
   .back-top[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .fab, .back-top { transition: none; }
+    .fab:hover, .back-top:hover { transform: none; }
+  }
+
+  /* Réserve la place du bouton WhatsApp sous le pied de page pour ne pas masquer ses liens */
+  @media (max-width: 860px) {
+    .site-footer { padding-bottom: calc(var(--space-5) + 56px + 16px + env(safe-area-inset-bottom)); }
+  }
 </style>
