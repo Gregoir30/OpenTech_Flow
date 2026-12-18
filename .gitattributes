@@ -1,0 +1,2 @@
+# Fiche contact : fins de ligne CRLF imposées par la norme vCard, à conserver telles quelles
+*.vcf -text
