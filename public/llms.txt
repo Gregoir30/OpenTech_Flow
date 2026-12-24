@@ -37,6 +37,9 @@
 
 ## Pages
 - Accueil : https://gregoir30.github.io/OpenTech_Flow/
+- Tarifs, conditions et estimateur : https://gregoir30.github.io/OpenTech_Flow/#tarifs
+- Questions fréquentes : https://gregoir30.github.io/OpenTech_Flow/#faq
+- Plan du site : https://gregoir30.github.io/OpenTech_Flow/sitemap.xml
 - Études de cas : https://gregoir30.github.io/OpenTech_Flow/realisations/innove-corp/ (et les autres pages de /realisations/)
 
 ## Contact
