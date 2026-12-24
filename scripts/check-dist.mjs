@@ -31,7 +31,9 @@ for (const file of pages) {
   const rel = relative(DIST, file);
   const html = readFileSync(file, 'utf8');
 
-  if (!/<title>[^<]{10,}<\/title>/.test(html)) warn(rel, 'title absent ou trop court');
+  const pageTitle = html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&');
+  if (!pageTitle || pageTitle.length < 10) warn(rel, 'title absent ou trop court');
+  else if (pageTitle.length > 70) warn(rel, `title de ${pageTitle.length} caractères (maximum : 70)`);
   const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1]
     .replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   if (!desc) warn(rel, 'meta description absente');
