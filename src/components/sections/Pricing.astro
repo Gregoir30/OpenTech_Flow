@@ -1,9 +1,9 @@
 ---
 import Icon from '../Icon.astro';
-import { SERVICES, formatFCFA } from '../../data/site';
+import { SERVICES, formatFCFA, PAYMENT, DELIVERY, DELIVERY_START, HOURS } from '../../data/site';
 
 /** Délais de base (jours ouvrés) par type de projet */
-const baseDays: Record<string, number> = { web: 7, mobile: 14, audit: 5, reseau: 4, serveur: 4 };
+const baseDays: Record<string, number> = { web: 10, mobile: 40, audit: 5, reseau: 5, serveur: 5 };
 const types = SERVICES.filter((s) => s.priceFrom).map((s) => ({ id: s.id, label: s.title, price: s.priceFrom!, days: baseDays[s.id] }));
 const addons = [
   { id: 'paiement', label: 'Paiement mobile (Flooz, T-Money)', price: 50000, days: 3, for: ['web', 'mobile'] },
@@ -70,6 +70,33 @@ const first = types[0];
         <p id="estimator-note" class="small muted">Estimation indicative, calculée dans votre navigateur. Aucune donnée n'est envoyée sans votre action.</p>
       </div>
     </form>
+
+    <div class="terms" aria-label="Conditions de travail">
+      <div class="terms__block card">
+        <h3>Paiement</h3>
+        <ul>
+          <li>acompte de {PAYMENT.deposit} % à la signature du devis ;</li>
+          <li>solde de {PAYMENT.balance} % à la livraison ;</li>
+          <li>moyens acceptés : {PAYMENT.methods.join(', ').replace(/, ([^,]*)$/, ' et $1')} ;</li>
+          <li>{PAYMENT.cashNote}.</li>
+        </ul>
+      </div>
+      <div class="terms__block card">
+        <h3>Délais habituels</h3>
+        <ul>
+          {DELIVERY.map((d, i) => <li>{d.label} : {d.delay}{i === DELIVERY.length - 1 ? '.' : ' ;'}</li>)}
+        </ul>
+        <p class="small muted">{DELIVERY_START}</p>
+      </div>
+      <div class="terms__block card">
+        <h3>Disponibilité</h3>
+        <ul>
+          <li>{HOURS.weekdays.label}, {HOURS.weekdays.display} ;</li>
+          <li>{HOURS.saturday.label}, {HOURS.saturday.display} ;</li>
+          <li>{HOURS.outside}.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -91,5 +118,9 @@ const first = types[0];
   .estimator__label { font-size: var(--fs-sm); color: var(--text-3); }
   .estimator__price { font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
   .estimator__days { font-size: var(--fs-sm); color: var(--text-2); margin-bottom: var(--space-3); }
+  .terms { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); margin-top: var(--space-7); }
+  .terms__block { padding: var(--space-6); display: grid; gap: var(--space-3); align-content: start; }
+  .terms__block ul { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--space-2); font-size: var(--fs-sm); color: var(--text-2); }
+  @media (max-width: 900px) { .terms { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .estimator { grid-template-columns: 1fr; } .estimator__result { position: static; } }
 </style>

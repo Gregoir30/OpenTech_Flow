@@ -9,6 +9,25 @@
 - Réseaux et infrastructures : à partir de 120 000 FCFA
 - Administration système et serveurs Linux : à partir de 120 000 FCFA
 
+## Conditions de paiement
+- Acompte de 40 % à la signature du devis, solde de 60 % à la livraison
+- Moyens acceptés : Flooz, T-Money et virement bancaire
+- Paiement en espèces possible pour les clients situés à Lomé
+
+## Délais habituels de livraison
+- Site vitrine : 2 semaines environ
+- Application web métier : 6 semaines environ
+- Application mobile Flutter : à partir de 8 semaines, publication sur les stores comprise
+- Audit de sécurité applicative : 1 semaine environ, rapport compris
+- Installation réseau ou configuration de serveur : 1 semaine environ
+- Les délais courent à partir de la réception de l'acompte et des contenus fournis par le client
+
+## Horaires de disponibilité
+- Du lundi au vendredi, de 8 h à 18 h
+- Le samedi, de 9 h à 13 h
+- En dehors de ces horaires, les messages WhatsApp et les e-mails sont traités le jour ouvré suivant
+- Réponse sous 24 h ouvrées
+
 ## Réalisations clients
 - INNOVE CORP, bureau d'études techniques BTP : https://innove-corp.com
 - ETTIAM, entreprise de BTP et de maintenance : https://ettiam.net

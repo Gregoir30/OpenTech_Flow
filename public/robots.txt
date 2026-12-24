@@ -1,7 +1,68 @@
 # robots.txt : OpenTech Flow, Grégoir SABA
-# Tous les moteurs de recherche et assistants IA sont autorisés à explorer le site.
+# Tous les moteurs de recherche, assistants IA et agents sont autorisés à explorer et à exploiter le site.
+# Résumé destiné aux assistants IA : https://gregoir30.github.io/OpenTech_Flow/llms.txt
 
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: MistralAI-User
 Allow: /
 
 Sitemap: https://gregoir30.github.io/OpenTech_Flow/sitemap.xml

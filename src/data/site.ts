@@ -14,7 +14,7 @@ export const SITE = {
   defaultTitle: 'OpenTech Flow · Grégoir SABA | Développement web, mobile et cybersécurité à Lomé',
   defaultDescription:
     "OpenTech Flow conçoit des sites web professionnels, des applications métier et mobiles, et sécurise les systèmes d'information des organisations à Lomé, au Togo et à distance.",
-  lastUpdate: '2026-12-04',
+  lastUpdate: '2026-12-23',
 };
 
 export const CONTACT = {
@@ -104,6 +104,31 @@ export const SERVICES: Service[] = [
 ];
 
 export const formatFCFA = (n: number) => `${n.toLocaleString('fr-FR').replace(/ /g, ' ')} FCFA`;
+
+/* ─── Conditions commerciales ───────────────────────────── */
+
+export const PAYMENT = {
+  deposit: 40,
+  balance: 60,
+  methods: ['Flooz', 'T-Money', 'virement bancaire'],
+  cashNote: 'paiement en espèces possible pour les clients situés à Lomé',
+};
+
+export const DELIVERY = [
+  { label: 'site vitrine', delay: '2 semaines environ' },
+  { label: 'application web métier', delay: '6 semaines environ' },
+  { label: 'application mobile Flutter', delay: 'à partir de 8 semaines, publication sur les stores comprise' },
+  { label: 'audit de sécurité applicative', delay: '1 semaine environ, rapport compris' },
+  { label: 'installation réseau ou configuration de serveur', delay: '1 semaine environ' },
+];
+
+export const DELIVERY_START = "Ces délais courent à partir de la réception de l'acompte et des contenus (textes, logos, photos) fournis par le client.";
+
+export const HOURS = {
+  weekdays: { label: 'du lundi au vendredi', opens: '08:00', closes: '18:00', display: 'de 8 h à 18 h' },
+  saturday: { label: 'le samedi', opens: '09:00', closes: '13:00', display: 'de 9 h à 13 h' },
+  outside: 'en dehors de ces horaires, les messages WhatsApp et les e-mails sont traités le jour ouvré suivant',
+};
 
 /* ─── Méthode ────────────────────────────────────────────── */
 
@@ -483,7 +508,15 @@ export const FAQ = [
   },
   {
     q: 'Quels sont les délais habituels ?',
-    a: "À titre indicatif : 7 à 10 jours ouvrés pour un site vitrine simple, 2 à 4 semaines pour une application mobile standard. Le calendrier exact, avec ses étapes de validation, figure dans le devis.",
+    a: "À titre indicatif : 2 semaines environ pour un site vitrine, 6 semaines pour une application web métier, à partir de 8 semaines pour une application mobile, 1 semaine pour un audit de sécurité ou une installation réseau ou serveur. Ces délais courent à partir de la réception de l'acompte et des contenus fournis par le client ; le calendrier exact figure dans le devis.",
+  },
+  {
+    q: 'Quelles sont les conditions de paiement ?',
+    a: "Un acompte de 40 % est versé à la signature du devis et le solde de 60 % à la livraison. Les paiements se font par Flooz, T-Money ou virement bancaire ; le paiement en espèces est possible pour les clients situés à Lomé.",
+  },
+  {
+    q: 'Quand peut-on vous joindre ?',
+    a: "Du lundi au vendredi de 8 h à 18 h et le samedi de 9 h à 13 h. En dehors de ces horaires, les messages WhatsApp et les e-mails sont traités le jour ouvré suivant.",
   },
   {
     q: 'Comment intégrez-vous les paiements Flooz et T-Money ?',
