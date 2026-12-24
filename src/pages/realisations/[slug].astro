@@ -40,13 +40,15 @@ const jsonLd = [
   },
 ];
 
-// Titre limité à 65 caractères (Bing en recommande 70 au plus) ; seule l'initiale du type passe en minuscule (B2B reste intact)
+// Longueurs mesurées en octets UTF-8 : Bing compte chaque lettre accentuée pour deux caractères
+const bytes = (t: string) => new TextEncoder().encode(t).length;
+// Titre limité à 70 octets ; seule l'initiale du type passe en minuscule (B2B reste intact)
 const typeLabel = p.type.charAt(0).toLowerCase() + p.type.slice(1);
 const titleCandidates = [`${p.title} : ${typeLabel} | Étude de cas OpenTech Flow`, `${p.title} : ${typeLabel} | OpenTech Flow`, `${p.title} | OpenTech Flow`];
-const title = titleCandidates.find((t) => t.length <= 65) ?? titleCandidates[2];
-// Description limitée à 160 caractères, longueur affichée par les moteurs de recherche
+const title = titleCandidates.find((t) => bytes(t) <= 70) ?? titleCandidates[2];
+// Description limitée à 160 octets
 const fullDescription = `${p.summary} Contexte, solution et technologies (${p.stack.slice(0, 3).join(', ')}).`;
-const description = fullDescription.length <= 160 ? fullDescription : p.summary;
+const description = bytes(fullDescription) <= 160 ? fullDescription : p.summary;
 ---
 
 <BaseLayout

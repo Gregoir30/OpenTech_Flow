@@ -33,11 +33,12 @@ for (const file of pages) {
 
   const pageTitle = html.match(/<title>([^<]*)<\/title>/)?.[1].replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&');
   if (!pageTitle || pageTitle.length < 10) warn(rel, 'title absent ou trop court');
-  else if (pageTitle.length > 70) warn(rel, `title de ${pageTitle.length} caractères (maximum : 70)`);
+  else if (Buffer.byteLength(pageTitle) > 70) warn(rel, `title de ${Buffer.byteLength(pageTitle)} octets (maximum : 70)`);
   const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1]
     .replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   if (!desc) warn(rel, 'meta description absente');
-  else if (desc.length < 50 || desc.length > 160) warn(rel, `meta description de ${desc.length} caractères (attendu : 50 à 160)`);
+  // Longueur en octets UTF-8 : Bing compte chaque lettre accentuée pour deux caractères
+  else if (desc.length < 50 || Buffer.byteLength(desc) > 160) warn(rel, `meta description de ${Buffer.byteLength(desc)} octets (attendu : 50 caractères à 160 octets)`);
   if (!/<link rel="canonical" href="https:\/\/[^"]+"/.test(html)) warn(rel, 'canonical absent');
   if (!/<html lang="fr"/.test(html)) warn(rel, 'attribut lang absent');
   if (!/http-equiv="content-security-policy"/i.test(html)) warn(rel, 'CSP absente');

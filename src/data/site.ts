@@ -13,7 +13,7 @@ export const SITE = {
   locale: 'fr',
   defaultTitle: 'OpenTech Flow | Développement web, mobile et cybersécurité à Lomé',
   defaultDescription:
-    "Sites web professionnels, applications métier et mobiles, cybersécurité et réseaux : OpenTech Flow accompagne les organisations à Lomé, au Togo et à distance.",
+    "Sites web, applications métier et mobiles, cybersécurité et réseaux : OpenTech Flow accompagne les organisations à Lomé, au Togo et à distance.",
   lastUpdate: '2026-12-23',
 };
 
