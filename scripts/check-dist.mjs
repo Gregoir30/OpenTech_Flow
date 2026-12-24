@@ -32,7 +32,10 @@ for (const file of pages) {
   const html = readFileSync(file, 'utf8');
 
   if (!/<title>[^<]{10,}<\/title>/.test(html)) warn(rel, 'title absent ou trop court');
-  if (!/<meta name="description" content="[^"]{50,}"/.test(html)) warn(rel, 'meta description absente ou trop courte');
+  const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1]
+    .replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  if (!desc) warn(rel, 'meta description absente');
+  else if (desc.length < 50 || desc.length > 160) warn(rel, `meta description de ${desc.length} caractères (attendu : 50 à 160)`);
   if (!/<link rel="canonical" href="https:\/\/[^"]+"/.test(html)) warn(rel, 'canonical absent');
   if (!/<html lang="fr"/.test(html)) warn(rel, 'attribut lang absent');
   if (!/http-equiv="content-security-policy"/i.test(html)) warn(rel, 'CSP absente');

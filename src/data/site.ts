@@ -13,7 +13,7 @@ export const SITE = {
   locale: 'fr',
   defaultTitle: 'OpenTech Flow · Grégoir SABA | Développement web, mobile et cybersécurité à Lomé',
   defaultDescription:
-    "OpenTech Flow conçoit des sites web professionnels, des applications métier et mobiles, et sécurise les systèmes d'information des organisations à Lomé, au Togo et à distance.",
+    "Sites web professionnels, applications métier et mobiles, cybersécurité et réseaux : OpenTech Flow accompagne les organisations à Lomé, au Togo et à distance.",
   lastUpdate: '2026-12-23',
 };
 

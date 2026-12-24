@@ -39,11 +39,15 @@ const jsonLd = [
     ],
   },
 ];
+
+// Description limitée à 160 caractères, longueur affichée par les moteurs de recherche
+const fullDescription = `${p.summary} Contexte, solution et technologies (${p.stack.slice(0, 3).join(', ')}).`;
+const description = fullDescription.length <= 160 ? fullDescription : p.summary;
 ---
 
 <BaseLayout
   title={`${p.title} : ${p.type.toLowerCase()} | Étude de cas OpenTech Flow`}
-  description={`${p.summary} Contexte, solution et technologies (${p.stack.slice(0, 3).join(', ')}).`}
+  description={description}
   path={path}
   jsonLd={jsonLd}
 >
