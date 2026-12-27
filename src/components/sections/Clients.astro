@@ -1,0 +1,23 @@
+---
+import { CLIENT_PROJECTS } from '../../data/site';
+---
+
+<section id="clients" class="clients" aria-labelledby="clients-title">
+  <div class="container clients__inner">
+    <h2 id="clients-title" class="clients__label">Ils ont confié leur site à OpenTech Flow</h2>
+    <ul class="clients__list">
+      {CLIENT_PROJECTS.map((p) => (
+        <li><a href={p.liveUrl} target="_blank" rel="noopener" data-track={`client_${p.slug}`}>{p.title}<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .clients { background: var(--bg); border-bottom: 1px solid var(--border); }
+  .clients__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-7); padding-block: var(--space-6); }
+  .clients__label { font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--text-3); }
+  .clients__list { list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--space-7); }
+  .clients__list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+  .clients__list a:hover { text-decoration: underline; }
+</style>

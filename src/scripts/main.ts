@@ -7,7 +7,7 @@ import { initFilters } from './filters';
 import { initEstimator } from './estimator';
 import { initContact } from './contact';
 import { initConsole } from './console';
-import { initHeroVideo } from './heroVideo';
+import { initLetterRoll } from './letterRoll';
 import { initContactPrompt } from './contactPrompt';
 import { track } from './utils';
 
@@ -20,7 +20,7 @@ initFilters();
 initEstimator();
 initContact();
 initConsole();
-initHeroVideo();
+initLetterRoll();
 initContactPrompt();
 
 // Suivi générique des clics sur les éléments marqués data-track

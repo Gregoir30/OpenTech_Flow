@@ -8,7 +8,7 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | --- | --- | --- |
 | Activité indépendante « depuis 2021 » | Reprise de l'ancien site | Confirmer l'année |
 | Licence en sciences informatiques, option sécurité informatique | Obtenue en 2026 (confirmé par Grégoir) ; année de début 2023 déduite de l'attestation de 2e année (septembre 2024) | Confirmer l'année de début |
-| Vidéo d'arrière-plan du hero (`public/asset/video/hero.mp4`) | Fichier identique à la démo « kingfisher-hero » de thinkingods.com ; licence inconnue. Réintégrée à la demande de Grégoir | Vérifier les droits d'utilisation ou la remplacer par une vidéo libre de droits ou personnelle |
+| Portrait du hero (`src/assets/portrait-hero.png`) | Détourage provisoire de `profile.jpg` (environ 580 px de haut), en noir et blanc, cadré au-dessus de l'inscription du t-shirt | Fournir une photo de face ou de trois quarts, fond uni, vêtement sombre sans marque, 1600 px de haut au minimum |
 | TopClean : description et technologies | Établies à partir du site public (Laravel, Livewire, Bootstrap, Google Tag Manager, formulaire de devis) | Confirmer le rôle de Grégoir et les technologies |
 | Niveaux de compétence | Repris de l'ancien site, sans pourcentage | Ajuster si nécessaire |
 | INNOVE CORP : technologies | Ancien site : React, Tailwind, Netlify ; affiché : Laravel, Blade, Livewire | Confirmer |
@@ -26,6 +26,7 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 - **Témoignages** (Jean K., Sarah M., Paul A.) : impossibles à vérifier, photos identiques ; retirés. Pour en ajouter, obtenir un avis écrit et l'autorisation de publier le nom et l'entreprise ;
 - **compteurs** « 50+ projets, 4+ années, 10+ audits » : non justifiés ; retirés ;
 - **références Twitter** (`@GregoirSABA`) : compte non vérifié ; retiré des métadonnées ;
+- **vidéo d'arrière-plan du hero** (`hero.mp4`) : droits d'utilisation non vérifiés ; retirée pendant la refonte (voir `DESIGN.md`, section 2) ;
 - **sortie simulée « Security Hardening Audit: PASSED »** dans la console : pouvait laisser croire à un audit réel ; retirée.
 
 ## Ressources à fournir

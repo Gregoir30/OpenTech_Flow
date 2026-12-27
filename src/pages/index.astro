@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import Clients from '../components/sections/Clients.astro';
 import Services from '../components/sections/Services.astro';
 import Projects from '../components/sections/Projects.astro';
 import Why from '../components/sections/Why.astro';
@@ -10,7 +11,12 @@ import About from '../components/sections/About.astro';
 import Console from '../components/sections/Console.astro';
 import Faq from '../components/sections/Faq.astro';
 import Contact from '../components/sections/Contact.astro';
+import { getImage } from 'astro:assets';
+import { PORTRAIT } from '../utils/portrait';
 import { SITE, SERVICES, PROJECTS, FAQ } from '../data/site';
+
+// Image principale du premier écran, préchargée au format AVIF
+const portrait = await getImage({ ...PORTRAIT, format: 'avif' });
 
 const jsonLd = [
   {
@@ -48,7 +54,9 @@ const jsonLd = [
 ---
 
 <BaseLayout jsonLd={jsonLd}>
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset={portrait.srcSet.attribute} imagesizes={PORTRAIT.sizes} fetchpriority="high" />
   <Hero />
+  <Clients />
   <Services />
   <Projects />
   <Why />
