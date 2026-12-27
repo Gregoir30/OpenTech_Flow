@@ -2,6 +2,19 @@
    Composants partagés : boutons, cartes, étiquettes, formulaires
    ============================================================ */
 
+/* ── Barre de progression ──────────────────────────────────── */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.menu-open { overflow: hidden; }
+
 /* ── Boutons ───────────────────────────────────────────────── */
 .btn {
   display: inline-flex;
@@ -13,11 +26,11 @@
   border-radius: 999px;
   border: 1px solid transparent;
   font-size: var(--fs-sm);
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: background-color var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease), transform var(--dur-hover) var(--ease);
 }
 .btn:active { transform: translateY(1px); }
 .btn svg { width: 18px; height: 18px; }
@@ -31,14 +44,18 @@
 .btn-whatsapp { background: #0f7a35; color: #fff; }
 .btn-whatsapp:hover { background: #0c6a2d; text-decoration: none; }
 
-.btn-sm { min-height: 40px; padding: 0.5rem 1rem; font-size: var(--fs-xs); }
+.btn-sm { min-height: 44px; padding: 0.5rem 1rem; font-size: var(--fs-xs); }
+/* Point d'état (disponibilité) */
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+.btn-primary .dot { background: var(--btn-dot); }
+
 .btn-block { width: 100%; }
 
 .link-arrow {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 650;
+  font-weight: 600;
   font-size: var(--fs-sm);
   text-decoration: none;
   color: var(--brand-text);
@@ -48,7 +65,7 @@
 
 /* ── Cartes ────────────────────────────────────────────────── */
 .card {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -62,7 +79,7 @@
   height: 44px;
   border-radius: var(--radius);
   background: var(--brand-soft);
-  color: var(--brand-text);
+  color: var(--text);
 }
 .icon-tile svg { width: 22px; height: 22px; }
 
@@ -86,15 +103,15 @@
 
 /* ── Formulaires ───────────────────────────────────────────── */
 .field { display: grid; gap: var(--space-2); }
-.field label, .field legend { font-size: var(--fs-sm); font-weight: 650; color: var(--text); }
+.field label, .field legend { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
 .field .hint { font-size: var(--fs-xs); color: var(--text-3); font-weight: 400; }
 .input {
   width: 100%;
   min-height: 48px;
   padding: 0.75rem 0.875rem;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--bg);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
   color: var(--text);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -112,7 +129,7 @@ textarea.input { min-height: 140px; resize: vertical; }
 .choice span {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.5rem 0.875rem;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
@@ -121,7 +138,7 @@ textarea.input { min-height: 140px; resize: vertical; }
   transition: all 0.2s var(--ease);
 }
 .choice input:checked + span { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
-.choice input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }
+.choice input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* ── Fenêtre « Enregistrer mes coordonnées » (mobile) ─────── */
 .contact-prompt {

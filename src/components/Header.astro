@@ -3,33 +3,51 @@ import Icon from './Icon.astro';
 import { withBase } from '../utils/urls';
 import { Image } from 'astro:assets';
 import mark from '../assets/logo-mark.png';
+import { SITE } from '../data/site';
 
 /** Sur les pages secondaires, les ancres renvoient vers l'accueil */
-const home = Astro.url.pathname.replace(/\/$/, '') === import.meta.env.BASE_URL.replace(/\/$/, '');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(/\/$/, '');
+const home = path === base;
 const href = (hash: string) => (home ? hash : `${withBase('')}${hash}`);
+const inProjects = path.startsWith(`${base}/realisations`);
 
 const links = [
-  { hash: '#services', label: 'Services' },
-  { hash: '#realisations', label: 'Réalisations' },
-  { hash: '#methode', label: 'Méthode' },
+  { hash: '#accueil', label: 'Accueil', current: home },
+  { hash: '#realisations', label: 'Réalisations', current: inProjects },
+  { hash: '#a-propos', label: 'Parcours' },
+  { hash: '#competences', label: 'Outils' },
   { hash: '#tarifs', label: 'Tarifs' },
-  { hash: '#a-propos', label: 'À propos' },
-  { hash: '#faq', label: 'FAQ' },
+  { hash: '#contact', label: 'Contact' },
 ];
 ---
 
 <header class="site-header" data-header>
-  <div class="container site-header__inner">
-    <a class="brand" href={withBase('')} aria-label="OpenTech Flow, accueil">
+  <div class="site-header__inner">
+    <a class="brand" href={withBase('')} aria-label={`${SITE.owner}, OpenTech Flow, accueil`}>
       <Image class="brand__mark" src={mark} alt="" width={28} height={28} densities={[1, 2, 3]} loading="eager" />
-      <span class="brand__name">OpenTech<span> Flow</span></span>
+      <span class="brand__name">{SITE.owner}</span>
     </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principale" data-nav-toggle>
+      <span data-nav-label>Menu</span>
+      <span class="nav-toggle__open"><Icon name="menu" size={18} /></span>
+      <span class="nav-toggle__close"><Icon name="x" size={18} /></span>
+    </button>
 
     <nav class="nav" id="nav-principale" aria-label="Navigation principale" data-nav>
       <ul class="nav__list">
-        {links.map((l) => <li><a class="nav__link" href={href(l.hash)}>{l.label}</a></li>)}
+        {links.map((l) => (
+          <li><a class="nav__link" href={href(l.hash)} aria-current={l.current ? 'true' : undefined}>{l.label}</a></li>
+        ))}
       </ul>
-      <a class="btn btn-primary nav__cta-mobile" href={href('#contact')} data-track="cta_menu">Demander un devis</a>
+      <div class="nav__foot">
+        <a class="btn btn-primary" href={href('#contact')} data-track="cta_menu"><span class="dot"></span>Demander un devis</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Activer le thème sombre">
+          <span class="icon-btn__sun"><Icon name="sun" size={18} /></span>
+          <span class="icon-btn__moon"><Icon name="moon" size={18} /></span>
+        </button>
+      </div>
     </nav>
 
     <div class="site-header__actions">
@@ -37,69 +55,104 @@ const links = [
         <span class="icon-btn__sun"><Icon name="sun" size={18} /></span>
         <span class="icon-btn__moon"><Icon name="moon" size={18} /></span>
       </button>
-      <a class="btn btn-primary btn-sm header-cta" href={href('#contact')} data-track="cta_header">Demander un devis</a>
-      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principale" data-nav-toggle>
-        <span class="visually-hidden" data-nav-label>Ouvrir le menu</span>
-        <span class="nav-toggle__open"><Icon name="menu" size={20} /></span>
-        <span class="nav-toggle__close"><Icon name="x" size={20} /></span>
-      </button>
+      <a class="btn btn-primary btn-sm" href={href('#contact')} data-track="cta_header"><span class="dot"></span>Demander un devis</a>
     </div>
   </div>
 </header>
 
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    height: var(--header-h);
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: saturate(180%) blur(12px);
-    -webkit-backdrop-filter: saturate(180%) blur(12px);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s;
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; pointer-events: none; }
+  .site-header__inner {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4);
+    height: var(--header-h); padding-inline: var(--gutter);
   }
-  .site-header.is-scrolled { border-bottom-color: var(--border); }
-  .site-header__inner { height: 100%; display: flex; align-items: center; gap: var(--space-5); }
+  .site-header__inner > * { pointer-events: auto; }
 
-  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: -0.02em; font-size: 1.0625rem; margin-right: auto; }
-  .brand__mark { width: 28px; height: 28px; border-radius: 7px; background: #fff; padding: 2px; }
-  .brand__name span { color: var(--text-3); font-weight: 600; }
+  .brand {
+    justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 1rem 0 0.5rem;
+    border-radius: var(--radius-pill); color: var(--text); font-weight: 600; letter-spacing: -0.02em; text-decoration: none;
+    transition: background-color var(--dur-hover) var(--ease);
+  }
+  .brand__mark { width: 28px; height: 28px; border-radius: 50%; background: #fff; padding: 3px; }
 
-  .nav__list { display: flex; gap: var(--space-1); list-style: none; }
+  /* Pilule active : deux extrémités rondes et un centre étiré, pour n'animer que transform */
+  .nav__list {
+    --pill-h: 44px; --pill-x: 0px; --pill-w: 0;
+    position: relative; isolation: isolate; display: flex; list-style: none; padding: 4px; border-radius: var(--radius-pill);
+    transition: background-color var(--dur-hover) var(--ease), box-shadow var(--dur-hover) var(--ease);
+  }
+  .is-scrolled .nav__list { background: color-mix(in srgb, var(--surface) 85%, transparent); box-shadow: var(--shadow); }
+  .is-scrolled .brand, .is-scrolled .icon-btn { background: color-mix(in srgb, var(--surface) 85%, transparent); }
   .nav__link {
-    display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.75rem; border-radius: 999px;
-    color: var(--text-2); font-size: var(--fs-sm); font-weight: 550; text-decoration: none;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.125rem; border-radius: var(--radius-pill);
+    color: var(--text-2); font-size: var(--fs-sm); font-weight: 500; text-decoration: none;
+    transition: color var(--dur-pill) var(--ease);
   }
-  .nav__link:hover { color: var(--text); background: var(--surface); }
-  .nav__link[aria-current='true'] { color: var(--text); }
-  .nav__cta-mobile { display: none; }
+  .nav__link:hover { color: var(--text); }
+  .nav__link[aria-current='true'] { color: var(--on-ink); background: var(--ink-card); }
+  .nav__foot { display: none; }
 
-  .site-header__actions { display: flex; align-items: center; gap: var(--space-2); }
+  .site-header__actions { justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
   .icon-btn {
-    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px;
-    border: 1px solid var(--border); background: transparent; color: var(--text-2); cursor: pointer;
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer;
+    transition: border-color var(--dur-hover) var(--ease);
   }
-  .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .icon-btn:hover { border-color: var(--border-strong); }
   .icon-btn__moon, :global([data-theme='dark']) .icon-btn__sun { display: block; }
   .icon-btn__sun, :global([data-theme='dark']) .icon-btn__moon { display: none; }
+  /* Filet clair : les boutons noirs restent visibles au-dessus du pied de page */
+  .site-header__actions .btn, .nav-toggle { border: 1px solid var(--ink-border); }
   .nav-toggle { display: none; }
-  .nav-toggle__close { display: none; }
-  .nav-toggle[aria-expanded='true'] .nav-toggle__open { display: none; }
-  .nav-toggle[aria-expanded='true'] .nav-toggle__close { display: block; }
 
-  @media (max-width: 960px) {
-    .nav-toggle { display: grid; }
-    .header-cta { display: none; }
-    .nav {
-      position: fixed; inset: var(--header-h) 0 auto 0; z-index: 49;
-      padding: var(--space-5) 1.25rem var(--space-6);
-      background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
-      display: none;
+  @media (min-width: 1100px) {
+    .nav__list:global(.has-pill) .nav__link[aria-current='true'] { background: none; }
+    .nav__list:global(.has-pill)::before, .nav__list:global(.has-pill)::after, .nav__list:global(.has-pill) li:first-child::before {
+      content: ''; position: absolute; z-index: -1; top: 4px; left: 0; height: var(--pill-h); background: var(--ink-card);
+      transition: transform var(--dur-pill) var(--ease);
     }
-    .nav.is-open { display: block; }
-    .nav__list { flex-direction: column; gap: 0; }
-    .nav__link { width: 100%; min-height: 48px; font-size: var(--fs-md); border-radius: var(--radius-sm); }
-    .nav__cta-mobile { display: flex; margin-top: var(--space-4); width: 100%; }
+    .nav__list:global(.has-pill)::before, .nav__list:global(.has-pill)::after { width: var(--pill-h); border-radius: 50%; }
+    .nav__list:global(.has-pill)::before { transform: translateX(var(--pill-x)); }
+    .nav__list:global(.has-pill)::after { transform: translateX(calc(var(--pill-x) + var(--pill-w) * 1px - var(--pill-h))); }
+    .nav__list:global(.has-pill) li:first-child::before {
+      width: 1px; transform-origin: 0 50%;
+      transform: translateX(calc(var(--pill-x) + var(--pill-h) / 2)) scaleX(calc(var(--pill-w) - 44));
+    }
   }
+
+  @media (max-width: 1099px) {
+    .site-header__inner { grid-template-columns: 1fr auto; }
+    .site-header__actions { display: none; }
+    .brand { position: relative; z-index: 1; background: var(--surface); box-shadow: var(--shadow); }
+    .nav-toggle {
+      position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 1rem 0 1.25rem;
+      border-radius: var(--radius-pill); background: var(--btn-bg); color: var(--btn-fg); font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+    }
+    .nav-toggle__close, .nav-toggle[aria-expanded='true'] .nav-toggle__open { display: none; }
+    .nav-toggle[aria-expanded='true'] .nav-toggle__close { display: block; }
+
+    .nav {
+      position: fixed; inset: 0; display: none; flex-direction: column; justify-content: space-between; gap: var(--space-6);
+      padding: calc(var(--header-h) + var(--space-5)) var(--gutter) max(var(--space-5), env(safe-area-inset-bottom));
+      background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
+    }
+    .nav:global(.is-open) { display: flex; }
+    .nav__list, .is-scrolled .nav__list { display: grid; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+    .nav__link { min-height: 60px; padding: 0; border-radius: 0; font-size: 2rem; font-weight: 600; letter-spacing: -0.045em; color: var(--title-muted); }
+    .nav__link[aria-current='true'] { color: var(--text); background: none; }
+    .nav__foot { display: flex; gap: var(--space-3); }
+    .nav__foot .btn { flex: 1; }
+    .nav__foot .icon-btn { width: 48px; height: 48px; }
+
+    /* Sans JavaScript : liens affichés sous le logo, sans bouton de menu */
+    :global(.no-js) .site-header { position: absolute; }
+    :global(.no-js) .nav-toggle { display: none; }
+    :global(.no-js) .nav { position: static; display: block; grid-column: 1 / -1; padding: 0; overflow: visible; }
+    :global(.no-js) .nav__list { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+    :global(.no-js) .nav__link { min-height: 44px; font-size: var(--fs-sm); letter-spacing: 0; color: var(--text); }
+    :global(.no-js) .nav__foot { display: none; }
+    :global(.no-js) .site-header__inner { height: auto; padding-block: var(--space-4); }
+    :global(.no-js) .site-header { position: static; }
+  }
+  :global(.no-js) .icon-btn { display: none; }
 </style>

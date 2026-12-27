@@ -34,7 +34,7 @@ src/
     404.astro              page d'erreur servie par GitHub Pages
     sitemap.xml.ts         sitemap généré depuis les données
   scripts/                 modules TypeScript (thème, menu, filtres, estimateur, contact, console)
-  styles/                  tokens.css (couleurs, typographie), base.css, components.css
+  styles/                  tokens.css (couleurs, typographie), fonts.css, base.css, components.css
   assets/                  images optimisées à la compilation (AVIF, WebP, plusieurs tailles)
 public/                    fichiers copiés tels quels : CV, logo, image de partage, robots.txt, llms.txt
 scripts/check-dist.mjs     contrôles automatiques du site compilé

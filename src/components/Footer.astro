@@ -1,109 +1,139 @@
 ---
 import Icon from './Icon.astro';
 import { withBase } from '../utils/urls';
-import { CONTACT, SERVICES, SITE } from '../data/site';
+import { CONTACT, PROJECTS, SERVICES, SITE } from '../data/site';
 const year = new Date().getFullYear();
 const home = withBase('');
+const letters = [...SITE.owner.toLocaleUpperCase('fr')];
 ---
 
-<footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="site-footer__about">
-      <p class="site-footer__brand">OpenTech Flow</p>
-      <p class="muted small">Conception et ingénierie numérique à Lomé : sites web, applications métier et mobiles, sécurité des systèmes d'information.</p>
-      <a class="btn btn-primary btn-sm" href={`${home}#contact`} data-track="cta_footer">Demander un devis</a>
+<footer class="site-footer on-ink">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__lead">
+        <a class="site-footer__email" href={`mailto:${CONTACT.email}`} data-track="click_email">{CONTACT.email}</a>
+        <p class="site-footer__place">
+          <Icon name="map-pin" size={16} /> {CONTACT.city}, {CONTACT.countryName}
+          <span data-clock-wrap hidden><span class="visually-hidden">Heure locale :</span> <time data-clock></time></span>
+        </p>
+      </div>
+      <div class="site-footer__about">
+        <p>OpenTech Flow&nbsp;: conception et ingénierie numérique à Lomé&nbsp;; sites web, applications métier et mobiles, sécurité des systèmes d'information.</p>
+        <a class="site-footer__cta" href={`${home}#contact`} data-track="cta_footer"><span class="dot"></span>Demander un devis</a>
+      </div>
     </div>
 
-    <nav aria-label="Services">
-      <p class="site-footer__title">Services</p>
-      <ul>
-        {SERVICES.map((s) => <li><a href={`${home}#service-${s.id}`}>{s.title}</a></li>)}
-      </ul>
-    </nav>
-
-    <div>
-      <p class="site-footer__title">Contact</p>
-      <address>
+    <div class="site-footer__grid">
+      <nav aria-labelledby="pied-realisations">
+        <p class="site-footer__title" id="pied-realisations">Réalisations</p>
         <ul>
-          <li><a href={`tel:${CONTACT.phone}`} data-track="click_telephone"><Icon name="phone" size={16} /> {CONTACT.phoneDisplay}</a></li>
-          <li><a href={`mailto:${CONTACT.email}`} data-track="click_email"><Icon name="mail" size={16} /> {CONTACT.email}</a></li>
-          <li><span><Icon name="map-pin" size={16} /> {CONTACT.district}, {CONTACT.city}, {CONTACT.countryName}</span></li>
+          {PROJECTS.filter((p) => p.featured).map((p) => <li><a href={withBase(`realisations/${p.slug}/`)}>{p.title}</a></li>)}
         </ul>
-      </address>
-      <ul class="site-footer__social">
-        <li><a href={CONTACT.github} rel="me noopener" target="_blank"><Icon name="github" size={20} label="GitHub de Grégoir SABA" /></a></li>
-        <li><a href={CONTACT.linkedin} rel="me noopener" target="_blank"><Icon name="linkedin" size={20} label="LinkedIn de Grégoir SABA" /></a></li>
-        <li><a href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener" target="_blank" data-track="click_whatsapp"><Icon name="whatsapp" size={20} label="WhatsApp" /></a></li>
-      </ul>
+      </nav>
+      <nav aria-labelledby="pied-services">
+        <p class="site-footer__title" id="pied-services">Services</p>
+        <ul>
+          {SERVICES.map((s) => <li><a href={`${home}#service-${s.id}`}>{s.title}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="pied-ailleurs">
+        <p class="site-footer__title" id="pied-ailleurs">Ailleurs</p>
+        <ul>
+          <li><a href={CONTACT.github} rel="me noopener" target="_blank">GitHub<span class="visually-hidden"> de {SITE.owner} (nouvel onglet)</span></a></li>
+          <li><a href={CONTACT.linkedin} rel="me noopener" target="_blank">LinkedIn<span class="visually-hidden"> de {SITE.owner} (nouvel onglet)</span></a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="pied-contact">
+        <p class="site-footer__title" id="pied-contact">Contact</p>
+        <ul>
+          <li><a href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener" target="_blank" data-track="click_whatsapp">WhatsApp<span class="visually-hidden"> (nouvel onglet)</span></a></li>
+          <li><a href={`tel:${CONTACT.phone}`} data-track="click_telephone">{CONTACT.phoneDisplay}</a></li>
+          <li><a href={withBase(CONTACT.cv)} download="CV_Gregoir_SABA.pdf" data-track="download_cv">CV (PDF)</a></li>
+          <li><a href={withBase('confidentialite/')}>Confidentialité</a></li>
+          <li><a href="#haut" data-back-top>Retour en haut</a></li>
+        </ul>
+      </nav>
     </div>
+    <p class="site-footer__legal">© {year} {SITE.owner}, OpenTech Flow</p>
   </div>
-  <div class="container site-footer__bottom">
-    <p>© {year} {SITE.owner}, OpenTech Flow</p>
-    <p><a href={withBase('confidentialite/')}>Confidentialité</a></p>
+
+  <div class="site-footer__name" aria-hidden="true" data-footer-name>
+    <p>{letters.map((l) => (l === ' ' ? <span class="space"></span> : <span class="mask"><span>{l}</span></span>))}</p>
   </div>
 </footer>
 
-<a class="fab" href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Bonjour Grégoir, je souhaite parler d’un projet.')}`} target="_blank" rel="noopener" data-track="click_whatsapp_fab">
-  <Icon name="whatsapp" size={26} />
+<a class="fab on-ink" href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Bonjour Grégoir, je souhaite parler d’un projet.')}`} target="_blank" rel="noopener" data-track="click_whatsapp_fab" data-fab>
+  <Icon name="whatsapp" size={24} />
   <span class="visually-hidden">Discuter sur WhatsApp</span>
 </a>
 
-<button class="back-top" type="button" data-back-top hidden>
-  <Icon name="arrow-up" size={18} />
-  <span class="visually-hidden">Revenir en haut de la page</span>
-</button>
-
 <style>
-  .site-footer { border-top: 1px solid var(--border); padding-block: var(--space-8) var(--space-5); background: var(--surface); }
-  .site-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--space-7); }
-  .site-footer__about { display: grid; gap: var(--space-4); align-content: start; justify-items: start; max-width: 360px; }
-  .site-footer__brand { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }
-  .site-footer__title { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: var(--space-4); }
-  ul { list-style: none; display: grid; gap: var(--space-3); }
-  address { font-style: normal; }
-  .site-footer a:not(.btn), address span { color: var(--text-2); text-decoration: none; font-size: var(--fs-sm); display: inline-flex; gap: 8px; align-items: center; }
-  .site-footer a:not(.btn):hover { color: var(--text); text-decoration: underline; }
-  .site-footer__social { display: flex; gap: var(--space-2); margin-top: var(--space-5); }
-  .site-footer__social a { width: 40px; height: 40px; justify-content: center; border-radius: 999px; border: 1px solid var(--border-strong); }
-  .site-footer__bottom { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--border); font-size: var(--fs-xs); color: var(--text-3); }
-  .site-footer__bottom a { font-size: var(--fs-xs); }
-  @media (max-width: 860px) { .site-footer__grid { grid-template-columns: 1fr; gap: var(--space-6); } }
+  .site-footer { padding-top: clamp(4rem, 3rem + 4vw, 7rem); background: var(--ink-card); color: var(--on-ink); overflow: hidden; }
+  .site-footer__top { display: grid; grid-template-columns: 1.7fr 1fr; gap: var(--space-7); align-items: end; }
+  .site-footer__lead { min-width: 0; }
+  .site-footer__email {
+    display: inline-block; padding-block: 0.15em; color: var(--on-ink); font-size: clamp(1.5rem, 0.6rem + 3.7vw, 3.5rem); font-weight: 600;
+    letter-spacing: -0.045em; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere;
+  }
+  .site-footer__email:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .site-footer__place { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin-top: var(--space-4); color: var(--on-ink-2); }
+  .site-footer__place time { margin-left: 0.5em; font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--on-ink); }
+  .site-footer__about { display: grid; justify-items: start; gap: var(--space-5); color: var(--on-ink-2); font-size: var(--fs-sm); }
+  .site-footer__cta {
+    display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 1.375rem; border-radius: var(--radius-pill);
+    background: #fbf9fd; color: #0b0a0f; font-weight: 600; text-decoration: none; transition: background-color var(--dur-hover) var(--ease);
+  }
+  .site-footer__cta:hover { background: #e6e2eb; }
+  .site-footer__cta .dot { background: #15803d; }
 
-  /* Boutons flottants : WhatsApp en bas à droite, « haut de page » centré au-dessus.
-     Les marges tiennent compte de l'encoche et de la barre d'accueil (safe-area). */
-  .fab, .back-top {
-    --fab-size: 56px;
-    --fab-gap: max(16px, env(safe-area-inset-right));
-    --fab-bottom: calc(16px + env(safe-area-inset-bottom));
-    position: fixed; z-index: 40;
-    display: grid; place-items: center;
-    border-radius: 999px;
-    transition: transform 0.2s var(--ease), background-color 0.2s, box-shadow 0.2s;
+  .site-footer__grid {
+    display: grid; grid-template-columns: 1fr 1.8fr 0.8fr 1fr; gap: var(--space-7) var(--space-6);
+    margin-top: clamp(3rem, 2rem + 4vw, 6rem); padding-top: var(--space-6); border-top: 1px solid var(--ink-border);
   }
-  .fab {
-    right: var(--fab-gap); bottom: var(--fab-bottom);
-    width: var(--fab-size); height: var(--fab-size);
-    background: #0f7a35; color: #fff;
-    text-decoration: none;
-    box-shadow: 0 4px 14px rgb(15 122 53 / 0.35), 0 2px 6px rgb(0 0 0 / 0.15);
+  .site-footer__title { margin-bottom: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--on-ink-2); }
+  ul { list-style: none; }
+  .site-footer__grid a { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-ink); font-size: var(--fs-sm); line-height: 1.35; text-decoration: none; }
+  .site-footer__grid a:hover { text-decoration: underline; }
+  .site-footer__legal { margin-top: var(--space-7); font-size: var(--fs-xs); color: var(--on-ink-2); }
+
+  /* Nom sur toute la largeur : la taille découle de la largeur mesurée du texte (--ratio, en em) */
+  .site-footer__name { --ratio: 6.72; container-type: inline-size; margin-top: var(--space-6); padding-inline: 2vw; }
+  .site-footer__name p {
+    display: flex; justify-content: center; font-size: calc(100cqi / var(--ratio)); font-weight: 800; letter-spacing: -0.055em; line-height: 0.9; white-space: nowrap;
   }
-  .fab:hover { background: #0c6a2d; transform: translateY(-2px); box-shadow: 0 8px 22px rgb(15 122 53 / 0.4), 0 2px 6px rgb(0 0 0 / 0.15); }
-  .fab:active { transform: translateY(0); }
-  .fab:focus-visible, .back-top:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
-  .back-top {
-    right: calc(var(--fab-gap) + 8px); bottom: calc(var(--fab-bottom) + var(--fab-size) + 12px);
-    width: 40px; height: 40px;
-    background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); cursor: pointer; box-shadow: var(--shadow);
+  .space { width: 0.2em; }
+  /* Découpe verticale seulement, avec une marge haute pour l'accent du É */
+  .mask { display: inline-block; clip-path: inset(0 -0.1em); }
+  .mask > span { display: inline-block; padding-top: 0.2em; transition: transform var(--dur-reveal) var(--ease); }
+  :global(.js) .site-footer__name:not(:global(.is-visible)) .mask > span { transform: translateY(110%); }
+  .mask:nth-child(2) > span { transition-delay: 35ms; }
+  .mask:nth-child(3) > span { transition-delay: 70ms; }
+  .mask:nth-child(4) > span { transition-delay: 105ms; }
+  .mask:nth-child(5) > span { transition-delay: 140ms; }
+  .mask:nth-child(6) > span { transition-delay: 175ms; }
+  .mask:nth-child(7) > span { transition-delay: 210ms; }
+  .mask:nth-child(9) > span { transition-delay: 245ms; }
+  .mask:nth-child(10) > span { transition-delay: 280ms; }
+  .mask:nth-child(11) > span { transition-delay: 315ms; }
+  .mask:nth-child(12) > span { transition-delay: 350ms; }
+
+  @media (max-width: 1000px) {
+    .site-footer__top { grid-template-columns: 1fr; }
+    .site-footer__grid { grid-template-columns: 1fr 1fr; }
   }
-  .back-top:hover { transform: translateY(-2px); border-color: var(--text); }
-  .back-top[hidden] { display: none; }
+  @media (max-width: 480px) { .site-footer__grid { gap: var(--space-6) var(--space-5); } }
   @media (prefers-reduced-motion: reduce) {
-    .fab, .back-top { transition: none; }
-    .fab:hover, .back-top:hover { transform: none; }
+    :global(.js) .site-footer__name:not(:global(.is-visible)) .mask > span { transform: none; }
   }
 
-  /* Réserve la place du bouton WhatsApp sous le pied de page pour ne pas masquer ses liens */
-  @media (max-width: 860px) {
-    .site-footer { padding-bottom: calc(var(--space-5) + 56px + 16px + env(safe-area-inset-bottom)); }
+  /* Bouton WhatsApp flottant, masqué sur le hero et le pied de page */
+  .fab {
+    position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom));
+    display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--ink-border); border-radius: 50%;
+    background: var(--ink-card); color: var(--on-ink); box-shadow: var(--shadow); text-decoration: none;
+    transition: transform var(--dur-pill) var(--ease), opacity var(--dur-pill) var(--ease), visibility 0s;
   }
+  .fab:hover { transform: translateY(-2px); }
+  .fab:focus-visible { outline-color: var(--brand-text); }
+  .fab:global(.is-hidden) { opacity: 0; visibility: hidden; transform: translateY(12px); transition: transform var(--dur-pill) var(--ease), opacity var(--dur-pill) var(--ease), visibility 0s var(--dur-pill); }
 </style>

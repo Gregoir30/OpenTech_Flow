@@ -1,5 +1,7 @@
 import { initTheme } from './theme';
 import { initNav } from './nav';
+import { initProgress } from './progress';
+import { initFooter } from './footer';
 import { initReveal } from './reveal';
 import { initFilters } from './filters';
 import { initEstimator } from './estimator';
@@ -11,6 +13,8 @@ import { track } from './utils';
 
 initTheme();
 initNav();
+initProgress();
+initFooter();
 initReveal();
 initFilters();
 initEstimator();
