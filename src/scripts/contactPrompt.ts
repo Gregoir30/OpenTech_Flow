@@ -1,5 +1,8 @@
+import { onScroll } from './frame';
+
 const STORAGE_KEY = 'contactPromptSeen';
-const OPEN_DELAY = 1200;
+const READ_RATIO = 0.6; // part de la page parcourue avant la proposition
+const IDLE_DELAY = 900; // temps d'arrêt du défilement
 const DOWNLOAD_DELAY = 300;
 
 function isPhone(): boolean {
@@ -50,10 +53,16 @@ export function initContactPrompt(): void {
 
   dialog.addEventListener('cancel', markSeen);
 
-  const open = () => window.setTimeout(() => {
-    if (!dialog.open && !hasSeen()) dialog.showModal();
-  }, OPEN_DELAY);
-
-  if (document.readyState === 'complete') open();
-  else window.addEventListener('load', open, { once: true });
+  // Proposée après 60 % de lecture, quand le défilement s'arrête, sans interrompre une saisie ni le menu
+  let idle = 0;
+  const stop = onScroll(() => {
+    window.clearTimeout(idle);
+    if (hasSeen()) { stop(); return; }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0 || window.scrollY / max < READ_RATIO) return;
+    idle = window.setTimeout(() => {
+      const busy = document.activeElement?.matches('input, select, textarea') || document.documentElement.classList.contains('menu-open');
+      if (!busy && !dialog.open && !hasSeen()) dialog.showModal();
+    }, IDLE_DELAY);
+  });
 }

@@ -15,7 +15,7 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | ETTIAM : technologies | Ancien site : HTML, CSS, JavaScript ; affiché : PHP, Bootstrap 5 | Confirmer |
 | ETTIAM : adresse | Le site d'ETTIAM déclare `ettiam.com` comme adresse canonique mais ses liens pointent vers `ettiam.net` | Corriger sur le site d'ETTIAM |
 | Business Connect | Description reprise de l'ancien site | Préciser le rôle de Grégoir et les fonctionnalités |
-| Ahoeflix | Statut (en ligne, en test, en développement) non précisé | Indiquer le statut, ajouter un lien et de vraies captures |
+| Ahoeflix | Lien et capture de la page d'accueil présents ; statut (en ligne, en test) non précisé | Confirmer le statut |
 | Projets personnels (boutique, portail universitaire, VOD, etc.) | Descriptions reprises de l'ancien site | Ajouter un lien vers le dépôt GitHub (`repoUrl`) si public |
 | Texte « vision » de la section À propos | Rédigé pendant la refonte | Relire et adapter à vos mots |
 | Délai de réponse « sous 24 h ouvrées » et garantie de 30 jours | Repris de l'ancien site | Confirmer que ces engagements sont tenables |
@@ -32,5 +32,4 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 ## Ressources à fournir
 
 - un logo vectoriel (SVG) : l'icône du site est actuellement découpée dans un PNG de 400 px ;
-- de vraies captures d'écran d'Ahoeflix (le visuel actuel est une illustration) ;
 - les codes de vérification Google Search Console et Bing Webmaster Tools (emplacement prévu dans `src/layouts/BaseLayout.astro`).

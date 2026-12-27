@@ -34,7 +34,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE.url },
-      { '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${SITE.url}#realisations` },
+      { '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${SITE.url}realisations/` },
       { '@type': 'ListItem', position: 3, name: p.title, item: `${SITE.url}${path}` },
     ],
   },
@@ -62,7 +62,7 @@ const description = bytes(fullDescription) <= 160 ? fullDescription : p.summary;
       <nav aria-label="Fil d'Ariane" class="crumbs">
         <ol>
           <li><a href={withBase('')}>Accueil</a></li>
-          <li><a href={`${withBase('')}#realisations`}>Réalisations</a></li>
+          <li><a href={withBase('realisations/')}>Réalisations</a></li>
           <li aria-current="page">{p.title}</li>
         </ol>
       </nav>

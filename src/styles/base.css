@@ -67,7 +67,10 @@ main:focus { outline: none; }
 
 .section--alt { background: var(--surface); }
 
-.section-head { max-width: 720px; margin-bottom: var(--space-7); }
+.section-head { max-width: 900px; margin-bottom: var(--space-7); }
+/* Un en-tête de section peut aussi être le conteneur lui-même */
+.container.section-head { max-width: none; }
+.section-head .lead { max-width: 640px; }
 .section-head > * + * { margin-top: var(--space-4); }
 
 .eyebrow {
@@ -82,6 +85,9 @@ main:focus { outline: none; }
   text-transform: uppercase;
   color: var(--text-3);
 }
+
+/* Seconde ligne grise des grands titres */
+.title-muted { display: block; color: var(--title-muted); }
 
 .lead { font-size: var(--fs-lg); font-weight: 450; letter-spacing: -0.01em; color: var(--text-2); line-height: 1.5; }
 .muted { color: var(--text-3); }

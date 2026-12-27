@@ -28,6 +28,7 @@ const letters = [...SITE.owner.toLocaleUpperCase('fr')];
         <p class="site-footer__title" id="pied-realisations">Réalisations</p>
         <ul>
           {PROJECTS.filter((p) => p.featured).map((p) => <li><a href={withBase(`realisations/${p.slug}/`)}>{p.title}</a></li>)}
+          <li><a href={withBase('realisations/')}>Toutes les réalisations</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="pied-services">

@@ -5,6 +5,7 @@ import { PROJECTS, SITE } from '../data/site';
 export const GET: APIRoute = () => {
   const urls = [
     { loc: SITE.url, priority: '1.0' },
+    { loc: `${SITE.url}realisations/`, priority: '0.9' },
     ...PROJECTS.map((p) => ({ loc: `${SITE.url}realisations/${p.slug}/`, priority: p.category === 'client' ? '0.8' : '0.6' })),
     { loc: `${SITE.url}confidentialite/`, priority: '0.2' },
   ];

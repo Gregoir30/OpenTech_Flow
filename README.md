@@ -25,10 +25,11 @@ src/
   data/site.ts             contenu du site : coordonnées, offres, parcours, réalisations, FAQ
   layouts/BaseLayout.astro  balises SEO, Open Graph, données structurées communes, thème
   components/
-    Header, Footer, Icon, ProjectCard
+    Header, Footer, Icon, ProjectCard, ProjectFolder, ProjectGrid
     sections/              une section de la page d'accueil par fichier
   pages/
     index.astro            accueil
+    realisations/index     toutes les réalisations, avec filtres
     realisations/[slug]    une étude de cas générée par réalisation
     confidentialite.astro  politique de confidentialité
     404.astro              page d'erreur servie par GitHub Pages

@@ -257,6 +257,8 @@ export interface Project {
   image: string;
   imageAlt: string;
   imageIsIllustration?: boolean;
+  /** Fait vérifié affiché sur l'image de la carte ; à défaut, le type de projet */
+  fact?: string;
   liveUrl?: string;
   repoUrl?: string;
   featured?: boolean;
@@ -380,6 +382,7 @@ export const PROJECTS: Project[] = [
       "Front web Next.js et application Flutter consommant une API Laravel ; paiement externe FedaPay ; hébergement sur serveur privé virtuel (Nginx, PM2).",
     image: 'ahoeflix.png',
     imageAlt: "Page d'accueil du site Ahoeflix",
+    fact: 'Flooz, T-Money, Orange Money',
     liveUrl: 'https://ahoeflix.com',
     featured: true,
   },
