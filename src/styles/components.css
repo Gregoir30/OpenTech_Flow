@@ -166,7 +166,7 @@ textarea.input { min-height: 140px; resize: vertical; }
   height: 72px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--brand);
+  background: var(--surface-2);
 }
 .contact-prompt__name { margin: var(--space-1) 0 0; font-size: var(--fs-md); font-weight: 700; }
 .contact-prompt__role { margin: 0; font-size: var(--fs-xs); color: var(--text-3); }

@@ -8,7 +8,9 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | --- | --- | --- |
 | Activité indépendante « depuis 2021 » | Reprise de l'ancien site | Confirmer l'année |
 | Licence en sciences informatiques, option sécurité informatique | Obtenue en 2026 (confirmé par Grégoir) ; année de début 2023 déduite de l'attestation de 2e année (septembre 2024) | Confirmer l'année de début |
-| Portrait du hero (`src/assets/portrait-hero.png`) | Détourage provisoire de `profile.jpg` (environ 580 px de haut), en noir et blanc, cadré au-dessus de l'inscription du t-shirt | Fournir une photo de face ou de trois quarts, fond uni, vêtement sombre sans marque, 1600 px de haut au minimum |
+| Portrait (`src/assets/portrait-hero.png` et `portrait-face.png`) | Photo de face fournie par Grégoir, détourée et passée en noir et blanc ; 1080 px de haut | Facultatif : fournir l'original en 1600 px de haut ou plus |
+| Images de trois réalisations (gestionnaire de projets, analyse Wireshark, serveur Linux) | Images d'illustration, signalées comme telles sur les études de cas | Fournir de vraies captures |
+| Capture de la plateforme de vidéo à la demande | Le logo Netflix y est visible | Fournir une capture sans marque tierce |
 | TopClean : description et technologies | Établies à partir du site public (Laravel, Livewire, Bootstrap, Google Tag Manager, formulaire de devis) | Confirmer le rôle de Grégoir et les technologies |
 | Niveaux de compétence | Repris de l'ancien site, sans pourcentage | Ajuster si nécessaire |
 | Docker, Nginx, Git, Wireshark et Burp Suite | Affichés dans le cadran des outils sans niveau, car aucun n'a été déclaré | Indiquer un niveau dans `SKILLS`, puis le relier dans `TOOLBOX` |
