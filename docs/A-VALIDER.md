@@ -23,7 +23,6 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | Projets personnels (boutique, portail universitaire, VOD, etc.) | Descriptions reprises de l'ancien site | Ajouter un lien vers le dépôt GitHub (`repoUrl`) si public |
 | Texte « vision » de la section À propos | Rédigé pendant la refonte | Relire et adapter à vos mots |
 | Délai de réponse « sous 24 h ouvrées » et garantie de 30 jours | Repris de l'ancien site | Confirmer que ces engagements sont tenables |
-| CV PDF | Fichier Canva de novembre 2025, intitulé « Stagiaire en cybersécurité » | Remplacer par un CV à jour, au format texte (accessible) |
 
 ## Éléments retirés, à rétablir seulement avec preuve
 
