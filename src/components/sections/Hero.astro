@@ -51,7 +51,7 @@ const figures = [
       <dl class="hero__figures">
         {figures.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
       </dl>
-      <a class="hero__scroll" href="#clients">Défiler <Icon name="arrow-down" size={14} /></a>
+      <a class="hero__scroll" href="#realisations">Défiler <Icon name="arrow-down" size={14} /></a>
     </div>
   </div>
 
@@ -90,7 +90,8 @@ const figures = [
   }
   /* Largeur visée divisée par la largeur mesurée du mot (en em) : taille connue avant l'entrée, sans saut */
   .word--developpe { --fit: calc(92cqi / 5.27); }
-  .word--securise { --fit: calc(92cqi / 4.33); }
+  /* Mot plus haut, donc posé un peu plus bas : l'accent du É garde une marge avec le bord de l'écran */
+  .word--securise { --fit: calc(92cqi / 4.33); bottom: calc(var(--ph) * 0.985 - 0.38em); }
   /* Découpe verticale seulement ; marge haute pour l'accent du É */
   .mask { display: inline-block; clip-path: inset(0 -0.1em); }
   .mask > span { display: inline-block; padding-top: 0.2em; transform: translateY(110%); visibility: hidden; }

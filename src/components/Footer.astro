@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { withBase } from '../utils/urls';
-import { CONTACT, PROJECTS, SERVICES, SITE } from '../data/site';
+import { CONTACT, PROJECTS, SITE } from '../data/site';
 const year = new Date().getFullYear();
 const home = withBase('');
 const letters = [...SITE.owner.toLocaleUpperCase('fr')];
@@ -29,12 +29,6 @@ const letters = [...SITE.owner.toLocaleUpperCase('fr')];
         <ul>
           {PROJECTS.filter((p) => p.featured).map((p) => <li><a href={withBase(`realisations/${p.slug}/`)}>{p.title}</a></li>)}
           <li><a href={withBase('realisations/')}>Toutes les réalisations</a></li>
-        </ul>
-      </nav>
-      <nav aria-labelledby="pied-services">
-        <p class="site-footer__title" id="pied-services">Services</p>
-        <ul>
-          {SERVICES.map((s) => <li><a href={`${home}#service-${s.id}`}>{s.title}</a></li>)}
         </ul>
       </nav>
       <nav aria-labelledby="pied-ailleurs">
@@ -73,7 +67,7 @@ const letters = [...SITE.owner.toLocaleUpperCase('fr')];
   .site-footer__top { display: grid; grid-template-columns: 1.7fr 1fr; gap: var(--space-7); align-items: end; }
   .site-footer__lead { min-width: 0; }
   .site-footer__email {
-    display: inline-block; padding-block: 0.15em; color: var(--on-ink); font-size: clamp(1.5rem, 0.6rem + 3.7vw, 3.5rem); font-weight: 600;
+    display: inline-flex; align-items: center; min-height: 44px; padding-block: 0.15em; color: var(--on-ink); font-size: clamp(1.5rem, 0.6rem + 3.7vw, 3.5rem); font-weight: 600;
     letter-spacing: -0.045em; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere;
   }
   .site-footer__email:hover { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -88,7 +82,7 @@ const letters = [...SITE.owner.toLocaleUpperCase('fr')];
   .site-footer__cta .dot { background: #15803d; }
 
   .site-footer__grid {
-    display: grid; grid-template-columns: 1fr 1.8fr 0.8fr 1fr; gap: var(--space-7) var(--space-6);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-7) var(--space-6);
     margin-top: clamp(3rem, 2rem + 4vw, 6rem); padding-top: var(--space-6); border-top: 1px solid var(--ink-border);
   }
   .site-footer__title { margin-bottom: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--on-ink-2); }
