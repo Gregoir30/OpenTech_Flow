@@ -174,6 +174,29 @@ export const SKILLS = [
 
 export const TOOLS = ['Git et GitHub', 'GitHub Actions', 'Docker', 'Nginx', 'Wireshark', 'Burp Suite', 'Nmap', 'pfSense', 'Figma'];
 
+/**
+ * Les seize outils du cadran. `id` : fichier de src/assets/tools ;
+ * `skill` : ligne de SKILLS qui donne le niveau déclaré (absente si aucun niveau n'a été déclaré).
+ */
+export const TOOLBOX: { id: string; name: string; domain: string; skill?: string }[] = [
+  { id: 'laravel', name: 'Laravel', domain: 'Développement web', skill: 'PHP et Laravel' },
+  { id: 'php', name: 'PHP', domain: 'Développement web', skill: 'PHP et Laravel' },
+  { id: 'mysql', name: 'MySQL', domain: 'Bases de données', skill: 'Bases de données (MySQL, PostgreSQL)' },
+  { id: 'javascript', name: 'JavaScript', domain: 'Développement web', skill: 'JavaScript (Node.js, React, Next.js)' },
+  { id: 'react', name: 'React', domain: 'Développement web', skill: 'JavaScript (Node.js, React, Next.js)' },
+  { id: 'nextdotjs', name: 'Next.js', domain: 'Développement web', skill: 'JavaScript (Node.js, React, Next.js)' },
+  { id: 'nodedotjs', name: 'Node.js', domain: 'Développement web', skill: 'JavaScript (Node.js, React, Next.js)' },
+  { id: 'flutter', name: 'Flutter', domain: 'Mobile', skill: 'Flutter et Dart' },
+  { id: 'firebase', name: 'Firebase', domain: 'Mobile', skill: 'Firebase (Auth, Firestore, Storage)' },
+  { id: 'tailwindcss', name: 'Tailwind CSS', domain: 'Développement web', skill: 'HTML, CSS et Tailwind CSS' },
+  { id: 'docker', name: 'Docker', domain: 'Systèmes et serveurs' },
+  { id: 'nginx', name: 'Nginx', domain: 'Systèmes et serveurs' },
+  { id: 'git', name: 'Git', domain: 'Gestion de versions' },
+  { id: 'linux', name: 'Linux', domain: 'Systèmes et serveurs', skill: 'Administration Linux (Debian, Ubuntu)' },
+  { id: 'wireshark', name: 'Wireshark', domain: 'Sécurité et réseaux' },
+  { id: 'burpsuite', name: 'Burp Suite', domain: 'Sécurité et réseaux' },
+];
+
 /* ─── Parcours ───────────────────────────────────────────── */
 
 export interface Experience {
@@ -274,6 +297,10 @@ export interface Project {
   image: string;
   imageAlt: string;
   imageIsIllustration?: boolean;
+  /** Secteur d'activité du client */
+  sector?: string;
+  /** À remplir seulement avec un avis réel et l'accord écrit de son auteur */
+  testimonial?: { text: string; name: string; role: string; writtenConsent: true };
   /** Fait vérifié affiché sur l'image de la carte ; à défaut, le type de projet */
   fact?: string;
   liveUrl?: string;
@@ -295,6 +322,7 @@ export const PROJECTS: Project[] = [
     type: 'Site institutionnel',
     title: 'INNOVE CORP',
     client: "INNOVE CORP, bureau d'études techniques BTP",
+    sector: "Bureau d'études techniques BTP",
     summary: "Site d'un bureau d'études BTP de Lomé, conçu pour générer des demandes de devis locales.",
     context:
       "INNOVE CORP est un bureau d'études techniques du secteur du bâtiment et des travaux publics, basé à Lomé.",
@@ -321,6 +349,7 @@ export const PROJECTS: Project[] = [
     type: 'Site institutionnel',
     title: 'ETTIAM',
     client: 'ETTIAM, entreprise de BTP et de maintenance',
+    sector: 'BTP et maintenance',
     summary: "Site institutionnel d'une entreprise de BTP, avec une page dédiée à son atelier de chaudronnerie.",
     context:
       "ETTIAM intervient dans le bâtiment, le génie civil, l'hydraulique, les voiries et réseaux divers, la location de matériel et la chaudronnerie.",
@@ -346,6 +375,7 @@ export const PROJECTS: Project[] = [
     type: 'Plateforme B2B',
     title: 'Business Connect',
     client: 'Business Connect',
+    sector: 'Importation Chine-Togo',
     summary: "Portail B2B qui facilite l'importation de marchandises de la Chine vers le Togo.",
     context: 'Business Connect accompagne les importateurs entre la Chine et le Togo.',
     problem: 'Les demandes des importateurs et le suivi des commandes devaient être centralisés en ligne.',
@@ -363,6 +393,7 @@ export const PROJECTS: Project[] = [
     type: 'Site vitrine et demandes de devis',
     title: 'TopClean',
     client: 'TopClean Togo, entreprise de nettoyage professionnel',
+    sector: 'Nettoyage professionnel',
     summary: "Site d'une entreprise de nettoyage de Lomé, conçu pour présenter ses prestations et recevoir des demandes de devis.",
     context:
       "TopClean Togo propose le nettoyage de bureaux et de logements, la désinfection, l'entretien d'espaces verts et des services complémentaires, à Lomé.",

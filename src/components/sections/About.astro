@@ -2,7 +2,7 @@
 import CareerFlow from '../CareerFlow.astro';
 import Icon from '../Icon.astro';
 import { withBase } from '../../utils/urls';
-import { CONTACT, EDUCATION, SKILLS, TOOLS } from '../../data/site';
+import { CONTACT, EDUCATION } from '../../data/site';
 ---
 
 <section id="a-propos" class="section" aria-labelledby="apropos-title">
@@ -48,32 +48,6 @@ import { CONTACT, EDUCATION, SKILLS, TOOLS } from '../../data/site';
         </ol>
       </div>
     </div>
-
-    <div class="skills" id="competences">
-      <h3 class="skills__title">Compétences techniques</h3>
-      <p class="muted small">Niveaux déclarés : Confirmé (utilisé en production), Avancé, Opérationnel (projets livrés), Intermédiaire. Valeurs sur 100 : auto-évaluation.</p>
-      <div class="skills__grid">
-        {SKILLS.map((g) => (
-          <div class="skills__group">
-            <h4>{g.group}</h4>
-            <dl>
-              {g.items.map((s) => (
-                <div class="skill">
-                  <dt>{s.name}</dt>
-                  <dd>{s.level} <span class="skill__value">{s.value}&nbsp;%</span></dd>
-                  <dd class="skill__bar" aria-hidden="true">
-                    <svg width="100%" height="6" preserveAspectRatio="none"><rect class="skill__track" width="100%" height="6" rx="3" /><rect class="skill__fill" width={`${s.value}%`} height="6" rx="3" /></svg>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-      <ul class="tags skills__tools" aria-label="Outils">
-        {TOOLS.map((t) => <li class="tag">{t}</li>)}
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -88,19 +62,5 @@ import { CONTACT, EDUCATION, SKILLS, TOOLS } from '../../data/site';
   .education__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-4); margin-bottom: var(--space-1); font-family: var(--font-mono); font-size: var(--fs-label); line-height: 1.6; color: var(--text-3); }
   .education__title { font-weight: 600; line-height: 1.4; }
   .education__org, .education__text { font-size: var(--fs-sm); color: var(--text-2); }
-
-  .skills { margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1px solid var(--border); }
-  .skills__title { font-size: var(--fs-h3); margin-bottom: var(--space-2); }
-  .skills__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-top: var(--space-6); }
-  .skills__group h4 { font-size: var(--fs-sm); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: var(--space-3); font-weight: 500; }
-  dl { margin: 0; }
-  .skill { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-3); padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
-  .skill__value { margin-left: var(--space-2); color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .skill dd.skill__bar { grid-column: 1 / -1; line-height: 0; }
-  .skill__track { fill: var(--surface-2); }
-  .skill__fill { fill: var(--brand); }
-  .skill dt { color: var(--text); }
-  .skill dd { margin: 0; color: var(--text-3); white-space: nowrap; }
-  .skills__tools { margin-top: var(--space-6); }
-  @media (max-width: 960px) { .about { grid-template-columns: 1fr; } .skills__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .about { grid-template-columns: 1fr; } }
 </style>

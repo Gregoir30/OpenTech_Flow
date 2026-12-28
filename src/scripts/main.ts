@@ -7,7 +7,9 @@ import { initFilters } from './filters';
 import { initEstimator } from './estimator';
 import { initContact } from './contact';
 import { initConsole } from './console';
-import { initServices } from './services';
+import { initFolds } from './folds';
+import { initToolDial } from './toolDial';
+import { initClientMap } from './clientMap';
 import { initCareerFlow } from './careerFlow';
 import { initProjectStack } from './projectStack';
 import { initLetterRoll } from './letterRoll';
@@ -25,8 +27,10 @@ initContact();
 initConsole();
 initLetterRoll();
 initProjectStack();
-initServices();
+initFolds();
 initCareerFlow();
+initToolDial();
+initClientMap();
 initContactPrompt();
 
 // Suivi générique des clics sur les éléments marqués data-track

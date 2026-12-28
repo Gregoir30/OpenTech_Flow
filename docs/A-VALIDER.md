@@ -11,6 +11,7 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | Portrait du hero (`src/assets/portrait-hero.png`) | Détourage provisoire de `profile.jpg` (environ 580 px de haut), en noir et blanc, cadré au-dessus de l'inscription du t-shirt | Fournir une photo de face ou de trois quarts, fond uni, vêtement sombre sans marque, 1600 px de haut au minimum |
 | TopClean : description et technologies | Établies à partir du site public (Laravel, Livewire, Bootstrap, Google Tag Manager, formulaire de devis) | Confirmer le rôle de Grégoir et les technologies |
 | Niveaux de compétence | Repris de l'ancien site, sans pourcentage | Ajuster si nécessaire |
+| Docker, Nginx, Git, Wireshark et Burp Suite | Affichés dans le cadran des outils sans niveau, car aucun n'a été déclaré | Indiquer un niveau dans `SKILLS`, puis le relier dans `TOOLBOX` |
 | INNOVE CORP : technologies | Ancien site : React, Tailwind, Netlify ; affiché : Laravel, Blade, Livewire | Confirmer |
 | ETTIAM : technologies | Ancien site : HTML, CSS, JavaScript ; affiché : PHP, Bootstrap 5 | Confirmer |
 | ETTIAM : adresse | Le site d'ETTIAM déclare `ettiam.com` comme adresse canonique mais ses liens pointent vers `ettiam.net` | Corriger sur le site d'ETTIAM |

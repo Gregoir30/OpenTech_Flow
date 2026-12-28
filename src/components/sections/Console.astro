@@ -2,11 +2,10 @@
 import Icon from '../Icon.astro';
 ---
 
-<section id="console" class="section section--alt console" aria-labelledby="console-title">
-  <div class="container console__grid">
-    <div class="section-head">
+<div class="console">
+  <div class="console__grid">
+    <div class="console__intro">
       <p class="eyebrow"><Icon name="terminal" size={16} /> Console</p>
-      <h2 id="console-title">Explorer le profil en ligne de commande</h2>
       <p class="lead">Une petite console de démonstration, exécutée entièrement dans votre navigateur. Tapez <code>help</code> ou utilisez les raccourcis.</p>
       <p class="small muted">Les résultats affichés sont statiques et simulés : aucune commande n'est exécutée sur un serveur.</p>
     </div>
@@ -29,11 +28,12 @@ import Icon from '../Icon.astro';
       </form>
     </div>
   </div>
-</section>
+</div>
 
 <style>
   .console__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-7); align-items: center; }
-  .console__grid .section-head { margin-bottom: 0; }
+  .console { padding-block: var(--space-2) var(--space-7); }
+  .console__intro { display: grid; gap: var(--space-4); }
   code { font-family: var(--font-mono); font-size: 0.9em; padding: 0.1em 0.4em; border-radius: 6px; background: var(--surface-2); }
   .term { border-radius: var(--radius-lg); overflow: hidden; background: #0b0f17; color: #e2e8f0; border: 1px solid #1f2a3d; font-family: var(--font-mono); font-size: 0.875rem; }
   .term__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #111724; border-bottom: 1px solid #1f2a3d; }
@@ -43,13 +43,13 @@ import Icon from '../Icon.astro';
   .term__out :global(.cmd) { color: #22d3ee; }
   .term__out :global(.err) { color: #fca5a5; }
   .term__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
-  .term__chip { min-height: 32px; padding: 0 10px; border-radius: 6px; border: 1px solid #334155; background: transparent; color: #cbd5e1; font: inherit; font-size: 0.75rem; cursor: pointer; }
+  .term__chip { min-height: 44px; padding: 0 12px; border-radius: 6px; border: 1px solid #334155; background: transparent; color: #cbd5e1; font: inherit; font-size: 0.75rem; cursor: pointer; }
   .term__chip:hover { border-color: #22d3ee; color: #fff; }
   .term__form { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid #1f2a3d; background: #0f1420; }
   .term__prompt { color: #22d3ee; }
   .term__input { flex: 1; min-width: 0; min-height: 40px; background: transparent; border: 0; color: #f1f5f9; font: inherit; }
   .term__input:focus { outline: none; }
   .term__form:focus-within { box-shadow: inset 0 0 0 2px #22d3ee; }
-  .term__send { min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid #334155; background: #172033; color: #e2e8f0; font: inherit; font-size: 0.75rem; cursor: pointer; }
+  .term__send { min-height: 44px; padding: 0 12px; border-radius: 6px; border: 1px solid #334155; background: #172033; color: #e2e8f0; font: inherit; font-size: 0.75rem; cursor: pointer; }
   @media (max-width: 900px) { .console__grid { grid-template-columns: 1fr; } }
 </style>

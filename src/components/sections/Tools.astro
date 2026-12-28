@@ -1,0 +1,180 @@
+---
+import type { ImageMetadata } from 'astro';
+import Console from './Console.astro';
+import Icon from '../Icon.astro';
+import { SKILLS, TOOLBOX, TOOLS } from '../../data/site';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/tools/*.svg', { eager: true });
+const logo = (id: string) => {
+  const file = files[`../../assets/tools/${id}.svg`];
+  if (!file) throw new Error(`Logo d'outil introuvable : ${id}`);
+  return file.default.src;
+};
+const levels = new Map(SKILLS.flatMap((g) => g.items.map((s) => [s.name, s.level] as const)));
+// Niveau déclaré uniquement : un outil sans niveau dans SKILLS n'en affiche pas
+const others = TOOLS.filter((name) => !TOOLBOX.some((t) => t.name === name));
+const tools = TOOLBOX.map((t) => ({ ...t, level: t.skill ? levels.get(t.skill) : undefined }));
+---
+
+<section id="competences" class="section tools" aria-labelledby="competences-title">
+  <div class="container section-head">
+    <p class="eyebrow">Outils</p>
+    <h2 id="competences-title">Ma boîte à outils, <span class="title-muted">du code au serveur.</span></h2>
+  </div>
+
+  <div class="container">
+    <div class="dial" data-dial>
+      <div class="dial__center">
+        <p class="dial__title"><strong>{tools.length} outils.</strong> <span>Un seul interlocuteur.</span></p>
+        <p class="dial__number" aria-hidden="true">{tools.length}</p>
+      </div>
+      <svg class="dial__needles" aria-hidden="true">
+        {tools.map(() => <g data-needle><g class="needle"><path d="M0 0H44" /><circle cx="48" cy="0" r="4" /></g></g>)}
+      </svg>
+      <ul class="dial__list">
+        {tools.map((t, i) => (
+          <li class:list={['tool', { 'is-selected': i === 0 }]} data-tool>
+            <div class="tool__in">
+              <span class="tool__logo"><img src={logo(t.id)} alt="" width="32" height="32" loading="lazy" decoding="async" /></span>
+              <span class="tool__text">
+                <strong data-tool-name>{t.name}</strong>
+                <span class="tool__meta" data-tool-meta>{t.domain}{t.level && `\u00a0; niveau déclaré\u00a0: ${t.level.toLocaleLowerCase('fr')}`}</span>
+              </span>
+              <button type="button" class="tool__pick" aria-pressed={i === 0 ? 'true' : 'false'}><span class="visually-hidden">Détails : {t.name}</span></button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="dial__panel">
+      <div class="dial__card on-ink" aria-live="polite">
+        <p class="dial__name" data-dial-name>{tools[0].name}</p>
+        <p class="dial__meta" data-dial-meta>{tools[0].domain}{tools[0].level && `\u00a0; niveau déclaré\u00a0: ${tools[0].level.toLocaleLowerCase('fr')}`}</p>
+      </div>
+      <button type="button" class="dial__pause" data-dial-pause>
+        <span class="dial__on"><Icon name="pause" size={18} /> Arrêter la rotation</span>
+        <span class="dial__off"><Icon name="play" size={18} /> Reprendre la rotation</span>
+      </button>
+    </div>
+
+    <details class="fold">
+      <summary>Niveaux déclarés par domaine <Icon name="plus" size={20} /></summary>
+      <div class="levels">
+        <p class="muted small">Confirmé : utilisé en production ; opérationnel : projets livrés. Les niveaux relèvent d'une auto-évaluation.</p>
+        <div class="levels__grid">
+          {SKILLS.map((g) => (
+            <div>
+              <h3>{g.group}</h3>
+              <dl>{g.items.map((s) => <div><dt>{s.name}</dt><dd>{s.level}</dd></div>)}</dl>
+            </div>
+          ))}
+        </div>
+        <h3>Autres outils utilisés</h3>
+        <ul class="tags">{others.map((t) => <li class="tag">{t}</li>)}</ul>
+      </div>
+    </details>
+
+    <details class="fold" id="console">
+      <summary>Explorer le profil en ligne de commande <Icon name="plus" size={20} /></summary>
+      <Console />
+    </details>
+  </div>
+</section>
+
+<style>
+  .tools { overflow: clip; }
+  .dial__list { list-style: none; }
+  .dial__center, .dial__needles, .dial__panel, .tool__pick { display: none; }
+
+  /* ── Base : liste ordinaire (sans JavaScript ou sans animation) ── */
+  .dial__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 var(--space-6); }
+  .tool__in { position: relative; display: flex; align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--border); }
+  /* Pastille blanche : les logos gardent leurs couleurs officielles dans les deux thèmes */
+  .tool__logo { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+  .tool__text { display: grid; line-height: 1.35; }
+  .tool__text strong { font-weight: 600; }
+  .tool__meta { color: var(--text-3); font-size: var(--fs-sm); }
+
+  .dial__card { padding: 1rem 1.5rem; border-radius: var(--radius); background: var(--ink-card); color: var(--on-ink); }
+  .dial__name { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+  .dial__meta { margin-top: 0.25rem; color: var(--on-ink-2); font-size: var(--fs-sm); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Logos placés par JavaScript ; le nom reste lisible par les lecteurs d'écran */
+    :global(.js) .dial { position: relative; }
+    :global(.js) .dial__list { display: block; }
+    :global(.js) .tool { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+    :global(.js) .tool__in { position: absolute; display: grid; justify-items: center; gap: 0.375rem; width: max-content; padding: 0; border: 0; transform: translate(-50%, -30px); }
+    :global(.js) .tool__logo { box-shadow: var(--shadow); transition: transform var(--dur-pill) var(--ease), border-color var(--dur-hover) var(--ease); }
+    :global(.js) .tool__meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    :global(.js) .tool__pick { position: absolute; inset: 0; display: block; padding: 0; border: 0; border-radius: var(--radius); background: none; cursor: pointer; }
+    :global(.js) .tool.is-selected .tool__logo { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+    :global(.js) .dial__center { position: absolute; left: 50%; top: 50%; display: block; transform: translate(-50%, -50%); text-align: center; }
+    :global(.js) .dial__panel { display: block; max-width: 420px; margin-inline: auto; text-align: center; }
+  }
+
+  /* ── Desktop : ellipse d'aiguilles ── */
+  @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .dial { height: clamp(560px, 80svh, 700px); }
+    .dial__number, .dial__pause { display: none; }
+    .dial__title { font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; }
+    .dial__title strong { display: block; font-weight: inherit; }
+    .dial__title span { color: var(--title-muted); }
+    :global(.js) .dial__needles { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
+    .needle { opacity: 0; transform: scale(0.2); transition: opacity 300ms var(--ease) var(--delay, 0ms), transform 500ms var(--ease) var(--delay, 0ms); }
+    .needle path { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+    .needle circle { fill: var(--text); }
+    .tool { transform: translate(var(--x, 0), var(--y, 0)); }
+    :global(.js) .tool__in { opacity: 0; transform: translate(-50%, -30px) scale(0.6); transition: opacity 300ms var(--ease) var(--delay, 0ms), transform 500ms var(--ease) var(--delay, 0ms); }
+    :global(.js) .dial:global(.is-in) .tool__in { opacity: 1; transform: translate(-50%, -30px); }
+    .dial:global(.is-in) .needle { opacity: 1; transform: none; }
+    .tool:hover .tool__logo { transform: translateY(-3px); }
+    .tool__text strong { font-size: var(--fs-xs); }
+    :global(.js) .dial__panel { margin-top: var(--space-5); }
+  }
+
+  /* ── Mobile et tablette : deux anneaux en rotation lente ── */
+  @media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .dial { --r1: min(39vw, 215px); --r2: min(21.5vw, 118px); height: calc(2 * var(--r1) + 60px); }
+    .dial__title { display: none; }
+    .dial__number { font-size: clamp(3rem, 15vw, 5rem); font-weight: 600; letter-spacing: -0.055em; line-height: 1; }
+    .tool { --r: var(--r1); animation: orbit 70s linear infinite; animation-play-state: paused; }
+    .tool:nth-child(n + 11) { --r: var(--r2); animation-name: orbit-back; }
+    .dial:global(.is-in):not(:global(.is-paused)) .tool { animation-play-state: running; }
+    :global(.js) .tool__in { width: 48px; height: 48px; transform: translate(-50%, -50%); }
+    :global(.js) .tool__logo { width: 48px; height: 48px; }
+    .tool__logo img { width: 26px; height: 26px; }
+    :global(.js) .tool__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    :global(.js) .dial__panel { display: grid; gap: var(--space-3); justify-items: center; margin-top: var(--space-5); }
+    .dial__card { justify-self: stretch; }
+    .dial__pause { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 1.125rem; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: none; color: var(--text); font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+    .dial__pause span { display: inline-flex; align-items: center; gap: var(--space-2); }
+    .dial__pause .dial__off, .dial__pause:global(.is-paused) .dial__on { display: none; }
+    .dial__pause:global(.is-paused) .dial__off { display: inline-flex; }
+  }
+  @keyframes orbit {
+    from { transform: rotate(var(--a, 0deg)) translateX(var(--r)) rotate(calc(-1 * var(--a, 0deg))); }
+    to { transform: rotate(calc(var(--a, 0deg) + 360deg)) translateX(var(--r)) rotate(calc(-1 * var(--a, 0deg) - 360deg)); }
+  }
+  @keyframes orbit-back {
+    from { transform: rotate(var(--a, 0deg)) translateX(var(--r)) rotate(calc(-1 * var(--a, 0deg))); }
+    to { transform: rotate(calc(var(--a, 0deg) - 360deg)) translateX(var(--r)) rotate(calc(-1 * var(--a, 0deg) + 360deg)); }
+  }
+
+  /* ── Blocs dépliables ── */
+  .fold { border-top: 1px solid var(--border-strong); }
+  .fold:first-of-type { margin-top: var(--space-8); }
+  .fold:last-of-type { border-bottom: 1px solid var(--border-strong); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 76px; list-style: none; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { transition: transform var(--dur-pill) var(--ease); }
+  .fold[open] > summary :global(svg) { transform: rotate(45deg); }
+  .levels { padding-bottom: var(--space-6); }
+  .levels h3 { margin-bottom: var(--space-3); font-size: var(--fs-md); letter-spacing: -0.01em; }
+  .levels__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-block: var(--space-5) var(--space-6); }
+  dl, dd { margin: 0; }
+  dl > div { display: flex; justify-content: space-between; gap: var(--space-4); padding: 0.625rem 0; border-top: 1px solid var(--border); font-size: var(--fs-sm); }
+  dd { color: var(--text-3); text-align: right; }
+  @media (max-width: 900px) { .levels__grid { grid-template-columns: 1fr; } }
+</style>

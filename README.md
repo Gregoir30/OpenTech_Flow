@@ -23,6 +23,7 @@ npm run preview   # prévisualise dist/
 ```
 src/
   data/site.ts             contenu du site : coordonnées, offres, parcours, réalisations, FAQ
+  data/westAfrica.ts       carte de l'Afrique de l'Ouest en points (Natural Earth, domaine public)
   layouts/BaseLayout.astro  balises SEO, Open Graph, données structurées communes, thème
   components/
     Header, Footer, Icon, LogoMark, CareerFlow, ProjectCard, ProjectFolder, ProjectGrid
