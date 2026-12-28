@@ -31,5 +31,5 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 
 ## Ressources à fournir
 
-- un logo vectoriel (SVG) : l'icône du site est actuellement découpée dans un PNG de 400 px ;
+- le fichier vectoriel d'origine du logo, s'il existe : le symbole du site (`src/components/LogoMark.astro`) a été redessiné en SVG d'après un PNG de 500 px ;
 - les codes de vérification Google Search Console et Bing Webmaster Tools (emplacement prévu dans `src/layouts/BaseLayout.astro`).

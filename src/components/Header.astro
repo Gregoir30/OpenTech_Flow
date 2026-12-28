@@ -1,8 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import LogoMark from './LogoMark.astro';
 import { withBase } from '../utils/urls';
-import { Image } from 'astro:assets';
-import mark from '../assets/logo-mark.png';
 import { SITE } from '../data/site';
 
 /** Sur les pages secondaires, les ancres renvoient vers l'accueil */
@@ -25,7 +24,7 @@ const links = [
 <header class="site-header" data-header>
   <div class="site-header__inner">
     <a class="brand" href={withBase('')} aria-label={`${SITE.owner}, OpenTech Flow, accueil`}>
-      <Image class="brand__mark" src={mark} alt="" width={28} height={28} densities={[1, 2, 3]} loading="eager" />
+      <LogoMark size={28} />
       <span class="brand__name">{SITE.owner}</span>
     </a>
 
@@ -73,7 +72,6 @@ const links = [
     border-radius: var(--radius-pill); color: var(--text); font-weight: 600; letter-spacing: -0.02em; text-decoration: none;
     transition: background-color var(--dur-hover) var(--ease);
   }
-  .brand__mark { width: 28px; height: 28px; border-radius: 50%; background: #fff; padding: 3px; }
 
   /* Pilule active : deux extrémités rondes et un centre étiré, pour n'animer que transform */
   .nav__list {
@@ -106,6 +104,8 @@ const links = [
   .nav-toggle { display: none; }
 
   @media (min-width: 1100px) {
+    /* Sans JavaScript, le défilement n'est pas détecté : fond permanent */
+    :global(.no-js) .nav__list, :global(.no-js) .brand { background: color-mix(in srgb, var(--surface) 85%, transparent); box-shadow: var(--shadow); }
     .nav__list:global(.has-pill) .nav__link[aria-current='true'] { background: none; }
     .nav__list:global(.has-pill)::before, .nav__list:global(.has-pill)::after, .nav__list:global(.has-pill) li:first-child::before {
       content: ''; position: absolute; z-index: -1; top: 4px; left: 0; height: var(--pill-h); background: var(--ink-card);
