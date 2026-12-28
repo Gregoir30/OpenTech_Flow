@@ -105,4 +105,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     }
     .entry__read:hover { background: #e6e2eb; }
   }
+
+  /* Petits portables : dossier plus étroit, pour tenir entre l'en-tête et le compteur */
+  @media (min-width: 1100px) and (min-height: 600px) and (max-height: 699px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .stack__card { width: min(100%, 60svh); }
+    :global(.js) .stack__count { bottom: 0.5rem; }
+  }
 </style>
