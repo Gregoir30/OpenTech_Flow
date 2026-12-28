@@ -23,18 +23,20 @@ npm run preview   # prévisualise dist/
 ```
 src/
   data/site.ts             contenu du site : coordonnées, offres, parcours, réalisations, FAQ
+  data/westAfrica.ts       carte de l'Afrique de l'Ouest en points (Natural Earth, domaine public)
   layouts/BaseLayout.astro  balises SEO, Open Graph, données structurées communes, thème
   components/
-    Header, Footer, Icon, ProjectCard
+    Header, Footer, Breadcrumb, Icon, LogoMark, CareerFlow, ProjectCard, ProjectFolder, ProjectGrid
     sections/              une section de la page d'accueil par fichier
   pages/
     index.astro            accueil
+    realisations/index     toutes les réalisations, avec filtres
     realisations/[slug]    une étude de cas générée par réalisation
     confidentialite.astro  politique de confidentialité
-    404.astro              page d'erreur servie par GitHub Pages
+    404.astro              page d'erreur et tunnel de vente, servie par GitHub Pages
     sitemap.xml.ts         sitemap généré depuis les données
   scripts/                 modules TypeScript (thème, menu, filtres, estimateur, contact, console)
-  styles/                  tokens.css (couleurs, typographie), base.css, components.css
+  styles/                  tokens.css (couleurs, typographie), fonts.css, base.css, components.css
   assets/                  images optimisées à la compilation (AVIF, WebP, plusieurs tailles)
 public/                    fichiers copiés tels quels : CV, logo, image de partage, robots.txt, llms.txt
 scripts/check-dist.mjs     contrôles automatiques du site compilé

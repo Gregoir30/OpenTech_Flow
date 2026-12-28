@@ -1,24 +1,185 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import ProjectFolder from '../components/ProjectFolder.astro';
 import { withBase } from '../utils/urls';
+import { CLIENT_PROJECTS, CONTACT, PAYMENT, SERVICES, formatFCFA, waLink } from '../data/site';
+
+/**
+ * Page d'erreur et tunnel de vente : besoin, preuve, conditions, prise de contact.
+ * Le choix du besoin repose sur des boutons radio et sur CSS : il fonctionne sans JavaScript.
+ */
+const home = withBase('');
+const proof = CLIENT_PROJECTS.find((p) => !p.employer)!;
+const message = (title: string) => `Bonjour Grégoir, je souhaite un devis gratuit.\nMon besoin : ${title}.\nMon projet en quelques mots : `;
+const mail = (title: string) =>
+  `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Demande de devis : ${title}`)}&body=${encodeURIComponent(message(title))}`;
+
+const terms = [
+  { title: 'Devis gratuit', text: "Le périmètre et le prix sont fixés par écrit avant tout démarrage ; vous restez libre de ne pas donner suite." },
+  { title: `${PAYMENT.deposit} % au départ, ${PAYMENT.balance} % à la livraison`, text: `Paiement par ${PAYMENT.methods.join(', ').replace(/, ([^,]*)$/, ' ou $1')} ; ${PAYMENT.cashNote}.` },
+  { title: '30 jours de correction', text: 'Les anomalies constatées dans les 30 jours suivant la livraison sont corrigées sans frais.' },
+];
 ---
 
-<BaseLayout title="Page introuvable | OpenTech Flow" description="Cette page du site OpenTech Flow n'existe pas ou a été déplacée lors de la refonte. Retrouvez les services et réalisations depuis l'accueil." path="404/" noindex>
-  <section class="section">
-    <div class="container notfound">
+<BaseLayout title="Page introuvable | OpenTech Flow" description="Cette page n'existe pas ou a été déplacée. Retrouvez l'accueil, ou choisissez votre besoin et demandez un devis gratuit." path="404/" noindex>
+  <a class="home-pill" href={home}><Icon name="arrow-left" size={18} /> Retour à l'accueil</a>
+
+  <section class="lost" aria-labelledby="lost-title">
+    <div class="container">
       <p class="eyebrow">Erreur 404</p>
-      <h1>Cette page est introuvable</h1>
-      <p class="lead">L'adresse a peut-être changé lors de la refonte du site. Les contenus sont accessibles depuis l'accueil.</p>
-      <div class="notfound__actions">
-        <a class="btn btn-primary" href={withBase('')}>Retour à l'accueil <Icon name="arrow-right" size={18} /></a>
-        <a class="btn btn-secondary" href={`${withBase('')}#realisations`}>Voir les réalisations</a>
+      <h1 id="lost-title">Cette page n'existe pas. <span class="title-muted">Votre projet, lui, peut commencer ici.</span></h1>
+      <p class="lead">L'adresse a changé ou contient une erreur. Revenez à l'accueil, ou dites-moi ce que vous voulez construire.</p>
+      <div class="lost__actions">
+        <a class="btn btn-primary" href="#besoin" data-track="cta_404_besoin"><span class="dot"></span>Choisir mon besoin</a>
+        <a class="btn btn-secondary" href={withBase('realisations/')}>Voir les réalisations</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="besoin" class="section section--alt" aria-labelledby="besoin-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">1. Votre besoin</p>
+        <h2 id="besoin-title">Que voulez-vous <span class="title-muted">mettre en place ?</span></h2>
+      </div>
+      <div class="need">
+        <fieldset>
+          <legend class="visually-hidden">Choisissez un service</legend>
+          {SERVICES.map((s, i) => (
+            <label class="option">
+              <input type="radio" name="besoin" value={s.id} checked={i === 0} />
+              <span class="option__title">{s.title}</span>
+              <span class="option__price">{s.priceFrom ? `dès ${formatFCFA(s.priceFrom)}` : 'sur devis'}</span>
+            </label>
+          ))}
+        </fieldset>
+
+        <div class="offers">
+          {SERVICES.map((s) => (
+            <article class:list={['offer on-ink', `offer--${s.id}`]}>
+              <h3>{s.title}</h3>
+              <p class="offer__summary">{s.summary}</p>
+              <ul>
+                {s.deliverables.map((d) => <li><Icon name="check" size={18} />{d}</li>)}
+              </ul>
+              {s.priceFrom && <p class="offer__price"><span>À partir de</span> {formatFCFA(s.priceFrom)}</p>}
+              <a class="offer__cta" href={waLink(message(s.title))} target="_blank" rel="noopener" data-track={`lead_404_whatsapp_${s.id}`}>
+                <Icon name="whatsapp" size={18} /> Demander mon devis gratuit<span class="visually-hidden"> sur WhatsApp : {s.title} (nouvel onglet)</span>
+              </a>
+              <a class="offer__mail" href={mail(s.title)} data-track={`lead_404_email_${s.id}`}>Écrire plutôt par e-mail<span class="visually-hidden"> : {s.title}</span></a>
+              <p class="offer__note">Le message est déjà rédigé ; il ne part que si vous l'envoyez. Réponse {CONTACT.responseTime}.</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="preuve-title">
+    <div class="container proof">
+      <div>
+        <p class="eyebrow">2. Des preuves</p>
+        <h2 id="preuve-title">Des sites livrés, <span class="title-muted">à vérifier vous-même.</span></h2>
+        <ul class="proof__list">
+          {CLIENT_PROJECTS.map((p) => (
+            <li>
+              <a href={p.liveUrl} target="_blank" rel="noopener" data-track={`client_${p.slug}`}>
+                <span><strong>{p.title}</strong><span class="proof__type">{p.type}</span></span>
+                <Icon name="external" size={18} /><span class="visually-hidden"> (nouvel onglet)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="link-arrow" href={withBase('realisations/')}>Voir toutes les réalisations <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <ProjectFolder project={proof} />
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="conditions-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">3. Des conditions claires</p>
+        <h2 id="conditions-title">Vous savez tout <span class="title-muted">avant de vous engager.</span></h2>
+      </div>
+      <ol class="terms">
+        {terms.map((t) => <li><h3>{t.title}</h3><p>{t.text}</p></li>)}
+      </ol>
+      <div class="lost__actions">
+        <a class="btn btn-primary" href="#besoin" data-track="cta_404_final"><span class="dot"></span>Demander mon devis gratuit</a>
+        <a class="btn btn-secondary" href={`${home}#contact`} data-track="cta_404_formulaire">Remplir le formulaire complet</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .notfound { max-width: 640px; display: grid; gap: var(--space-5); padding-block: var(--space-7); }
-  .notfound__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .lost { padding-block: var(--space-8) var(--space-section); }
+  .lost h1 { max-width: 20ch; margin-top: var(--space-4); }
+  .lost .lead { max-width: 560px; margin-top: var(--space-5); }
+  .lost__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+
+  /* Retour à l'accueil toujours visible, à l'opposé du bouton WhatsApp */
+  .home-pill {
+    position: fixed; z-index: 40; left: max(16px, env(safe-area-inset-left)); bottom: calc(20px + env(safe-area-inset-bottom));
+    display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 1.25rem 0 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius-pill);
+    background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-size: var(--fs-sm); font-weight: 600; text-decoration: none; transition: border-color var(--dur-hover) var(--ease);
+  }
+  .home-pill:hover { border-color: var(--text); }
+
+  .need { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: clamp(2rem, 1rem + 4vw, 5rem); }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; border-top: 1px solid var(--border-strong); }
+  .option { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-4); min-height: 76px; border-bottom: 1px solid var(--border-strong); cursor: pointer; }
+  .option input { width: 20px; height: 20px; margin: 0; accent-color: var(--text); }
+  .option__title { color: var(--text-2); font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; transition: color var(--dur-hover) var(--ease); }
+  .option:hover .option__title, .option:has(input:checked) .option__title { color: var(--text); }
+  .option__price { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text-3); white-space: nowrap; }
+  .option:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .option input:focus-visible { outline: none; }
+
+  .offers { display: grid; gap: var(--space-5); }
+  .offer { display: grid; justify-items: start; gap: var(--space-4); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--radius-lg); background: var(--ink-card); color: var(--on-ink); }
+  .offer h3 { color: var(--on-ink); }
+  .offer__summary, .offer__note { color: var(--on-ink-2); font-size: var(--fs-sm); }
+  .offer ul { list-style: none; display: grid; gap: var(--space-2); font-size: var(--fs-sm); }
+  .offer li { display: flex; align-items: center; gap: var(--space-2); }
+  .offer li :global(svg) { color: var(--success-on-ink); }
+  .offer__price { font-size: 2rem; font-weight: 600; letter-spacing: -0.045em; line-height: 1.1; }
+  .offer__price span { display: block; margin-bottom: var(--space-1); color: var(--on-ink-2); font-size: var(--fs-sm); font-weight: 400; letter-spacing: 0; }
+  .offer__cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); justify-self: stretch; min-height: 52px; padding: 0.5rem 1.25rem; border-radius: var(--radius-pill);
+    background: #fbf9fd; color: #0b0a0f; font-weight: 600; text-align: center; text-decoration: none; transition: background-color var(--dur-hover) var(--ease);
+  }
+  .offer__cta:hover { background: #e6e2eb; }
+  .offer__mail { display: inline-flex; align-items: center; justify-self: center; min-height: 44px; color: var(--on-ink); font-size: var(--fs-sm); }
+  /* Seule l'offre choisie s'affiche ; sans :has(), les cinq offres restent visibles */
+  @supports selector(:has(a)) {
+    .offer { display: none; }
+    .need:has(input[value='web']:checked) .offer--web,
+    .need:has(input[value='mobile']:checked) .offer--mobile,
+    .need:has(input[value='audit']:checked) .offer--audit,
+    .need:has(input[value='reseau']:checked) .offer--reseau,
+    .need:has(input[value='serveur']:checked) .offer--serveur { display: grid; }
+  }
+
+  .proof { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2.5rem, 1rem + 5vw, 6rem); }
+  .proof h2 { margin-top: var(--space-4); }
+  .proof__list { list-style: none; margin-block: var(--space-6) var(--space-4); border-top: 1px solid var(--border); }
+  .proof__list a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; border-bottom: 1px solid var(--border); color: var(--text); text-decoration: none; }
+  .proof__list a:hover strong { text-decoration: underline; }
+  .proof__list strong { display: block; font-weight: 600; }
+  .proof__type { color: var(--text-3); font-size: var(--fs-sm); }
+  .proof .link-arrow { min-height: 44px; }
+
+  .terms { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+  .terms li { padding-top: var(--space-4); border-top: 1px solid var(--border-strong); }
+  .terms p { margin-top: var(--space-2); color: var(--text-2); font-size: var(--fs-sm); }
+
+  @media (max-width: 900px) {
+    .need, .proof, .terms { grid-template-columns: minmax(0, 1fr); }
+    .option { grid-template-columns: auto 1fr; gap: 0 var(--space-4); padding-block: var(--space-4); }
+    .option input { grid-row: 1 / span 2; }
+    .option__price { grid-column: 2; margin-top: var(--space-1); }
+  }
 </style>

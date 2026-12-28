@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/plus-jakarta-sans';
+import interTight from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
@@ -101,8 +102,8 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [...baseGra
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content={SITE.owner} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbf9fd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0a0f" media="(prefers-color-scheme: dark)" />
     <meta name="format-detection" content="telephone=no" />
 
     <!-- Vérification Google Search Console (également possible par le fichier public/google9e0661c71f95f321.html) -->
@@ -123,8 +124,12 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [...baseGra
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/png" sizes="32x32" href={withBase('favicon-32.png')} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
     <link rel="sitemap" type="application/xml" href={withBase('sitemap.xml')} />
+
+    <link rel="preload" href={interTight} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
 
     <!-- Thème appliqué avant l'affichage pour éviter un flash -->
     <script is:inline>
@@ -141,8 +146,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [...baseGra
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body>
+  <body id="haut">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="progress" aria-hidden="true" data-progress></div>
     <Header />
     <main id="contenu" tabindex="-1">
       <slot />

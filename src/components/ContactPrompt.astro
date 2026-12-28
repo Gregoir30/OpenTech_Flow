@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import profile from '../assets/profile.jpg';
+import portrait from '../assets/portrait-face.png';
 import { withBase } from '../utils/urls';
 ---
 
@@ -11,7 +11,7 @@ import { withBase } from '../utils/urls';
   aria-describedby="contact-prompt-desc"
 >
   <div class="contact-prompt__inner">
-    <Image src={profile} alt="" width={72} height={72} class="contact-prompt__photo" />
+    <Image src={portrait} alt="" width={72} height={72} class="contact-prompt__photo" />
     <p class="contact-prompt__name">Grégoir SABA</p>
     <p class="contact-prompt__role">Concepteur de solutions numériques · OpenTech Flow</p>
     <h2 id="contact-prompt-title" class="contact-prompt__title">Enregistrer mes coordonnées ?</h2>

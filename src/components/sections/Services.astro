@@ -7,42 +7,83 @@ import { SERVICES, formatFCFA } from '../../data/site';
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Services</p>
-      <h2 id="services-title">Cinq domaines d'intervention, un même niveau d'exigence</h2>
+      <h2 id="services-title">Cinq domaines d'intervention, <span class="title-muted">un même niveau d'exigence.</span></h2>
       <p class="lead">Chaque offre est cadrée, chiffrée et documentée. Les prix indiqués sont des points de départ ; le devis précis dépend de votre besoin.</p>
     </div>
 
-    <ul class="services">
-      {SERVICES.map((s) => (
-        <li id={`service-${s.id}`} class="card service reveal">
-          <div class="icon-tile"><Icon name={s.icon} /></div>
-          <h3>{s.title}</h3>
-          <p class="service__summary">{s.summary}</p>
-          <ul class="checklist">
-            {s.deliverables.map((d) => <li><Icon name="check" size={18} />{d}</li>)}
-          </ul>
-          <ul class="tags" aria-label="Technologies">
-            {s.stack.map((t) => <li class="tag">{t}</li>)}
-          </ul>
-          <div class="service__footer">
-            <p class="service__price">{s.priceFrom ? <>À partir de <strong>{formatFCFA(s.priceFrom)}</strong></> : 'Sur devis'}</p>
-            <a class="link-arrow" href="#contact" data-service={s.id} data-track={`cta_service_${s.id}`}>
-              Demander un devis<span class="visually-hidden"> : {s.title}</span> <Icon name="arrow-right" size={16} />
-            </a>
-          </div>
+    <ol class="services">
+      {SERVICES.map((s, i) => (
+        <li id={`service-${s.id}`}>
+          <details class="service">
+            <summary>
+              <span class="service__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="service__text">
+                <h3>{s.title}</h3>
+                <span class="service__summary">{s.summary}</span>
+              </span>
+              <span class="service__price">{s.priceFrom ? <>À partir de <strong>{formatFCFA(s.priceFrom)}</strong></> : 'Sur devis'}</span>
+              <span class="service__toggle"><Icon name="plus" size={20} /></span>
+            </summary>
+            <div class="service__body">
+              <div>
+                <p class="service__label">Livrables</p>
+                <ul class="checklist">
+                  {s.deliverables.map((d) => <li><Icon name="check" size={18} />{d}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p class="service__label">Technologies</p>
+                <ul class="tags">
+                  {s.stack.map((t) => <li class="tag">{t}</li>)}
+                </ul>
+              </div>
+              <a class="btn btn-primary" href="#formulaire" data-service={s.id} data-track={`cta_service_${s.id}`}>
+                Demander un devis<span class="visually-hidden"> : {s.title}</span> <Icon name="arrow-right" size={18} />
+              </a>
+            </div>
+          </details>
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 </section>
 
 <style>
-  .services { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-5); }
-  .service { grid-column: span 2; display: flex; flex-direction: column; gap: var(--space-4); }
-  .service:nth-child(4), .service:nth-child(5) { grid-column: span 3; }
-  .service__summary { color: var(--text-2); font-size: var(--fs-sm); }
-  .service__footer { margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
-  .service__price { font-size: var(--fs-sm); color: var(--text-2); }
-  .service__price strong { color: var(--text); }
-  @media (max-width: 1024px) { .service, .service:nth-child(4), .service:nth-child(5) { grid-column: span 3; } }
-  @media (max-width: 680px) { .services { grid-template-columns: 1fr; } .service, .service:nth-child(4), .service:nth-child(5) { grid-column: auto; } }
+  .services { list-style: none; border-top: 1px solid var(--border-strong); }
+  .services > li { border-bottom: 1px solid var(--border-strong); }
+  .service { --cols: 4.5rem minmax(0, 1fr) 15rem 44px; }
+  summary {
+    display: grid; grid-template-columns: var(--cols); align-items: center; gap: var(--space-5); padding-block: var(--space-6);
+    list-style: none; cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .service__num, .service__label { font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--text-3); }
+  .service__num { align-self: start; padding-top: 0.6em; }
+  .service__text { display: grid; gap: var(--space-2); }
+  .service__summary { max-width: 58ch; color: var(--text-2); font-size: var(--fs-sm); }
+  .service__price { color: var(--text-2); font-size: var(--fs-sm); text-align: right; }
+  .service__price strong { display: block; color: var(--text); font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+  .service__toggle {
+    display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--text);
+    transition: transform var(--dur-pill) var(--ease), border-color var(--dur-hover) var(--ease);
+  }
+  summary:hover .service__toggle { border-color: var(--text); }
+  .service[open] .service__toggle { transform: rotate(45deg); }
+  .service__body {
+    display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: start; gap: var(--space-6);
+    padding: 0 0 var(--space-7) calc(4.5rem + var(--space-5));
+  }
+  .service__label { margin-bottom: var(--space-3); }
+  .service__body .btn { align-self: end; }
+
+  @media (max-width: 860px) {
+    summary { grid-template-columns: minmax(0, 1fr) 44px; gap: var(--space-3) var(--space-4); padding-block: var(--space-5); }
+    .service__num { grid-column: 1; padding: 0; }
+    .service__text { grid-column: 1; }
+    .service__price { grid-column: 1; text-align: left; }
+    .service__price strong { display: inline; font-size: inherit; }
+    .service__toggle { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+    .service__body { grid-template-columns: 1fr; gap: var(--space-5); padding: 0 0 var(--space-6); }
+    .service__body .btn { justify-self: start; }
+  }
 </style>

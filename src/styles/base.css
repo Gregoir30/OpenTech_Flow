@@ -9,7 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: calc(var(--header-h) + 8px);
 }
 
 body {
@@ -18,7 +18,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--fs-md);
-  line-height: 1.65;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -29,13 +29,13 @@ svg { flex-shrink: 0; }
 h1, h2, h3, h4 {
   margin: 0;
   line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-weight: 600;
   color: var(--text);
   text-wrap: balance;
 }
-h1 { font-size: var(--fs-h1); letter-spacing: -0.035em; font-weight: 800; }
-h2 { font-size: var(--fs-h2); letter-spacing: -0.03em; }
+h1 { font-size: var(--fs-h1); letter-spacing: -0.045em; line-height: 1.02; }
+h2 { font-size: var(--fs-h2); letter-spacing: -0.045em; line-height: 1.02; }
 h3 { font-size: var(--fs-h3); }
 
 p { margin: 0; text-wrap: pretty; }
@@ -47,22 +47,30 @@ a:hover { text-decoration-thickness: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; }
 
 :focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 4px;
 }
+/* Zones noires : couleur de focus lisible sur l'encre */
+.on-ink { --focus: var(--focus-on-ink); }
 
 ::selection { background: var(--brand); color: #0f172a; }
 
 .container {
-  width: min(100% - 2.5rem, var(--container));
+  width: min(100% - 2 * var(--gutter), var(--container));
   margin-inline: auto;
 }
 
 .section { padding-block: var(--space-section); }
+/* L'en-tête est fixe : le contenu commence dessous (le hero passe derrière) */
+main { padding-top: var(--header-h); }
+main:focus { outline: none; }
+
 .section--alt { background: var(--surface); }
 
-.section-head { max-width: 720px; margin-bottom: var(--space-7); }
+.section-head { max-width: 900px; margin-bottom: var(--space-7); }
+/* Un en-tête de section peut aussi être le conteneur lui-même */
+.container.section-head { max-width: none; }
+.section-head .lead { max-width: 640px; }
 .section-head > * + * { margin-top: var(--space-4); }
 
 .eyebrow {
@@ -70,14 +78,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
   text-transform: uppercase;
-  color: var(--brand-text);
+  color: var(--text-3);
 }
 
-.lead { font-size: var(--fs-lg); color: var(--text-2); line-height: 1.6; }
+/* Seconde ligne grise des grands titres */
+.title-muted { display: block; color: var(--title-muted); }
+
+.lead { font-size: var(--fs-lg); font-weight: 450; letter-spacing: -0.01em; color: var(--text-2); line-height: 1.5; }
 .muted { color: var(--text-3); }
 .small { font-size: var(--fs-sm); }
 
@@ -116,11 +128,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
   .js .reveal { opacity: 1; transform: none; }
 }
 
 @media print {
-  .site-header, .fab, .back-top, .console, .pricing { display: none !important; }
+  .site-header, .progress, .fab, .console, .pricing { display: none !important; }
   body { font-size: 11pt; }
 }

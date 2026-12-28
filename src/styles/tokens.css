@@ -1,47 +1,61 @@
 /* ============================================================
-   OpenTech Flow · Design tokens
-   Palette dérivée du logo (encre, cyan, violet, vert).
-   Contrastes vérifiés WCAG 2.2 AA pour le texte sur fond.
+   OpenTech Flow · Jetons de design (voir DESIGN.md, section 3)
+   Base presque monochrome ; le cyan de la marque reste un signal.
    ============================================================ */
 
 :root {
   color-scheme: light;
 
-  /* Couleurs de surface */
-  --bg: #ffffff;
-  --surface: #f6f7f9;
-  --surface-2: #eef1f5;
-  --border: #e2e6ec;
-  --border-strong: #cbd2dc;
+  /* Surfaces */
+  --bg: #fbf9fd;
+  --surface: #ffffff;
+  --surface-2: #f1eef5;
+  --border: #e6e2eb;
+  --border-strong: #c9c4d1;
 
   /* Texte */
-  --text: #0f172a;        /* 17.9:1 sur --bg */
-  --text-2: #3f4b5e;      /* 8.6:1 */
-  --text-3: #5b6678;      /* 5.9:1 */
+  --text: #0b0a0f;
+  --text-2: #55525c;
+  --text-3: #6b6873;
+  --title-muted: #85828c; /* seconde ligne des grands titres uniquement (24 px et plus) */
+  --display: #46434a;     /* mot géant du hero */
+
+  /* Surfaces noires : cartes projet, pied de page, pilule active */
+  --ink-card: #0b0a0f;
+  --on-ink: #fbf9fd;
+  --on-ink-2: #b9b5c2;
+  --ink-border: #2a2833;
+  --pill-bg: var(--ink-card); /* onglet actif du menu */
+  --pill-fg: var(--on-ink);
 
   /* Marque */
-  --brand: #00bcd4;       /* remplissages et accents graphiques */
-  --brand-text: #0e7490;  /* 5.4:1, texte et liens */
-  --brand-soft: #e6f8fb;
+  --brand: #00bcd4;       /* barre de progression, point actif */
+  --brand-text: #0e7490;  /* liens dans le texte */
+  --brand-soft: #f1eef5;
   --violet: #7b2d8b;
   --success: #15803d;
+  --success-on-ink: #4ade80;
+  --focus: #0e7490;
+  --focus-on-ink: #22d3ee;
 
   /* Boutons */
-  --btn-bg: #0f172a;
-  --btn-fg: #ffffff;
-  --btn-bg-hover: #1e293b;
+  --btn-bg: #0b0a0f;
+  --btn-fg: #fbf9fd;
+  --btn-bg-hover: #2a2833;
+  --btn-dot: #4ade80;
 
   /* Typographie */
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  --font-sans: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
 
+  --fs-label: 0.75rem;
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
-  --fs-md: 1.0625rem;
-  --fs-lg: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
-  --fs-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
-  --fs-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
-  --fs-h1: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --fs-md: 1rem;
+  --fs-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --fs-h2: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+  --fs-h1: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
 
   /* Espacements (échelle 4 px) */
   --space-1: 0.25rem;
@@ -52,34 +66,50 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
-  --space-section: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --space-section: clamp(6rem, 4rem + 8vw, 11rem);
 
   /* Formes */
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 20px;
-  --shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 16px rgb(15 23 42 / 0.06);
-  --container: 1180px;
-  --header-h: 68px;
+  --radius-sm: 10px;      /* champ */
+  --radius: 18px;         /* image */
+  --radius-lg: 28px;      /* carte */
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgb(11 10 15 / 0.05), 0 24px 60px -20px rgb(11 10 15 / 0.22);
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-h: 80px;
 
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Mouvement */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-hover: 160ms;
+  --dur-pill: 420ms;
+  --dur-reveal: 700ms;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b0f17;
-  --surface: #111724;
-  --surface-2: #172033;
-  --border: #1f2a3d;
-  --border-strong: #2c3a52;
-  --text: #f1f5f9;
-  --text-2: #cbd5e1;
-  --text-3: #9aa6b8;
+  --bg: #0b0a0f;
+  --surface: #15141b;
+  --surface-2: #1e1c26;
+  --border: #2a2833;
+  --border-strong: #403d4b;
+  --text: #f6f4f9;
+  --text-2: #c2becb;
+  --text-3: #9a96a4;
+  --title-muted: #7d7987;
+  --display: #d9d5e0;
+  --ink-card: #1e1c26;
+  --on-ink: #f6f4f9;
+  --on-ink-2: #c2becb;
+  --ink-border: #403d4b;
+  --pill-bg: #f6f4f9;     /* clair : --ink-card se confond avec le fond du menu */
+  --pill-fg: #0b0a0f;
   --brand-text: #22d3ee;
-  --brand-soft: #0c2a33;
-  --btn-bg: #f1f5f9;
-  --btn-fg: #0b0f17;
+  --brand-soft: #1e1c26;
+  --focus: #22d3ee;
+  --btn-bg: #f6f4f9;
+  --btn-fg: #0b0a0f;
   --btn-bg-hover: #ffffff;
+  --btn-dot: #15803d;
   --success: #4ade80;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 60px -20px rgb(0 0 0 / 0.6);
 }

@@ -1,0 +1,22 @@
+---
+import { withBase } from '../utils/urls';
+
+/** Fil d'Ariane : l'accueil, les pages parentes, puis la page courante. */
+interface Props { current: string; parents?: { label: string; path: string }[] }
+const { current, parents = [] } = Astro.props;
+---
+
+<nav aria-label="Fil d'Ariane">
+  <ol>
+    <li><a href={withBase('')}>Accueil</a></li>
+    {parents.map((p) => <li><a href={withBase(p.path)}>{p.label}</a></li>)}
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>
+
+<style>
+  ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0 6px; font-size: var(--fs-sm); color: var(--text-3); }
+  li { display: inline-flex; align-items: center; min-height: 44px; }
+  li + li::before { content: '/'; margin-right: 6px; color: var(--border-strong); }
+  a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); }
+</style>

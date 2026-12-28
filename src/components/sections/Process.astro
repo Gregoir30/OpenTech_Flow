@@ -2,17 +2,17 @@
 import { PROCESS } from '../../data/site';
 ---
 
-<section id="methode" class="section" aria-labelledby="methode-title">
+<section id="methode" class="section section--alt" aria-labelledby="methode-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Méthode</p>
-      <h2 id="methode-title">Une démarche structurée, validée avec vous à chaque étape</h2>
+      <h2 id="methode-title">Une démarche structurée, <span class="title-muted">validée avec vous à chaque étape.</span></h2>
       <p class="lead">Rien n'est développé sans votre accord sur le périmètre et la maquette. Vous savez toujours où en est le projet.</p>
     </div>
     <ol class="steps">
       {PROCESS.map((s, i) => (
-        <li class="step reveal">
-          <span class="step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <li class="stage">
+          <span class="stage__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
         </li>
@@ -22,13 +22,20 @@ import { PROCESS } from '../../data/site';
 </section>
 
 <style>
-  .steps { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-4); counter-reset: step; }
-  .step { position: relative; display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-5); border-top: 2px solid var(--border); }
-  .step:first-child { border-top-color: var(--brand); }
-  .step__num { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--brand-text); }
-  .step h3 { font-size: 1.0625rem; }
-  .step p { font-size: var(--fs-sm); color: var(--text-2); }
-  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); row-gap: var(--space-6); } }
-  @media (max-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 420px) { .steps { grid-template-columns: 1fr; } }
+  /* Mobile et tablette : filet vertical */
+  .steps { list-style: none; max-width: 640px; margin-left: 5px; border-left: 1px solid var(--border-strong); }
+  .stage { position: relative; padding: 0 0 var(--space-6) var(--space-5); }
+  .stage:last-child { padding-bottom: 0; }
+  .stage::before { content: ''; position: absolute; top: 0.3rem; left: -5.5px; width: 10px; height: 10px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 5px var(--surface); }
+  .stage__num { display: block; font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.6; color: var(--text-3); }
+  .stage h3 { margin-top: var(--space-1); }
+  .stage p { margin-top: var(--space-2); color: var(--text-2); font-size: var(--fs-sm); line-height: 1.5; }
+
+  /* Desktop : sept étapes sur un filet horizontal */
+  @media (min-width: 1100px) {
+    .steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: none; margin-left: 0; border-left: 0; border-top: 1px solid var(--border-strong); }
+    .stage, .stage:last-child { padding: var(--space-5) var(--space-4) 0 0; }
+    .stage::before { top: -5.5px; left: 0; }
+    .stage h3 { font-size: 1.1875rem; }
+  }
 </style>

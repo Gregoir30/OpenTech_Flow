@@ -1,16 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
+import Clients from '../components/sections/Clients.astro';
 import Services from '../components/sections/Services.astro';
 import Projects from '../components/sections/Projects.astro';
 import Why from '../components/sections/Why.astro';
 import Process from '../components/sections/Process.astro';
 import Pricing from '../components/sections/Pricing.astro';
 import About from '../components/sections/About.astro';
-import Console from '../components/sections/Console.astro';
+import Tools from '../components/sections/Tools.astro';
 import Faq from '../components/sections/Faq.astro';
 import Contact from '../components/sections/Contact.astro';
+import { getImage } from 'astro:assets';
+import { PORTRAIT } from '../utils/portrait';
 import { SITE, SERVICES, PROJECTS, FAQ } from '../data/site';
+
+// Image principale du premier écran, préchargée au format AVIF
+const portrait = await getImage({ ...PORTRAIT, format: 'avif' });
 
 const jsonLd = [
   {
@@ -48,14 +54,22 @@ const jsonLd = [
 ---
 
 <BaseLayout jsonLd={jsonLd}>
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset={portrait.srcSet.attribute} imagesizes={PORTRAIT.sizes} fetchpriority="high" />
   <Hero />
-  <Services />
   <Projects />
+  <Services />
   <Why />
+  <About />
+  <Tools />
+  <Clients />
   <Process />
   <Pricing />
-  <About />
-  <Console />
   <Faq />
   <Contact />
 </BaseLayout>
+
+<style is:global>
+  /* Mise en page différée des sections basses ; settle.ts la termine juste après l'affichage */
+  .js main > section:nth-of-type(n + 3):not(.is-settled),
+  .js .site-footer:not(.is-settled) { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+</style>

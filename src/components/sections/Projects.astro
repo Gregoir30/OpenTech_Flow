@@ -1,43 +1,120 @@
 ---
-import ProjectCard from '../ProjectCard.astro';
-import { PROJECTS, CATEGORY_LABELS, type ProjectCategory } from '../../data/site';
-const categories = Object.entries(CATEGORY_LABELS) as [ProjectCategory, string][];
-const count = (c: ProjectCategory) => PROJECTS.filter((p) => p.category === c).length;
+import Icon from '../Icon.astro';
+import ProjectFolder from '../ProjectFolder.astro';
+import { PROJECTS } from '../../data/site';
+import { withBase } from '../../utils/urls';
+
+const featured = PROJECTS.filter((p) => p.featured);
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<section id="realisations" class="section" aria-labelledby="realisations-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Réalisations</p>
-      <h2 id="realisations-title">Des projets livrés, documentés en études de cas</h2>
-      <p class="lead">Contexte, problème, solution, fonctionnalités et choix techniques : chaque projet est détaillé sur sa propre page.</p>
-    </div>
+<section id="realisations" class="section realisations" aria-labelledby="realisations-title">
+  <div class="container section-head">
+    <p class="eyebrow">Réalisations</p>
+    <h2 id="realisations-title">Des projets livrés, <span class="title-muted">documentés de bout en bout.</span></h2>
+  </div>
 
-    <div class="filters" role="group" aria-label="Filtrer les réalisations" data-filters>
-      <button type="button" class="filter" aria-pressed="true" data-filter="all">Tous <span class="filter__count">{PROJECTS.length}</span></button>
-      {categories.map(([key, label]) => (
-        <button type="button" class="filter" aria-pressed="false" data-filter={key}>{label} <span class="filter__count">{count(key)}</span></button>
-      ))}
-    </div>
-    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+  <div class:list={['stack', `stack--${featured.length}`]} data-stack>
+    <div class="container stack__stage">
+      <ol class="stack__cards">
+        {featured.map((p) => <li class="stack__card" data-stack-card><ProjectFolder project={p} /></li>)}
+      </ol>
 
-    <div class="projects" data-projects>
-      {PROJECTS.map((p) => <ProjectCard project={p} />)}
+      <nav class="stack__index" aria-label="Index des réalisations">
+        <ol>
+          {featured.map((p, i) => (
+            <li class:list={['entry', { 'is-active': i === 0 }]} data-stack-entry>
+              <button type="button" class="entry__name" aria-current={i === 0 ? 'true' : undefined}>
+                <span class="entry__check"><Icon name="check" size={20} /></span>{p.title}
+              </button>
+              <a class="entry__read" href={withBase(`realisations/${p.slug}/`)}>Lire<span class="visually-hidden"> l'étude de cas : {p.title}</span> <Icon name="arrow-right" size={18} /></a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <p class="stack__count" aria-hidden="true"><span data-stack-count>01</span> / {pad(featured.length)}</p>
     </div>
+  </div>
+
+  <div class="container stack__more">
+    <a class="btn btn-primary" href={withBase('realisations/')}>Voir toutes les réalisations <Icon name="arrow-right" size={18} /></a>
   </div>
 </section>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
-  .filter {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0.375rem 0.875rem;
-    border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-2);
-    font-size: var(--fs-sm); font-weight: 550; cursor: pointer;
+  .realisations { background: var(--bg); }
+  .stack__cards, .stack__index ol { list-style: none; }
+  .stack__index, .stack__count { display: none; }
+  .stack__more { display: flex; justify-content: center; margin-top: var(--space-7); }
+
+  /* Version de base (sans JavaScript ou sans animation) : liste ordinaire */
+  .stack__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-6); }
+
+  /* Mobile et tablette : chaque dossier se pose sur le précédent, qui dépasse de 8 px */
+  @media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+    .stack__cards { display: block; max-width: 640px; margin-inline: auto; }
+    .stack__card { position: sticky; top: calc(var(--header-h) + var(--shift, 0px)); }
+    .stack__card + .stack__card { margin-top: var(--space-6); }
+    .stack__card:nth-child(2) { --shift: 8px; }
+    .stack__card:nth-child(3) { --shift: 16px; }
+    .stack__card:nth-child(4) { --shift: 24px; }
+    .stack__card:nth-child(5) { --shift: 32px; }
+    .stack__card:nth-child(n + 6) { --shift: 40px; }
+    /* Liseré entre deux dossiers noirs superposés */
+    .stack__card :global(.folder) { filter: drop-shadow(0 -1px 0 var(--ink-border)); }
   }
-  .filter:hover { color: var(--text); border-color: var(--text-3); }
-  .filter[aria-pressed='true'] { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
-  .filter__count { font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.75; }
-  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
-  @media (max-width: 1024px) { .projects { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px) { .projects { grid-template-columns: 1fr; } }
+
+  /* Desktop : scène épinglée, dossiers à gauche et index à droite */
+  @media (min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .stack { --count: 5; height: calc(var(--count) * 75svh); }
+    :global(.js) .stack--3 { --count: 3; }
+    :global(.js) .stack--4 { --count: 4; }
+    :global(.js) .stack--6 { --count: 6; }
+    :global(.js) .stack__stage { position: sticky; top: 0; display: grid; grid-template-columns: 45% 1fr; align-items: center; gap: clamp(3rem, 7vw, 7rem); height: 100svh; }
+    /* Les dossiers voisins dépassent en haut et en bas ; le débord s'arrête aux limites de la scène */
+    :global(.js) .stack { overflow: clip; }
+    :global(.js) .stack__cards { display: grid; justify-items: start; align-items: center; height: 100%; padding-top: 1.5rem; }
+    :global(.js) .stack__card {
+      grid-area: 1 / 1; width: min(100%, 68svh); opacity: var(--opacity, 0); pointer-events: none;
+      transform: translateY(calc(var(--d, 1) * (92% + 1.5rem))) rotate(calc(var(--near, 1) * 1.5deg)) scale(calc(1 - var(--far, 1) * 0.1));
+    }
+    :global(.js) .stack__card:first-child { --d: 0; --near: 0; --far: 0; --opacity: 1; }
+    :global(.js) .stack__card:global(.is-active) { z-index: 1; pointer-events: auto; }
+
+    :global(.js) .stack__index { display: block; }
+    :global(.js) .stack__count {
+      display: block; position: absolute; z-index: 2; left: 0; bottom: 1.5rem; padding: 0.5rem 0.875rem; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow);
+      font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; font-variant-numeric: tabular-nums;
+    }
+    .entry {
+      display: flex; align-items: center; width: fit-content; min-height: clamp(56px, 9svh, 76px); padding-right: 0.5rem; border-radius: var(--radius-pill);
+      transform: translateX(var(--x, 0px)); transition: background-color var(--dur-pill) var(--ease);
+    }
+    .entry:global(.is-active) { background: var(--ink-card); --focus: var(--focus-on-ink); }
+    .entry__name {
+      display: inline-flex; align-items: center; gap: 0.625rem; min-height: 48px; padding: 0 1rem 0 1.5rem; border: 0; border-radius: var(--radius-pill); background: none; cursor: pointer;
+      color: var(--title-muted); font-size: clamp(1.75rem, 2.6vw, 2.375rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.1; white-space: nowrap; transition: color var(--dur-pill) var(--ease);
+    }
+    .entry__name:hover, .entry:global(.is-seen) .entry__name { color: var(--text); }
+    .entry:global(.is-active) .entry__name { color: var(--on-ink); cursor: default; }
+    .entry__check, .entry__read { display: none; }
+    .entry:global(.is-seen) .entry__check { display: block; }
+    .entry:global(.is-active) .entry__read {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 1rem; border-radius: var(--radius-pill); background: #fbf9fd; color: #0b0a0f; font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
+    }
+    .entry__read:hover { background: #e6e2eb; }
+  }
+
+  /* Seul le dossier actif montre son texte : sur ses voisins estompés, il serait illisible */
+  @media (min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .stack__card :global(:is(.folder__tab span, .folder__fact, .folder__stack, .folder__title, .folder__summary, .folder__link)) { opacity: 0; transition: opacity 240ms var(--ease); }
+    :global(.js) .stack__card:is(:global(.is-active), :first-child:not(:global([style]))) :global(:is(.folder__tab span, .folder__fact, .folder__stack, .folder__title, .folder__summary, .folder__link)) { opacity: 1; }
+  }
+
+  /* Petits portables : dossier plus étroit, pour tenir entre l'en-tête et le compteur */
+  @media (min-width: 1100px) and (min-height: 600px) and (max-height: 699px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .stack__card { width: min(100%, 60svh); }
+    :global(.js) .stack__count { bottom: 0.5rem; }
+  }
 </style>

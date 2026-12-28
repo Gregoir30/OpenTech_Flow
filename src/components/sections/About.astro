@@ -1,17 +1,24 @@
 ---
+import CareerFlow from '../CareerFlow.astro';
 import Icon from '../Icon.astro';
 import { withBase } from '../../utils/urls';
-import { CONTACT, EXPERIENCE, EDUCATION, SKILLS, TOOLS } from '../../data/site';
+import { CONTACT, EDUCATION } from '../../data/site';
 ---
 
 <section id="a-propos" class="section" aria-labelledby="apropos-title">
+  <div class="container section-head">
+    <p class="eyebrow">Parcours</p>
+    <h2 id="apropos-title">Mon parcours, <span class="title-muted">et ce que j'y ai construit.</span></h2>
+  </div>
+
+  <CareerFlow />
+
   <div class="container">
     <div class="about">
-      <div class="section-head about__intro">
-        <p class="eyebrow">À propos</p>
-        <h2 id="apropos-title">Grégoir SABA, fondateur d'OpenTech Flow</h2>
+      <div class="about__intro">
+        <h3>Grégoir SABA, fondateur d'OpenTech Flow</h3>
         <p class="lead">
-          Développeur web et mobile basé à Lomé, je suis diplômé d'une licence en sciences informatiques, option sécurité informatique (2026).
+          Développeur web et mobile basé à Lomé, je suis diplômé d'une licence en sécurité informatique (2026).
           Cette double compétence guide mon travail : des outils utiles au quotidien, conçus pour durer et pour protéger les données de ceux qui les utilisent.
         </p>
         <p>
@@ -27,93 +34,33 @@ import { CONTACT, EXPERIENCE, EDUCATION, SKILLS, TOOLS } from '../../data/site';
         </div>
       </div>
 
-      <div class="about__cols">
-        <div class="timeline-block">
-          <h3><Icon name="briefcase" size={20} /> Expérience</h3>
-          <ol class="timeline">
-            {EXPERIENCE.map((e) => (
-              <li>
-                <p class="timeline__period">{e.period}</p>
-                <p class="timeline__title">{e.title}</p>
-                <p class="timeline__org">{e.org}</p>
-                <p class="timeline__text">{e.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div class="timeline-block">
-          <h3><Icon name="graduation" size={20} /> Formation et certifications</h3>
-          <ol class="timeline">
-            {EDUCATION.map((e) => (
-              <li>
-                <p class="timeline__period">{e.period} <span class="timeline__kind">{e.kind}</span></p>
-                <p class="timeline__title">{e.title}</p>
-                <p class="timeline__org">{e.org}</p>
-                {e.text && <p class="timeline__text">{e.text}</p>}
-              </li>
-            ))}
-          </ol>
-        </div>
+      <div>
+        <h3>Formation et certifications</h3>
+        <ol class="education">
+          {EDUCATION.map((e) => (
+            <li>
+              <p class="education__meta"><span>{e.kind}</span> <span>{e.period}</span></p>
+              <p class="education__title">{e.title}</p>
+              <p class="education__org">{e.org}</p>
+              {e.text && <p class="education__text">{e.text}</p>}
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
-
-    <div class="skills" id="competences">
-      <h3 class="skills__title">Compétences techniques</h3>
-      <p class="muted small">Niveaux déclarés : Confirmé (utilisé en production), Avancé, Opérationnel (projets livrés), Intermédiaire. Valeurs sur 100 : auto-évaluation.</p>
-      <div class="skills__grid">
-        {SKILLS.map((g) => (
-          <div class="skills__group">
-            <h4>{g.group}</h4>
-            <dl>
-              {g.items.map((s) => (
-                <div class="skill">
-                  <dt>{s.name}</dt>
-                  <dd>{s.level} <span class="skill__value">{s.value}&nbsp;%</span></dd>
-                  <dd class="skill__bar" aria-hidden="true">
-                    <svg width="100%" height="6" preserveAspectRatio="none"><rect class="skill__track" width="100%" height="6" rx="3" /><rect class="skill__fill" width={`${s.value}%`} height="6" rx="3" /></svg>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
-      </div>
-      <ul class="tags skills__tools" aria-label="Outils">
-        {TOOLS.map((t) => <li class="tag">{t}</li>)}
-      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .about { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 1rem + 4vw, 5rem); }
-  .about__intro { margin-bottom: 0; }
-  .about__intro p:not(.eyebrow):not(.lead) { color: var(--text-2); }
-  .about__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); padding-top: var(--space-3); }
-  .about__cols { display: grid; gap: var(--space-7); }
-  .timeline-block h3 { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-5); }
-  .timeline-block h3 :global(svg) { color: var(--brand-text); }
-  .timeline { list-style: none; display: grid; gap: var(--space-5); border-left: 2px solid var(--border); padding-left: var(--space-5); }
-  .timeline li { position: relative; }
-  .timeline li::before { content: ''; position: absolute; left: calc(-1 * var(--space-5) - 7px); top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--brand); }
-  .timeline__period { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--brand-text); }
-  .timeline__kind { display: inline-block; margin-left: var(--space-2); padding: 0 0.5em; border: 1px solid var(--border); border-radius: 999px; font-family: var(--font-sans); color: var(--text-2); }
-  .timeline__title { font-weight: 700; }
-  .timeline__org { font-size: var(--fs-sm); color: var(--text-3); }
-  .timeline__text { font-size: var(--fs-sm); color: var(--text-2); margin-top: var(--space-1); }
-
-  .skills { margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1px solid var(--border); }
-  .skills__title { font-size: var(--fs-h3); margin-bottom: var(--space-2); }
-  .skills__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-top: var(--space-6); }
-  .skills__group h4 { font-size: var(--fs-sm); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-bottom: var(--space-3); font-weight: 500; }
-  dl { margin: 0; }
-  .skill { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-3); padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: var(--fs-sm); }
-  .skill__value { margin-left: var(--space-2); color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .skill dd.skill__bar { grid-column: 1 / -1; line-height: 0; }
-  .skill__track { fill: var(--surface-2); }
-  .skill__fill { fill: var(--brand); }
-  .skill dt { color: var(--text); }
-  .skill dd { margin: 0; color: var(--text-3); white-space: nowrap; }
-  .skills__tools { margin-top: var(--space-6); }
-  @media (max-width: 960px) { .about { grid-template-columns: 1fr; } .skills__grid { grid-template-columns: 1fr; } }
+  .about { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2.5rem, 1rem + 5vw, 6rem); margin-top: var(--space-8); }
+  .about__intro { display: grid; align-content: start; gap: var(--space-4); }
+  .about__intro p:not(.lead) { color: var(--text-2); }
+  .about__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); padding-top: var(--space-3); }
+  .about__actions .link-arrow { min-height: 44px; }
+  .education { list-style: none; margin-top: var(--space-4); }
+  .education li { padding-block: var(--space-4); border-top: 1px solid var(--border); }
+  .education__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-4); margin-bottom: var(--space-1); font-family: var(--font-mono); font-size: var(--fs-label); line-height: 1.6; color: var(--text-3); }
+  .education__title { font-weight: 600; line-height: 1.4; }
+  .education__org, .education__text { font-size: var(--fs-sm); color: var(--text-2); }
+  @media (max-width: 960px) { .about { grid-template-columns: 1fr; } }
 </style>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { PROJECTS, SITE } from '../../data/site';
+
+const path = 'realisations/';
+const title = 'Réalisations web, mobile et sécurité | OpenTech Flow';
+const description = 'Sites web, applications, sécurité et réseau : toutes les réalisations de Grégoir SABA, à Lomé, présentées en études de cas.';
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE.url}${path}#webpage`,
+    url: `${SITE.url}${path}`,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE.url}#website` },
+    inLanguage: 'fr',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: PROJECTS.length,
+      itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${path}${p.slug}/`, name: p.title })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${SITE.url}${path}` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <section class="all">
+    <div class="container">
+      <div class="section-head">
+        <Breadcrumb current="Réalisations" />
+        <h1>Toutes les réalisations, <span class="title-muted">en études de cas.</span></h1>
+        <p class="lead">Contexte, problème, solution, fonctionnalités et choix techniques : chaque projet est détaillé sur sa propre page.</p>
+      </div>
+      <ProjectGrid />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .all { padding-block: var(--space-7) var(--space-section); }
+</style>
