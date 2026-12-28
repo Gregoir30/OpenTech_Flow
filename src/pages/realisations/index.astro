@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import { PROJECTS, SITE } from '../../data/site';
-import { withBase } from '../../utils/urls';
 
 const path = 'realisations/';
 const title = 'Réalisations web, mobile et sécurité | OpenTech Flow';
@@ -37,12 +37,7 @@ const jsonLd = [
   <section class="all">
     <div class="container">
       <div class="section-head">
-        <nav aria-label="Fil d'Ariane" class="crumbs">
-          <ol>
-            <li><a href={withBase('')}>Accueil</a></li>
-            <li aria-current="page">Réalisations</li>
-          </ol>
-        </nav>
+        <Breadcrumb current="Réalisations" />
         <h1>Toutes les réalisations, <span class="title-muted">en études de cas.</span></h1>
         <p class="lead">Contexte, problème, solution, fonctionnalités et choix techniques : chaque projet est détaillé sur sa propre page.</p>
       </div>
@@ -53,8 +48,4 @@ const jsonLd = [
 
 <style>
   .all { padding-block: var(--space-7) var(--space-section); }
-  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--fs-sm); color: var(--text-3); }
-  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--border-strong); }
-  .crumbs li { display: inline-flex; align-items: center; min-height: 44px; }
-  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); }
 </style>

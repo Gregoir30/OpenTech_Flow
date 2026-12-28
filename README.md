@@ -26,7 +26,7 @@ src/
   data/westAfrica.ts       carte de l'Afrique de l'Ouest en points (Natural Earth, domaine public)
   layouts/BaseLayout.astro  balises SEO, Open Graph, données structurées communes, thème
   components/
-    Header, Footer, Icon, LogoMark, CareerFlow, ProjectCard, ProjectFolder, ProjectGrid
+    Header, Footer, Breadcrumb, Icon, LogoMark, CareerFlow, ProjectCard, ProjectFolder, ProjectGrid
     sections/              une section de la page d'accueil par fichier
   pages/
     index.astro            accueil

@@ -296,6 +296,7 @@ export interface Project {
   results?: string[];
   image: string;
   imageAlt: string;
+  /** Vrai si l'image n'est pas une capture du projet lui-même : la légende le précise */
   imageIsIllustration?: boolean;
   /** Secteur d'activité du client */
   sector?: string;
@@ -488,7 +489,8 @@ export const PROJECTS: Project[] = [
     features: ['pare-feu UFW', 'authentification SSH par clés', 'Fail2Ban', 'certificats Let’s Encrypt'],
     stack: ['Linux', 'UFW', 'Fail2Ban', 'Nginx', 'Docker'],
     image: 'securite.png',
-    imageAlt: 'Illustration de la sécurisation d’un serveur Linux',
+    imageAlt: 'Schéma d’illustration : un pare-feu entre Internet et le réseau d’une entreprise',
+    imageIsIllustration: true,
   },
   {
     slug: 'analyse-wireshark',
@@ -502,7 +504,8 @@ export const PROJECTS: Project[] = [
     features: ['capture de trafic', 'détection des protocoles en clair', 'recommandations de sécurisation'],
     stack: ['Wireshark', 'TCP/IP'],
     image: 'reseau.png',
-    imageAlt: "Capture d'une analyse de trafic dans Wireshark",
+    imageAlt: "Schéma d'un réseau d'entreprise sur deux étages, dans Cisco Packet Tracer",
+    imageIsIllustration: true,
   },
   {
     slug: 'gestionnaire-de-projets',
@@ -516,7 +519,8 @@ export const PROJECTS: Project[] = [
     features: ['tableau Kanban', 'attribution des tâches', 'messagerie en temps réel'],
     stack: ['JavaScript', 'Node.js', 'Socket.io'],
     image: 'project.png',
-    imageAlt: "Capture du gestionnaire de projets",
+    imageAlt: "Exemple de planning dans Microsoft Project, à titre d'illustration",
+    imageIsIllustration: true,
   },
   {
     slug: 'php-adventure',

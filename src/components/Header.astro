@@ -87,7 +87,7 @@ const links = [
     transition: color var(--dur-pill) var(--ease);
   }
   .nav__link:hover { color: var(--text); }
-  .nav__link[aria-current='true'] { color: var(--on-ink); background: var(--ink-card); }
+  .nav__link[aria-current='true'] { color: var(--pill-fg); background: var(--pill-bg); }
   .nav__foot { display: none; }
 
   .site-header__actions { justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
@@ -108,7 +108,7 @@ const links = [
     :global(.no-js) .nav__list, :global(.no-js) .brand { background: color-mix(in srgb, var(--surface) 85%, transparent); box-shadow: var(--shadow); }
     .nav__list:global(.has-pill) .nav__link[aria-current='true'] { background: none; }
     .nav__list:global(.has-pill)::before, .nav__list:global(.has-pill)::after, .nav__list:global(.has-pill) li:first-child::before {
-      content: ''; position: absolute; z-index: -1; top: 4px; left: 0; height: var(--pill-h); background: var(--ink-card);
+      content: ''; position: absolute; z-index: -1; top: 4px; left: 0; height: var(--pill-h); background: var(--pill-bg);
       transition: transform var(--dur-pill) var(--ease);
     }
     .nav__list:global(.has-pill)::before, .nav__list:global(.has-pill)::after { width: var(--pill-h); border-radius: 50%; }

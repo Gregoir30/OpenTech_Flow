@@ -1,35 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import { CONTACT, SITE } from '../data/site';
+
+const updated = new Date(SITE.lastUpdate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <BaseLayout title="Confidentialité | OpenTech Flow" description="Comment OpenTech Flow traite les informations que vous transmettez via ce site." path="confidentialite/">
-  <section class="section">
-    <div class="container prose">
-      <p class="eyebrow">Confidentialité</p>
-      <h1>Vos données, en toute transparence</h1>
+  <div class="privacy container">
+    <div class="section-head">
+      <Breadcrumb current="Confidentialité" />
+      <h1>Vos données, <span class="title-muted">en toute transparence.</span></h1>
       <p class="lead">Ce site est volontairement sobre : il ne crée pas de compte, ne dépose pas de cookie publicitaire et ne stocke pas vos messages.</p>
+    </div>
 
+    <section>
       <h2>Formulaire de contact</h2>
       <p>Le formulaire prépare un message dans WhatsApp ou dans votre messagerie électronique. Aucune donnée n'est envoyée à un serveur d'OpenTech Flow : c'est vous qui choisissez d'envoyer le message. Les informations reçues (nom, email, téléphone, description du projet) servent uniquement à répondre à votre demande et ne sont ni revendues ni cédées.</p>
-
+    </section>
+    <section>
       <h2>Mesure d'audience</h2>
-      <p>Le site prépare des événements de mesure (clics sur les boutons de contact, par exemple) destinés à un éventuel outil de mesure d'audience. À la date du {new Date(SITE.lastUpdate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}, aucun outil de ce type n'est activé.</p>
-
+      <p>Le site prépare des événements de mesure (clics sur les boutons de contact, par exemple) destinés à un éventuel outil de mesure d'audience. À la date du {updated}, aucun outil de ce type n'est activé.</p>
+    </section>
+    <section>
       <h2>Stockage local</h2>
-      <p>Votre choix de thème (clair ou sombre) est enregistré dans votre navigateur. Il n'est jamais transmis.</p>
-
+      <p>Deux informations sont enregistrées dans votre navigateur : votre choix de thème (clair ou sombre) et, sur téléphone, le fait que la proposition d'ajout à vos contacts a déjà été affichée. Elles ne sont jamais transmises.</p>
+    </section>
+    <section>
       <h2>Hébergement</h2>
       <p>Le site est hébergé par GitHub Pages (GitHub, Inc.), qui peut enregistrer des journaux techniques de connexion, comme l'adresse IP, pour assurer la sécurité du service.</p>
-
+    </section>
+    <section>
       <h2>Vos droits</h2>
       <p>Vous pouvez demander l'accès à vos informations, leur correction ou leur suppression en écrivant à <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .prose { max-width: 720px; display: grid; gap: var(--space-4); }
-  .prose h2 { font-size: var(--fs-h3); margin-top: var(--space-5); }
-  .prose p:not(.eyebrow):not(.lead) { color: var(--text-2); }
+  .privacy { padding-block: var(--space-7) var(--space-section); }
+  section { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--space-3) var(--space-7); padding-block: var(--space-6); border-top: 1px solid var(--border-strong); }
+  section:last-child { border-bottom: 1px solid var(--border-strong); }
+  h2 { font-size: var(--fs-h3); letter-spacing: -0.03em; line-height: 1.15; }
+  section p { max-width: 65ch; color: var(--text-2); }
+  section a { overflow-wrap: anywhere; }
+  @media (max-width: 800px) { section { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -25,6 +25,8 @@
   --on-ink: #fbf9fd;
   --on-ink-2: #b9b5c2;
   --ink-border: #2a2833;
+  --pill-bg: var(--ink-card); /* onglet actif du menu */
+  --pill-fg: var(--on-ink);
 
   /* Marque */
   --brand: #00bcd4;       /* barre de progression, point actif */
@@ -99,6 +101,8 @@
   --on-ink: #f6f4f9;
   --on-ink-2: #c2becb;
   --ink-border: #403d4b;
+  --pill-bg: #f6f4f9;     /* clair : --ink-card se confond avec le fond du menu */
+  --pill-fg: #0b0a0f;
   --brand-text: #22d3ee;
   --brand-soft: #1e1c26;
   --focus: #22d3ee;
