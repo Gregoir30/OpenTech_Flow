@@ -18,6 +18,7 @@
     "@fontsource-variable/inter-tight": "^6.0.1",
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "astro": "^7.3.8",
+    "cobe": "^2.2.1",
     "lucide-static": "^1.87.0"
   },
   "description": "Site vitrine d'OpenTech Flow (Grégoir SABA) : Astro, statique, publié sur GitHub Pages.",

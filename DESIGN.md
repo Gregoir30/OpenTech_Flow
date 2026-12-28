@@ -226,9 +226,9 @@ La référence montre des témoignages. Le site n'en possède aucun de vérifiab
 
 **Titre** : « Des organisations d'ici, » puis « des outils en ligne. »
 
-- fond : globe centré sur l'Afrique, terres en points, entièrement visible entre les cartes, avec un point plus grand et un libellé mono sur Lomé ;
+- fond : globe en volume, terres en points, entièrement visible entre les cartes, avec un point plus grand et un libellé mono sur Lomé ; il fait un tour complet, puis se balance autour de Lomé, et se laisse tourner à la main ; un clic l'arrête ou le relance ; version fixe sans animation ;
 - quatre cartes de type instantané : visuel du projet, nom du client, secteur, besoin en une phrase, lien vers le site ;
-- chaque carte entre en grand au centre, inclinée de 3 à 5 degrés, puis rejoint sa place, reliée à Lomé par un fil en pointillés ;
+- chaque carte entre en grand au centre, inclinée de 3 à 5 degrés, puis rejoint sa place, reliée à Lomé par un fil en pointillés qui suit la rotation et s'efface quand la ville passe derrière ;
 - fil et épingle prennent une couleur propre à chaque client.
 
 L'animation se déclenche à l'entrée dans l'écran, sans épingler la section. Sur mobile, les cartes forment un carrousel natif (`scroll-snap`).
