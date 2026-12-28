@@ -32,7 +32,7 @@ src/
     realisations/index     toutes les réalisations, avec filtres
     realisations/[slug]    une étude de cas générée par réalisation
     confidentialite.astro  politique de confidentialité
-    404.astro              page d'erreur servie par GitHub Pages
+    404.astro              page d'erreur et tunnel de vente, servie par GitHub Pages
     sitemap.xml.ts         sitemap généré depuis les données
   scripts/                 modules TypeScript (thème, menu, filtres, estimateur, contact, console)
   styles/                  tokens.css (couleurs, typographie), fonts.css, base.css, components.css
