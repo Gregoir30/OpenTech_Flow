@@ -15,7 +15,7 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | Capture de la plateforme de vidéo à la demande | Logo d'une marque tierce masqué | Facultatif : fournir une nouvelle capture |
 | TopClean : description et technologies | Établies à partir du site public (Laravel, Livewire, Bootstrap, Google Tag Manager, formulaire de devis) | Confirmer le rôle de Grégoir et les technologies |
 | Niveaux de compétence | Repris de l'ancien site, sans pourcentage | Ajuster si nécessaire |
-| Docker, Nginx, Git, Wireshark et Burp Suite | Affichés dans le cadran des outils sans niveau, car aucun n'a été déclaré | Indiquer un niveau dans `SKILLS`, puis le relier dans `TOOLBOX` |
+| Docker, Nginx, Git, Wireshark et Burp Suite | Intermédiaire pour Nginx, Git et Wireshark ; débutant pour Docker et Burp Suite | Ajuster si nécessaire (`level` dans `TOOLBOX`) |
 | INNOVE CORP : technologies | Ancien site : React, Tailwind, Netlify ; affiché : Laravel, Blade, Livewire | Confirmer |
 | ETTIAM : technologies | Ancien site : HTML, CSS, JavaScript ; affiché : PHP, Bootstrap 5 | Confirmer |
 | ETTIAM : adresse | Le site d'ETTIAM déclare `ettiam.com` comme adresse canonique mais ses liens pointent vers `ettiam.net` | Corriger sur le site d'ETTIAM |

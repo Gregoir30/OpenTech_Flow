@@ -13,7 +13,7 @@ const logo = (id: string) => {
 const levels = new Map(SKILLS.flatMap((g) => g.items.map((s) => [s.name, s.level] as const)));
 // Niveau déclaré uniquement : un outil sans niveau dans SKILLS n'en affiche pas
 const others = TOOLS.filter((name) => !TOOLBOX.some((t) => t.name === name));
-const tools = TOOLBOX.map((t) => ({ ...t, level: t.skill ? levels.get(t.skill) : undefined }));
+const tools = TOOLBOX.map((t) => ({ ...t, level: t.skill ? levels.get(t.skill) : t.level }));
 ---
 
 <section id="competences" class="section tools" aria-labelledby="competences-title">
@@ -38,7 +38,7 @@ const tools = TOOLBOX.map((t) => ({ ...t, level: t.skill ? levels.get(t.skill) :
               <span class="tool__logo"><img src={logo(t.id)} alt="" width="32" height="32" loading="lazy" decoding="async" /></span>
               <span class="tool__text">
                 <strong data-tool-name>{t.name}</strong>
-                <span class="tool__meta" data-tool-meta>{t.domain}{t.level && `\u00a0; niveau déclaré\u00a0: ${t.level.toLocaleLowerCase('fr')}`}</span>
+                <span class="tool__meta" data-tool-meta>{t.domain}{t.level && `\u00a0; niveau\u00a0: ${t.level.toLocaleLowerCase('fr')}`}</span>
               </span>
               <button type="button" class="tool__pick" aria-pressed={i === 0 ? 'true' : 'false'}><span class="visually-hidden">Détails : {t.name}</span></button>
             </div>
@@ -50,7 +50,7 @@ const tools = TOOLBOX.map((t) => ({ ...t, level: t.skill ? levels.get(t.skill) :
     <div class="dial__panel">
       <div class="dial__card on-ink" aria-live="polite">
         <p class="dial__name" data-dial-name>{tools[0].name}</p>
-        <p class="dial__meta" data-dial-meta>{tools[0].domain}{tools[0].level && `\u00a0; niveau déclaré\u00a0: ${tools[0].level.toLocaleLowerCase('fr')}`}</p>
+        <p class="dial__meta" data-dial-meta>{tools[0].domain}{tools[0].level && `\u00a0; niveau\u00a0: ${tools[0].level.toLocaleLowerCase('fr')}`}</p>
       </div>
       <button type="button" class="dial__pause" data-dial-pause>
         <span class="dial__on"><Icon name="pause" size={18} /> Arrêter la rotation</span>

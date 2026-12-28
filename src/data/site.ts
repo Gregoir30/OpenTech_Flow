@@ -177,9 +177,9 @@ export const TOOLS = ['Git et GitHub', 'GitHub Actions', 'Docker', 'Nginx', 'Wir
 
 /**
  * Les seize outils du cadran. `id` : fichier de src/assets/tools ;
- * `skill` : ligne de SKILLS qui donne le niveau déclaré (absente si aucun niveau n'a été déclaré).
+ * `skill` : ligne de SKILLS qui donne le niveau déclaré ; à défaut, `level` donne le niveau de l'outil.
  */
-export const TOOLBOX: { id: string; name: string; domain: string; skill?: string }[] = [
+export const TOOLBOX: { id: string; name: string; domain: string; skill?: string; level?: string }[] = [
   { id: 'laravel', name: 'Laravel', domain: 'Développement web', skill: 'PHP et Laravel' },
   { id: 'php', name: 'PHP', domain: 'Développement web', skill: 'PHP et Laravel' },
   { id: 'mysql', name: 'MySQL', domain: 'Bases de données', skill: 'Bases de données (MySQL, PostgreSQL)' },
@@ -190,12 +190,12 @@ export const TOOLBOX: { id: string; name: string; domain: string; skill?: string
   { id: 'flutter', name: 'Flutter', domain: 'Mobile', skill: 'Flutter et Dart' },
   { id: 'firebase', name: 'Firebase', domain: 'Mobile', skill: 'Firebase (Auth, Firestore, Storage)' },
   { id: 'tailwindcss', name: 'Tailwind CSS', domain: 'Développement web', skill: 'HTML, CSS et Tailwind CSS' },
-  { id: 'docker', name: 'Docker', domain: 'Systèmes et serveurs' },
-  { id: 'nginx', name: 'Nginx', domain: 'Systèmes et serveurs' },
-  { id: 'git', name: 'Git', domain: 'Gestion de versions' },
+  { id: 'docker', name: 'Docker', domain: 'Systèmes et serveurs', level: 'Débutant' },
+  { id: 'nginx', name: 'Nginx', domain: 'Systèmes et serveurs', level: 'Intermédiaire' },
+  { id: 'git', name: 'Git', domain: 'Gestion de versions', level: 'Intermédiaire' },
   { id: 'linux', name: 'Linux', domain: 'Systèmes et serveurs', skill: 'Administration Linux (Debian, Ubuntu)' },
-  { id: 'wireshark', name: 'Wireshark', domain: 'Sécurité et réseaux' },
-  { id: 'burpsuite', name: 'Burp Suite', domain: 'Sécurité et réseaux' },
+  { id: 'wireshark', name: 'Wireshark', domain: 'Sécurité et réseaux', level: 'Intermédiaire' },
+  { id: 'burpsuite', name: 'Burp Suite', domain: 'Sécurité et réseaux', level: 'Débutant' },
 ];
 
 /* ─── Parcours ───────────────────────────────────────────── */
