@@ -134,6 +134,7 @@ export function initGlobe() {
       });
       draw(look());
       update();
+      new ResizeObserver(() => { measure(); if (size) draw({ width: size, height: size }); }).observe(root);
     } catch {
       loading = false; // le dessin fixe reste en place
     }
@@ -164,7 +165,6 @@ export function initGlobe() {
 
   motion.addEventListener('change', () => { update(); if (visible) load(); });
   new MutationObserver(() => draw(look())).observe(document.documentElement, { attributeFilter: ['data-theme'] });
-  new ResizeObserver(() => { measure(); if (size) draw({ width: size, height: size }); }).observe(root);
 
   const near = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) { near.disconnect(); load(); }
