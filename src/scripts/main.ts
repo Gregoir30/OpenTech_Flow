@@ -7,6 +7,8 @@ import { initFilters } from './filters';
 import { initEstimator } from './estimator';
 import { initContact } from './contact';
 import { initConsole } from './console';
+import { initServices } from './services';
+import { initCareerFlow } from './careerFlow';
 import { initProjectStack } from './projectStack';
 import { initLetterRoll } from './letterRoll';
 import { initContactPrompt } from './contactPrompt';
@@ -23,6 +25,8 @@ initContact();
 initConsole();
 initLetterRoll();
 initProjectStack();
+initServices();
+initCareerFlow();
 initContactPrompt();
 
 // Suivi générique des clics sur les éléments marqués data-track

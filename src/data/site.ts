@@ -176,12 +176,25 @@ export const TOOLS = ['Git et GitHub', 'GitHub Actions', 'Docker', 'Nginx', 'Wir
 
 /* ─── Parcours ───────────────────────────────────────────── */
 
-export const EXPERIENCE = [
+export interface Experience {
+  period: string;
+  start: string;
+  title: string;
+  org: string;
+  /** Nom court, pour les onglets et le texte alternatif du logo */
+  short: string;
+  /** Logo fourni par l'organisation ; à défaut, le symbole d'OpenTech Flow */
+  logo?: 'dtc' | 'emge';
+  text: string;
+}
+
+export const EXPERIENCE: Experience[] = [
   {
     period: '2021 à aujourd’hui',
     start: '2021',
     title: 'Développeur web et mobile indépendant',
     org: 'OpenTech Flow, Lomé',
+    short: 'OpenTech Flow',
     text: "Sites et applications pour des organisations de Lomé (INNOVE CORP, ETTIAM, Business Connect, TopClean), applications Flutter, sécurisation de serveurs et maintenance informatique.",
   },
   {
@@ -189,6 +202,8 @@ export const EXPERIENCE = [
     start: '2022-09',
     title: "Enseignant d'informatique",
     org: 'Complexe scolaire bilingue E.M.G.E, Vakpossito (Lomé)',
+    short: 'E.M.G.E',
+    logo: 'emge',
     text: "Enseignement de l'informatique aux élèves du primaire et du collège.",
   },
   {
@@ -196,6 +211,8 @@ export const EXPERIENCE = [
     start: '2025-05',
     title: 'Stagiaire développeur web',
     org: 'Darollo Technologies Corporation (DTC), Lomé',
+    short: 'DTC',
+    logo: 'dtc',
     text: "Développement d'une application web au département informatique, de la conception des interfaces à l'intégration des principales fonctionnalités et aux tests techniques.",
   },
 ];

@@ -25,7 +25,7 @@ src/
   data/site.ts             contenu du site : coordonnées, offres, parcours, réalisations, FAQ
   layouts/BaseLayout.astro  balises SEO, Open Graph, données structurées communes, thème
   components/
-    Header, Footer, Icon, LogoMark, ProjectCard, ProjectFolder, ProjectGrid
+    Header, Footer, Icon, LogoMark, CareerFlow, ProjectCard, ProjectFolder, ProjectGrid
     sections/              une section de la page d'accueil par fichier
   pages/
     index.astro            accueil

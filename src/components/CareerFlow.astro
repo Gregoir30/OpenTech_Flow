@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import LogoMark from './LogoMark.astro';
+import portrait from '../assets/portrait-hero.png';
+import dtc from '../assets/entreprises/DTC.png';
+import emge from '../assets/entreprises/emge-embleme.png';
+import { EXPERIENCE, SITE } from '../data/site';
+
+/**
+ * Schéma du parcours. Une seule structure HTML, trois présentations :
+ * liste ordinaire (base, sans JavaScript ou sans animation), onglets (mobile), scène épinglée (desktop).
+ */
+const logos = { dtc, emge };
+const pad = (n: number) => String(n).padStart(2, '0');
+// Hauteur du centre de chaque carte, sur 400 (voir grid-template-rows de .step__facts)
+const curves = [35.6, 120.9, 206.2, 325.3];
+---
+
+<div class:list={['flow', `flow--${EXPERIENCE.length}`]} data-flow>
+  <div class="container flow__stage">
+    <div class="flow__tabs" role="group" aria-label="Choisir une expérience">
+      {EXPERIENCE.map((e, i) => (
+        <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-flow-tab>
+          <span class="flow__thumb">{e.logo ? <Image src={logos[e.logo]} alt="" width={80} loading="lazy" /> : <LogoMark size={28} />}</span>
+          <span>{e.short}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="flow__scene">
+      <svg class="flow__curves" viewBox="0 0 160 400" fill="none" aria-hidden="true">
+        {curves.map((y) => <path d={`M4 ${y}C96 ${y} 72 200 160 200`} pathLength="1" data-flow-line />)}
+        {curves.map((y) => <circle cx="4" cy={y} r="3" />)}
+      </svg>
+      <div class="flow__portrait">
+        <svg class="flow__ring" viewBox="0 0 220 220" fill="none" aria-hidden="true"><circle cx="110" cy="110" r="108" /></svg>
+        <Image src={portrait} alt={`Portrait de ${SITE.owner}`} widths={[240, 480]} sizes="180px" loading="lazy" />
+      </div>
+      <svg class="flow__link" viewBox="0 0 100 2" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 1H100" pathLength="1" data-flow-line /></svg>
+
+      <ol class="flow__steps">
+        {EXPERIENCE.map((e, i) => (
+          <li class:list={['step', { 'is-active': i === 0 }]} data-flow-step>
+            <dl class="step__facts">
+              <div><dt>Rôle</dt><dd class="step__role">{e.title}</dd></div>
+              <div><dt>Organisation</dt><dd>{e.org}</dd></div>
+              <div><dt>Période</dt><dd>{e.period}</dd></div>
+              <div><dt>Mission</dt><dd>{e.text}</dd></div>
+            </dl>
+            <div class:list={['step__logo', { 'step__logo--own': !e.logo }]}>
+              {e.logo ? <Image src={logos[e.logo]} alt={`Logo : ${e.short}`} widths={[160, 320]} sizes="180px" loading="lazy" /> : <LogoMark size={104} />}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="flow__foot" aria-hidden="true">
+      <span class="flow__bar"><span></span></span>
+      <p><span data-flow-count>01</span> / {pad(EXPERIENCE.length)}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .flow__steps { list-style: none; }
+  .flow__tabs, .flow__curves, .flow__link, .flow__portrait, .flow__foot { display: none; }
+  dl, dd { margin: 0; }
+  dt { margin-bottom: 0.25rem; font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.12em; line-height: 1.4; text-transform: uppercase; color: var(--text-3); }
+  dd { color: var(--text-2); font-size: var(--fs-sm); line-height: 1.45; }
+  .step__role { color: var(--text); font-weight: 600; }
+
+  /* Pastille blanche : les logos fournis ont un fond blanc, dans les deux thèmes */
+  .step__logo { display: grid; place-items: center; overflow: hidden; width: 180px; height: 180px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; }
+  .step__logo :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .step__logo--own { background: var(--surface); color: var(--text); }
+
+  /* ── Base : liste ordinaire ── */
+  .flow__steps { display: grid; }
+  .step { display: grid; grid-template-columns: 180px 1fr; align-items: start; gap: var(--space-6); padding-block: var(--space-6); border-top: 1px solid var(--border-strong); }
+  .step__logo { order: -1; }
+  .step__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  .step__facts > :last-child { grid-column: 1 / -1; }
+  @media (max-width: 760px) {
+    .step { grid-template-columns: 1fr; gap: var(--space-5); }
+    .step__logo { width: 96px; height: 96px; border-radius: var(--radius); }
+    .step__logo :global(.logo-mark) { width: 56px; height: 56px; }
+    .step__facts { grid-template-columns: 1fr; gap: var(--space-4); }
+  }
+
+  .flow__portrait :global(img) { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+
+  /* ── Mobile et tablette : onglets ── */
+  @media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .flow__tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); max-width: 640px; margin: 0 auto var(--space-6); }
+    .flow__tabs button {
+      display: grid; justify-items: center; align-content: start; gap: var(--space-2); min-width: 0; padding: 0.625rem 0.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+      color: var(--text-2); font-size: var(--fs-xs); font-weight: 600; line-height: 1.25; cursor: pointer; transition: background-color var(--dur-pill) var(--ease), color var(--dur-pill) var(--ease);
+    }
+    .flow__tabs button[aria-pressed='true'] { border-color: var(--ink-card); background: var(--ink-card); color: var(--on-ink); }
+    .flow__thumb { display: grid; place-items: center; overflow: hidden; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0b0a0f; }
+    .flow__thumb :global(img) { width: 100%; height: 100%; object-fit: contain; }
+
+    :global(.js) .flow__scene { position: relative; max-width: 640px; margin-inline: auto; }
+    :global(.js) .flow__portrait { position: absolute; display: block; top: 0; left: 0; width: 104px; height: 104px; padding: 6px; }
+    .flow__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+    :global(.js) .step { display: none; padding: 0; border: 0; gap: var(--space-6); grid-template-columns: 1fr; }
+    :global(.js) .step.is-active { display: grid; animation: step-in var(--dur-pill) var(--ease); }
+    :global(.js) .step__logo { position: relative; justify-self: end; width: 104px; height: 104px; border-radius: var(--radius); }
+    .step__logo :global(.logo-mark) { width: 60px; height: 60px; }
+    :global(.js) .step::before { content: ''; position: absolute; top: 52px; left: 116px; right: 116px; border-top: 2px dotted var(--border-strong); }
+    /* Cartes reliées par un filet vertical */
+    :global(.js) .step__facts { position: relative; grid-template-columns: 1fr; gap: var(--space-3); padding-left: var(--space-5); border-left: 1px solid var(--border-strong); }
+    :global(.js) .step__facts > div { position: relative; padding: 0.875rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    :global(.js) .step__facts > div::before { content: ''; position: absolute; top: 1.25rem; left: calc(-1 * var(--space-5) - 5px); width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+  }
+  @keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
+
+  .flow__ring circle { stroke: var(--border-strong); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+
+  /* ── Desktop : scène épinglée ── */
+  @media (min-width: 1100px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .flow { --count: 3; height: calc(var(--count) * 85svh); }
+    :global(.js) .flow--2 { --count: 2; }
+    :global(.js) .flow--4 { --count: 4; }
+    :global(.js) .flow--5 { --count: 5; }
+    :global(.js) .flow__stage { position: sticky; top: 0; display: grid; align-content: center; gap: var(--space-6); height: 100svh; padding-top: calc(var(--header-h) - 1rem); }
+    :global(.js) .flow__scene, :global(.js) .flow__steps { --h: min(66svh, 560px); display: grid; grid-template-columns: 33% calc(var(--h) * 0.4) 220px 1fr 180px; align-items: center; }
+    :global(.js) .flow__scene > * { grid-row: 1; }
+    :global(.js) .flow__curves { display: block; grid-column: 2; width: 100%; height: var(--h); }
+    :global(.js) .flow__portrait { position: relative; display: block; grid-column: 3; width: 220px; height: 220px; padding: 14px; }
+    .flow__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(calc(var(--flow, 0) * 240deg)); }
+    :global(.js) .flow__link { display: block; grid-column: 4; width: 100%; height: 2px; }
+    .flow__curves path, .flow__link path { stroke: var(--text-3); stroke-width: 1.5; stroke-dasharray: 1; }
+    .flow__curves circle { fill: var(--text); }
+
+    :global(.js) .flow__steps { grid-column: 1 / -1; }
+    :global(.js) .step { display: contents; }
+    :global(.js) .step__facts {
+      grid-area: 1 / 1; align-self: center; grid-template-columns: 1fr; grid-template-rows: 17.79% 20.46% 17.79% 37.36%; align-content: space-between; gap: 0; height: var(--h);
+      opacity: 0; transition: opacity var(--dur-pill) var(--ease);
+    }
+    :global(.js) .step__facts > div {
+      display: flex; flex-direction: column; justify-content: center; grid-column: 1; padding: 0.5rem 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1px 2px rgb(11 10 15 / 0.05);
+    }
+    :global(.js) .step__logo {
+      grid-area: 1 / 5; order: 0; opacity: 0; transform: translateY(60px); box-shadow: var(--shadow);
+      transition: opacity var(--dur-pill) var(--ease), transform 600ms var(--ease);
+    }
+    :global(.js) .step.is-past .step__logo { transform: translateY(-60px); }
+    :global(.js) .step.is-active .step__facts { opacity: 1; z-index: 1; }
+    :global(.js) .step.is-active .step__logo { opacity: 1; transform: none; }
+
+    :global(.js) .flow__foot { display: flex; align-items: center; gap: var(--space-5); font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+    /* Compteur à gauche : le bouton WhatsApp flottant occupe le coin droit */
+    .flow__foot p { order: -1; }
+    .flow__bar { flex: 1; height: 1px; background: var(--border-strong); }
+    .flow__bar span { display: block; height: 2px; background: var(--text); transform: scaleX(var(--flow, 0)); transform-origin: 0 50%; }
+  }
+</style>
