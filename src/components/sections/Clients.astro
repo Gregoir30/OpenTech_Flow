@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { CLIENT_PROJECTS, CONTACT } from '../../data/site';
-import { WEST_AFRICA_DOTS } from '../../data/westAfrica';
+import { GLOBE_GRID, GLOBE_LAND } from '../../data/globe';
 import { projectImage } from '../../utils/projectImages';
 
 // Départ des fils (coin intérieur de chaque carte), en % de la largeur entre la carte et Lomé
@@ -22,10 +22,13 @@ const threads = [
 
   <div class="container">
     <div class="board" data-clients>
-      <svg class="board__map" viewBox="0 -100 1000 860" fill="none" aria-hidden="true">
-        <path d={WEST_AFRICA_DOTS} />
-        <circle class="board__halo" cx="500" cy="430" r="15" />
-        <circle class="board__lome" cx="500" cy="430" r="8" />
+      <svg class="board__map" viewBox="190 90 620 620" fill="none" aria-hidden="true">
+        <circle class="globe__sea" cx="500" cy="400" r="300" />
+        <path class="globe__grid" d={GLOBE_GRID} />
+        <path class="globe__land" d={GLOBE_LAND} />
+        <circle class="globe__edge" cx="500" cy="400" r="300" />
+        <circle class="board__halo" cx="500" cy="430" r="17" />
+        <circle class="board__lome" cx="500" cy="430" r="9" />
         <text x="500" y="474" text-anchor="middle">{CONTACT.city}</text>
       </svg>
       {threads.slice(0, CLIENT_PROJECTS.length).map((t, i) => (
@@ -61,11 +64,14 @@ const threads = [
 <style>
   .clients { overflow: clip; }
   .board__cards { list-style: none; }
-  .board__map path { stroke: var(--border-strong); stroke-width: 7; stroke-linecap: round; }
+  .globe__sea { fill: var(--surface); }
+  .globe__grid { stroke: var(--border-strong); stroke-width: 1; }
+  .globe__land { stroke: var(--text-3); stroke-width: 9; stroke-linecap: round; }
+  .globe__edge { stroke: var(--text); stroke-width: 2; }
   .board__halo { fill: var(--surface); stroke: var(--violet); stroke-width: 2; }
   .board__lome { fill: var(--violet); }
   :global([data-theme='dark']) .board__halo { stroke: #c99bd3; }
-  .board__map text { fill: var(--text); stroke: var(--bg); stroke-width: 6; paint-order: stroke; font-family: var(--font-mono); font-size: 17px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .board__map text { fill: var(--text); stroke: var(--surface); stroke-width: 10; paint-order: stroke; font-family: var(--font-mono); font-size: 20px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 
   /* Une couleur par client, pour le fil et l'épingle */
   .tone-1 { --tone: #2563eb; }
@@ -73,7 +79,7 @@ const threads = [
   .tone-3 { --tone: #dc2626; }
   .tone-4 { --tone: #15803d; }
   .thread { display: none; }
-  .thread path { stroke: var(--tone); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .thread path { stroke: var(--tone); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
   .snap article { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
   .snap :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--radius-sm); }
@@ -90,8 +96,8 @@ const threads = [
 
   /* ── Mobile et tablette : carte, puis carrousel natif ── */
   @media (max-width: 1099px) {
-    .board__map { width: 100%; max-width: 620px; margin: 0 auto calc(-0.2 * min(100vw, 620px)); }
-    .board__map text { font-size: 34px; }
+    .board__map { display: block; width: 100%; max-width: 480px; margin: 0 auto var(--space-5); }
+    .board__map text { font-size: 30px; }
     .board__cards {
       display: flex; gap: var(--space-4); margin-inline: calc(-1 * var(--gutter)); padding: var(--space-4) var(--gutter) var(--space-7);
       overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain;
@@ -102,7 +108,8 @@ const threads = [
   /* ── Desktop : cartes épinglées autour de Lomé ── */
   @media (min-width: 1100px) {
     .board { position: relative; height: 900px; container-type: inline-size; }
-    .board__map { position: absolute; top: 0; left: calc(50% - 500px); width: 1000px; max-width: none; height: 860px; }
+    /* Le globe tient entre les deux colonnes de cartes ; Lomé reste à l'arrivée des fils (50 %, 530px) */
+    .board__map { --d: min(620px, 100cqi - 612px); position: absolute; top: calc(530px - 0.5484 * var(--d)); left: calc(50% - 0.5 * var(--d)); width: var(--d); max-width: none; height: var(--d); }
     .thread { position: absolute; z-index: 2; top: 0; display: block; width: calc(50% - 276px); max-width: none; height: 860px; pointer-events: none; }
     .thread--left { left: 276px; }
     .thread--right { right: 276px; }

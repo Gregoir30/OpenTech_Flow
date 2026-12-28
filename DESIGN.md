@@ -226,7 +226,7 @@ La référence montre des témoignages. Le site n'en possède aucun de vérifiab
 
 **Titre** : « Des organisations d'ici, » puis « des outils en ligne. »
 
-- fond : carte de l'Afrique de l'Ouest en points gris, avec un point plus grand et un libellé mono sur Lomé ;
+- fond : globe centré sur l'Afrique, terres en points, entièrement visible entre les cartes, avec un point plus grand et un libellé mono sur Lomé ;
 - quatre cartes de type instantané : visuel du projet, nom du client, secteur, besoin en une phrase, lien vers le site ;
 - chaque carte entre en grand au centre, inclinée de 3 à 5 degrés, puis rejoint sa place, reliée à Lomé par un fil en pointillés ;
 - fil et épingle prennent une couleur propre à chaque client.
