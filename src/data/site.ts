@@ -143,31 +143,31 @@ export const PROCESS = [
   { title: 'Maintenance', text: '30 jours de correction incluse, puis maintenance mensuelle possible.' },
 ];
 
-/* ─── Compétences (niveaux déclarés par Grégoir SABA ; value : auto-évaluation sur 100, profil intermédiaire) ───── */
+/* ─── Compétences (niveaux choisis par Grégoir SABA, « Intermédiaire » ou « Débutant » ; value : auto-évaluation sur 100, profil intermédiaire) ───── */
 
 export const SKILLS = [
   {
     group: 'Développement web et applications métier',
     items: [
-      { name: 'PHP et Laravel', level: 'Confirmé', value: 75 },
-      { name: 'Bases de données (MySQL, PostgreSQL)', level: 'Confirmé', value: 70 },
-      { name: 'HTML, CSS et Tailwind CSS', level: 'Avancé', value: 75 },
-      { name: 'JavaScript (Node.js, React, Next.js)', level: 'Opérationnel', value: 60 },
-      { name: 'Python (scripts et automatisation)', level: 'Pratique régulière', value: 55 },
+      { name: 'PHP et Laravel', level: 'Intermédiaire', value: 75 },
+      { name: 'Bases de données (MySQL, PostgreSQL)', level: 'Intermédiaire', value: 70 },
+      { name: 'HTML, CSS et Tailwind CSS', level: 'Intermédiaire', value: 75 },
+      { name: 'JavaScript (Node.js, React, Next.js)', level: 'Intermédiaire', value: 60 },
+      { name: 'Python (scripts et automatisation)', level: 'Intermédiaire', value: 55 },
     ],
   },
   {
     group: 'Mobile',
     items: [
-      { name: 'Flutter et Dart', level: 'Confirmé', value: 70 },
-      { name: 'Firebase (Auth, Firestore, Storage)', level: 'Opérationnel', value: 60 },
+      { name: 'Flutter et Dart', level: 'Intermédiaire', value: 70 },
+      { name: 'Firebase (Auth, Firestore, Storage)', level: 'Intermédiaire', value: 60 },
     ],
   },
   {
     group: 'Sécurité, systèmes et réseaux',
     items: [
-      { name: 'Administration Linux (Debian, Ubuntu)', level: 'Opérationnel', value: 60 },
-      { name: 'Sécurité applicative et méthode OWASP', level: 'Opérationnel', value: 55 },
+      { name: 'Administration Linux (Debian, Ubuntu)', level: 'Intermédiaire', value: 60 },
+      { name: 'Sécurité applicative et méthode OWASP', level: 'Intermédiaire', value: 55 },
       { name: "Réseaux d'entreprise (VPN, VLAN, Cisco)", level: 'Intermédiaire', value: 50 },
     ],
   },
