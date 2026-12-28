@@ -106,6 +106,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .entry__read:hover { background: #e6e2eb; }
   }
 
+  /* Seul le dossier actif montre son texte : sur ses voisins estompés, il serait illisible */
+  @media (min-width: 1100px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .stack__card :global(:is(.folder__tab span, .folder__fact, .folder__stack, .folder__title, .folder__summary, .folder__link)) { opacity: 0; transition: opacity 240ms var(--ease); }
+    :global(.js) .stack__card:is(:global(.is-active), :first-child:not(:global([style]))) :global(:is(.folder__tab span, .folder__fact, .folder__stack, .folder__title, .folder__summary, .folder__link)) { opacity: 1; }
+  }
+
   /* Petits portables : dossier plus étroit, pour tenir entre l'en-tête et le compteur */
   @media (min-width: 1100px) and (min-height: 600px) and (max-height: 699px) and (prefers-reduced-motion: no-preference) {
     :global(.js) .stack__card { width: min(100%, 60svh); }

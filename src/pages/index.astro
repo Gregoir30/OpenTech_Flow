@@ -67,3 +67,9 @@ const jsonLd = [
   <Faq />
   <Contact />
 </BaseLayout>
+
+<style is:global>
+  /* Mise en page différée des sections basses ; settle.ts la termine juste après l'affichage */
+  .js main > section:nth-of-type(n + 3):not(.is-settled),
+  .js .site-footer:not(.is-settled) { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+</style>

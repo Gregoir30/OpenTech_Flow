@@ -2,6 +2,7 @@ import { initTheme } from './theme';
 import { initNav } from './nav';
 import { initProgress } from './progress';
 import { initFooter } from './footer';
+import { initSettle } from './settle';
 import { initReveal } from './reveal';
 import { initFilters } from './filters';
 import { initEstimator } from './estimator';
@@ -16,22 +17,23 @@ import { initLetterRoll } from './letterRoll';
 import { initContactPrompt } from './contactPrompt';
 import { track } from './utils';
 
+const settling = initSettle();
+
+// Visible dès l'arrivée, ou nécessaire à un lien direct
 initTheme();
 initNav();
-initProgress();
-initFooter();
 initReveal();
-initFilters();
-initEstimator();
-initContact();
-initConsole();
 initLetterRoll();
 initProjectStack();
 initFolds();
-initCareerFlow();
-initToolDial();
-initClientMap();
-initContactPrompt();
+
+// Le reste s'initialise par tâches courtes, pour laisser la page répondre entre deux
+const later = [...settling, initProgress, initFooter, initFilters, initEstimator, initContact, initConsole, initCareerFlow, initToolDial, initClientMap, initContactPrompt];
+const next = () => {
+  later.shift()?.();
+  if (later.length) setTimeout(next);
+};
+setTimeout(next);
 
 // Suivi générique des clics sur les éléments marqués data-track
 document.addEventListener('click', (e) => {

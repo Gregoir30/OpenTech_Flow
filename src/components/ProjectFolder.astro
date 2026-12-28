@@ -11,7 +11,7 @@ const { project: p } = Astro.props;
 ---
 
 <article class="folder on-ink">
-  <p class="folder__tab">{CATEGORY_LABELS[p.category]}</p>
+  <p class="folder__tab"><span>{CATEGORY_LABELS[p.category]}</span></p>
   <div class="folder__body">
     <div class="folder__media">
       <Image src={projectImage(p.image)} alt={p.imageAlt} widths={[400, 640, 960]} sizes="(max-width: 1099px) min(92vw, 640px), 530px" loading="lazy" />
