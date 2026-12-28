@@ -1,0 +1,24 @@
+---
+import { withBase } from '../utils/urls';
+---
+
+<section class="consent" aria-label="Mesure d'audience" data-consent hidden>
+  <p>J'aimerais mesurer les visites avec Google Analytics, pour améliorer ce site. Rien n'est mesuré sans votre accord. <a href={withBase('confidentialite/')}>En savoir plus</a></p>
+  <div class="consent__actions">
+    <button type="button" class="btn btn-secondary" data-consent-choice="denied">Refuser</button>
+    <button type="button" class="btn btn-secondary" data-consent-choice="granted">Accepter</button>
+  </div>
+</section>
+
+<style>
+  .consent {
+    position: fixed; z-index: 45; left: max(16px, env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); width: min(100% - 32px, 400px);
+    padding: var(--space-4) var(--space-5); border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+  }
+  .consent[hidden] { display: none; }
+  .consent p { color: var(--text-2); font-size: var(--fs-sm); line-height: 1.45; }
+  .consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-3); }
+  /* Desktop : au centre, sur le buste, pour laisser le bouton de devis visible */
+  @media (min-width: 1100px) { .consent { left: calc(50% - 200px); } }
+  @media print { .consent { display: none; } }
+</style>
