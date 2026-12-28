@@ -16,7 +16,7 @@ const threads = [
 
 <section id="clients" class="section clients" aria-labelledby="clients-title">
   <div class="container section-head">
-    <p class="eyebrow">Clients</p>
+    <p class="eyebrow">Références</p>
     <h2 id="clients-title">Des organisations d'ici, <span class="title-muted">des outils en ligne.</span></h2>
   </div>
 
@@ -39,7 +39,7 @@ const threads = [
               <span class="snap__pin" aria-hidden="true"></span>
               <Image src={projectImage(p.image)} alt={p.imageAlt} widths={[320, 640]} sizes="(max-width: 1099px) 300px, 276px" loading="lazy" />
               <div class="snap__body">
-                <p class="snap__sector">{p.sector ?? p.type}</p>
+                <p class="snap__sector">{p.sector ?? p.type}{p.employer && ', mon employeur'}</p>
                 <h3>{p.title}</h3>
                 <p class="snap__need">{p.problem}</p>
                 {p.testimonial && (

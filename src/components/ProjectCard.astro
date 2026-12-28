@@ -16,7 +16,7 @@ const url = withBase(`realisations/${p.slug}/`);
     <Image src={projectImage(p.image)} alt="" widths={[400, 640, 800]} sizes="(max-width: 680px) 100vw, (max-width: 1024px) 50vw, 380px" loading="lazy" />
   </div>
   <div class="project__body">
-    <p class="project__type">{p.type}{p.client ? ' · Client' : ''}</p>
+    <p class="project__type">{p.type}{p.client && (p.employer ? ' · Employeur' : ' · Client')}</p>
     <Heading class="project__title"><a href={url} class="project__link">{p.title}</a></Heading>
     <p class="project__summary">{p.summary}</p>
     <ul class="tags" aria-label="Technologies">

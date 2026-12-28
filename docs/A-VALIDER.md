@@ -7,11 +7,12 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | Élément | Situation actuelle | Action attendue |
 | --- | --- | --- |
 | Activité indépendante « depuis 2021 » | Reprise de l'ancien site | Confirmer l'année |
-| Licence en sciences informatiques, option sécurité informatique | Intitulé des attestations, conservé ; le CV de décembre 2026 écrit « licence professionnelle en sécurité informatique » | Confirmer l'intitulé exact du diplôme |
-| INNOVE CORP | Présenté à la fois comme employeur (parcours) et comme client (réalisations, clients) | Confirmer cette double présentation |
+| « Gestionnaire de projets » et « PHP Adventure » | Repris de l'ancien site ; code non retrouvé sur GitHub | Confirmer les fonctions et les technologies, ou fournir le code |
+| Licence en sécurité informatique | Intitulé court, compatible avec les attestations et avec le CV | Facultatif : indiquer l'intitulé exact du diplôme |
+| INNOVE CORP | Présenté comme employeur, y compris sur l'étude de cas et dans les références | Facultatif : signaler une prestation antérieure à mai 2026 |
 | Portrait (`src/assets/portrait-hero.png` et `portrait-face.png`) | Photo de face fournie par Grégoir, détourée et passée en noir et blanc ; 1080 px de haut | Facultatif : fournir l'original en 1600 px de haut ou plus |
 | Images de trois réalisations (gestionnaire de projets, analyse Wireshark, serveur Linux) | Images d'illustration, signalées comme telles sur les études de cas | Fournir de vraies captures |
-| Capture de la plateforme de vidéo à la demande | Le logo Netflix y est visible | Fournir une capture sans marque tierce |
+| Capture de la plateforme de vidéo à la demande | Logo d'une marque tierce masqué | Facultatif : fournir une nouvelle capture |
 | TopClean : description et technologies | Établies à partir du site public (Laravel, Livewire, Bootstrap, Google Tag Manager, formulaire de devis) | Confirmer le rôle de Grégoir et les technologies |
 | Niveaux de compétence | Repris de l'ancien site, sans pourcentage | Ajuster si nécessaire |
 | Docker, Nginx, Git, Wireshark et Burp Suite | Affichés dans le cadran des outils sans niveau, car aucun n'a été déclaré | Indiquer un niveau dans `SKILLS`, puis le relier dans `TOOLBOX` |
@@ -22,7 +23,7 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | Ahoeflix | Lien et capture de la page d'accueil présents ; statut (en ligne, en test) non précisé | Confirmer le statut |
 | Projets personnels (boutique, portail universitaire, VOD, etc.) | Descriptions reprises de l'ancien site | Ajouter un lien vers le dépôt GitHub (`repoUrl`) si public |
 | Texte « vision » de la section À propos | Rédigé pendant la refonte | Relire et adapter à vos mots |
-| Délai de réponse « sous 24 h ouvrées » et garantie de 30 jours | Repris de l'ancien site | Confirmer que ces engagements sont tenables |
+| Réponse « sous 48 h ouvrées », appels sur rendez-vous et garantie de 30 jours | Délai porté de 24 à 48 h, par prudence avec un poste salarié | Confirmer que ces engagements sont tenables |
 
 ## Éléments retirés, à rétablir seulement avec preuve
 

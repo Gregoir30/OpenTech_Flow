@@ -98,7 +98,7 @@ const description = bytes(fullDescription) <= 160 ? fullDescription : p.summary;
           <h2 id="tech">Technologies</h2>
           <ul class="tags">{p.stack.map((t) => <li class="tag">{t}</li>)}</ul>
         </section>
-        {p.client && <section aria-labelledby="client"><h2 id="client">Client</h2><p>{p.client}</p></section>}
+        {p.client && <section aria-labelledby="client"><h2 id="client">{p.employer ? 'Employeur' : 'Client'}</h2><p>{p.client}</p></section>}
         {(p.liveUrl || p.repoUrl) && (
           <section aria-labelledby="liens">
             <h2 id="liens">Liens</h2>

@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { PORTRAIT } from '../../utils/portrait';
-import { CLIENT_PROJECTS, CONTACT, PROJECTS, SERVICES, SITE } from '../../data/site';
+import { CONTACT, PROJECTS, SERVICES, SITE } from '../../data/site';
 
 const words = [
   { id: 'developpe', text: 'DÉVELOPPE', label: 'Je développe' },
@@ -11,7 +11,7 @@ const words = [
 // Chiffres calculés depuis les données, jamais saisis à la main
 const figures = [
   { value: PROJECTS.length, label: 'réalisations' },
-  { value: CLIENT_PROJECTS.length, label: 'sites clients' },
+  { value: PROJECTS.filter((p) => p.liveUrl).length, label: 'sites en ligne' },
   { value: SERVICES.length, label: 'domaines' },
 ];
 ---

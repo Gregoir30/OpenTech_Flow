@@ -21,7 +21,7 @@ const options = [...SERVICES.map((s) => ({ id: s.id, label: s.title })), { id: '
         <a class="btn btn-primary" href={waLink('Bonjour Grégoir, je souhaite parler d’un projet.')} target="_blank" rel="noopener" data-track="click_whatsapp"><Icon name="whatsapp" size={18} /> Écrire sur WhatsApp<span class="visually-hidden"> (nouvel onglet)</span></a>
         <a class="btn btn-secondary" href={`mailto:${CONTACT.email}`} data-track="click_email"><Icon name="mail" size={18} /> Envoyer un e-mail</a>
       </div>
-      <p class="contact__hours">Disponible {HOURS.weekdays.label} {HOURS.weekdays.display}, et {HOURS.saturday.label} {HOURS.saturday.display}.</p>
+      <p class="contact__hours">Messages traités {HOURS.weekdays.label} {HOURS.weekdays.display}, et {HOURS.saturday.label} {HOURS.saturday.display} ; {HOURS.calls}.</p>
       <ul class="contact__more">
         <li><a href={`tel:${CONTACT.phone}`} data-track="click_telephone"><Icon name="phone" size={16} /><span class="visually-hidden">Téléphone : </span>{CONTACT.phoneDisplay}</a></li>
         <li><a href={CONTACT.mapsUrl} target="_blank" rel="noopener" data-track="click_itineraire"><Icon name="map-pin" size={16} />{CONTACT.district}, {CONTACT.city}<span class="visually-hidden"> (ouvre Google Maps)</span></a></li>

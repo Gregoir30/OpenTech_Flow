@@ -32,7 +32,7 @@ export const CONTACT = {
   github: 'https://github.com/Gregoir30',
   linkedin: 'https://www.linkedin.com/in/gregoirsaba/',
   cv: 'asset/CV_Gregoir_SABA.pdf',
-  responseTime: 'sous 24 h ouvrées',
+  responseTime: 'sous 48 h ouvrées',
 };
 
 export const waLink = (text: string) =>
@@ -127,7 +127,8 @@ export const DELIVERY_START = "Ces délais courent à partir de la réception de
 export const HOURS = {
   weekdays: { label: 'du lundi au vendredi', opens: '08:00', closes: '18:00', display: 'de 8 h à 18 h' },
   saturday: { label: 'le samedi', opens: '09:00', closes: '13:00', display: 'de 9 h à 13 h' },
-  outside: 'en dehors de ces horaires, les messages WhatsApp et les e-mails sont traités le jour ouvré suivant',
+  outside: 'en dehors de ces horaires, les messages WhatsApp et les e-mails sont traités sous 48 h ouvrées',
+  calls: 'appels sur rendez-vous',
 };
 
 /* ─── Méthode ────────────────────────────────────────────── */
@@ -219,7 +220,7 @@ export const EXPERIENCE: Experience[] = [
     title: 'Développeur web et mobile indépendant',
     org: 'OpenTech Flow, Lomé',
     short: 'OpenTech Flow',
-    text: "Sites et applications pour des organisations de Lomé (INNOVE CORP, ETTIAM, Business Connect, TopClean), applications Flutter, sécurisation de serveurs et maintenance informatique.",
+    text: "Sites et applications pour des organisations de Lomé (ETTIAM, Business Connect, TopClean), applications Flutter, sécurisation de serveurs et maintenance informatique.",
   },
   {
     period: 'Mai 2026 à aujourd’hui',
@@ -267,7 +268,7 @@ export const EDUCATION = [
   {
     kind: 'Diplôme',
     period: '2023 à 2026',
-    title: 'Licence en sciences informatiques, option sécurité informatique',
+    title: 'Licence en sécurité informatique',
     org: 'Lucas University College, Lomé',
     text: "Diplôme obtenu en 2026 ; mémoire consacré à Nufiala, une plateforme d'apprentissage en ligne.",
   },
@@ -323,7 +324,9 @@ export interface Project {
   imageAlt: string;
   /** Vrai si l'image n'est pas une capture du projet lui-même : la légende le précise */
   imageIsIllustration?: boolean;
-  /** Secteur d'activité du client */
+  /** L'organisation est l'employeur de Grégoir, et non un client d'OpenTech Flow */
+  employer?: boolean;
+  /** Secteur d'activité de l'organisation */
   sector?: string;
   /** À remplir seulement avec un avis réel et l'accord écrit de son auteur */
   testimonial?: { text: string; name: string; role: string; writtenConsent: true };
@@ -335,7 +338,7 @@ export interface Project {
 }
 
 export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
-  client: 'Projets clients',
+  client: 'Organisations',
   produit: 'Produits',
   securite: 'Sécurité et réseau',
   personnel: 'Projets personnels',
@@ -348,10 +351,11 @@ export const PROJECTS: Project[] = [
     type: 'Site institutionnel',
     title: 'INNOVE CORP',
     client: "INNOVE CORP, bureau d'études techniques BTP",
+    employer: true,
     sector: "Bureau d'études techniques BTP",
     summary: "Site d'un bureau d'études BTP de Lomé, conçu pour générer des demandes de devis locales.",
     context:
-      "INNOVE CORP est un bureau d'études techniques du secteur du bâtiment et des travaux publics, basé à Lomé.",
+      "INNOVE CORP est un bureau d'études techniques du secteur du bâtiment et des travaux publics, basé à Lomé. J'ai refondu son site dans le cadre de mon poste d'ingénieur des travaux informatiques.",
     problem:
       "L'entreprise devait présenter ses prestations, être trouvée par des clients locaux sur Google et mesurer les prises de contact issues du site.",
     solution:
@@ -464,43 +468,45 @@ export const PROJECTS: Project[] = [
     slug: 'boutique-en-ligne',
     category: 'personnel',
     type: 'Application web',
-    title: 'Boutique en ligne locale',
-    summary: 'Site de vente en ligne avec paiement T-Money et Flooz et gestion des stocks.',
-    context: 'Projet de commerce en ligne adapté au marché togolais.',
-    problem: 'Vendre en ligne et encaisser par les paiements mobiles utilisés localement.',
-    solution: 'Catalogue, panier, paiement mobile confirmé par webhooks et gestion des stocks.',
-    features: ['catalogue dynamique', 'panier', 'paiement T-Money et Flooz', 'gestion des stocks'],
-    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    title: 'Boutique en ligne de cosmétiques',
+    summary: 'Boutique en ligne avec catalogue, panier, gestion des stocks et commande finalisée sur WhatsApp.',
+    context: 'Projet personnel de commerce en ligne, conçu pour la vente de produits cosmétiques au Togo.',
+    problem: 'Présenter un catalogue, contrôler les stocks et conclure la vente sur le canal que les clients utilisent déjà.',
+    solution: "Application PHP 8 sans framework : catalogue par catégorie, panier dont les prix et les stocks sont vérifiés en base, commande transmise par WhatsApp et espace d'administration.",
+    features: ['catalogue filtrable et recherche', 'panier avec contrôle des stocks', 'commande finalisée sur WhatsApp', 'espace client et historique des commandes', 'administration des produits et des commandes'],
+    stack: ['PHP 8', 'MySQL', 'JavaScript'],
     image: 'e-commerce.png',
-    imageAlt: 'Capture de la boutique en ligne',
+    imageAlt: "Page d'accueil de la boutique Regina Cosmétics",
+    repoUrl: 'https://github.com/Gregoir30/Regina-cosmetic',
   },
   {
     slug: 'portail-universitaire',
     category: 'personnel',
-    type: 'Application métier',
-    title: 'Portail universitaire',
-    summary: 'Intranet pour la consultation des notes, des emplois du temps et des inscriptions.',
-    context: 'Projet de gestion de la vie académique.',
-    problem: 'Centraliser les notes, les emplois du temps et les inscriptions.',
-    solution: 'Application web avec espaces étudiant et administration, tableaux de bord et bulletins.',
-    features: ['consultation des notes', 'emplois du temps', 'inscriptions', 'bulletins numériques'],
-    stack: ['PHP', 'MySQL', 'JavaScript', 'Chart.js'],
+    type: 'Site vitrine',
+    title: "Site d'une université",
+    summary: 'Site de présentation des formations, des coûts et des partenaires, réalisé comme exercice.',
+    context: "Projet d'apprentissage, réalisé pendant ma licence autour de Lucas University College ; ce n'est pas le site officiel de l'établissement.",
+    problem: "Rassembler sur un même site les informations qu'un futur étudiant recherche.",
+    solution: 'Site statique de cinq pages : accueil, formations, coûts, partenaires et contact.',
+    features: ['présentation des formations par niveau', 'page des coûts', 'page des partenaires', 'page de contact'],
+    stack: ['HTML', 'CSS', 'JavaScript'],
     image: 'university.png',
-    imageAlt: 'Capture du portail universitaire',
+    imageAlt: "Page d'accueil du site universitaire, avec les formations par niveau",
+    repoUrl: 'https://github.com/Gregoir30/University',
   },
   {
     slug: 'streaming-vod',
     category: 'personnel',
-    type: 'Application web',
-    title: 'Plateforme de vidéo à la demande',
-    summary: 'Plateforme vidéo avec profils utilisateurs, abonnements et lecteur personnalisé.',
-    context: "Projet d'apprentissage autour des plateformes de vidéo à la demande.",
-    problem: "Mettre en œuvre les briques d'une plateforme vidéo : comptes, abonnements, lecture.",
-    solution: 'Gestion des profils et des abonnements, lecteur vidéo personnalisé.',
-    features: ['profils utilisateurs', 'abonnements', 'lecteur vidéo personnalisé'],
-    stack: ['React', 'Node.js', 'MongoDB'],
+    type: 'Projet pédagogique',
+    title: 'Catalogue de films',
+    summary: "Catalogue de films alimenté par l'API de The Movie Database, avec recherche et bandes-annonces.",
+    context: "Projet d'apprentissage consacré à l'utilisation d'une API externe en PHP.",
+    problem: 'Afficher un catalogue toujours à jour sans gérer soi-même les données des films.',
+    solution: "Site PHP qui interroge l'API de The Movie Database (TMDb) et met en forme les listes, les fiches et les résultats de recherche.",
+    features: ['films populaires, récents et les mieux notés', 'recherche par titre', 'fiche détaillée avec bande-annonce', 'formulaire de contact'],
+    stack: ['PHP', 'API TMDb', 'JavaScript', 'CSS'],
     image: 'streaming-vod.png',
-    imageAlt: 'Capture de la plateforme de vidéo à la demande',
+    imageAlt: 'Capture du catalogue de films',
   },
   {
     slug: 'securisation-serveur-linux',
@@ -564,19 +570,21 @@ export const PROJECTS: Project[] = [
   {
     slug: 'generateur-requetes-sql',
     category: 'personnel',
-    type: 'Outil',
-    title: 'Générateur de requêtes SQL',
-    summary: 'Interface pour composer et tester des requêtes Oracle sans écrire de code.',
-    context: 'Outil destiné aux utilisateurs non techniques.',
-    problem: 'Interroger une base de données sans maîtriser la syntaxe SQL.',
-    solution: 'Interface graphique qui construit et exécute les requêtes.',
-    features: ['construction visuelle des requêtes', 'test des requêtes'],
-    stack: ['Oracle SQL', 'JavaScript'],
+    type: 'Projet pédagogique',
+    title: "Outil d'interrogation SQL",
+    summary: "Interface qui interroge une base de données à partir de questions formulées en français.",
+    context: "Projet d'apprentissage du langage SQL, sur une base d'établissements, de professeurs, d'élèves et de devoirs.",
+    problem: 'Consulter une base de données sans écrire de requête.',
+    solution: 'Liste de 28 questions en français ; chacune exécute la requête SQL correspondante et affiche le résultat dans un tableau.',
+    features: ['28 questions prêtes à exécuter', 'résultats affichés en tableau', 'scripts de création de la base pour MySQL et Oracle'],
+    stack: ['PHP', 'MySQL', 'Oracle SQL', 'JavaScript'],
     image: 'request_sql.png',
-    imageAlt: 'Capture du générateur de requêtes SQL',
+    imageAlt: "Capture de l'outil d'interrogation SQL, avec une question et son résultat",
+    repoUrl: 'https://github.com/Gregoir30/interrogation_SQL',
   },
 ];
 
+/** Sites réalisés pour des organisations : clients, et employeur (`employer`). */
 export const CLIENT_PROJECTS = PROJECTS.filter((p) => p.category === 'client');
 
 /* ─── FAQ ────────────────────────────────────────────────── */
@@ -596,7 +604,7 @@ export const FAQ = [
   },
   {
     q: 'Quand peut-on vous joindre ?',
-    a: "Du lundi au vendredi de 8 h à 18 h et le samedi de 9 h à 13 h. En dehors de ces horaires, les messages WhatsApp et les e-mails sont traités le jour ouvré suivant.",
+    a: "Du lundi au vendredi de 8 h à 18 h et le samedi de 9 h à 13 h. En dehors de ces horaires, les messages WhatsApp et les e-mails sont traités sous 48 h ouvrées. Les appels se font sur rendez-vous.",
   },
   {
     q: 'Comment intégrez-vous les paiements Flooz et T-Money ?',

@@ -10,7 +10,7 @@ import { CLIENT_PROJECTS, CONTACT, PAYMENT, SERVICES, formatFCFA, waLink } from 
  * Le choix du besoin repose sur des boutons radio et sur CSS : il fonctionne sans JavaScript.
  */
 const home = withBase('');
-const [proof] = CLIENT_PROJECTS;
+const proof = CLIENT_PROJECTS.find((p) => !p.employer)!;
 const message = (title: string) => `Bonjour Grégoir, je souhaite un devis gratuit.\nMon besoin : ${title}.\nMon projet en quelques mots : `;
 const mail = (title: string) =>
   `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Demande de devis : ${title}`)}&body=${encodeURIComponent(message(title))}`;
