@@ -11,7 +11,6 @@ const logo = (id: string) => {
   return file.default.src;
 };
 const levels = new Map(SKILLS.flatMap((g) => g.items.map((s) => [s.name, s.level] as const)));
-// Niveau déclaré uniquement : un outil sans niveau dans SKILLS n'en affiche pas
 const others = TOOLS.filter((name) => !TOOLBOX.some((t) => t.name === name));
 const tools = TOOLBOX.map((t) => ({ ...t, level: t.skill ? levels.get(t.skill) : t.level }));
 ---
@@ -61,7 +60,7 @@ const tools = TOOLBOX.map((t) => ({ ...t, level: t.skill ? levels.get(t.skill) :
     <details class="fold">
       <summary>Niveaux déclarés par domaine <Icon name="plus" size={20} /></summary>
       <div class="levels">
-        <p class="muted small">Confirmé : utilisé en production ; opérationnel : projets livrés. Les niveaux relèvent d'une auto-évaluation.</p>
+        <p class="muted small">Intermédiaire : pratique autonome sur des projets ; débutant : premières utilisations. Les niveaux relèvent d'une auto-évaluation.</p>
         <div class="levels__grid">
           {SKILLS.map((g) => (
             <div>
