@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import { CONTACT, SITE } from '../data/site';
-
-const updated = new Date(SITE.lastUpdate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+import { CONTACT } from '../data/site';
 ---
 
 <BaseLayout title="Confidentialité | OpenTech Flow" description="Comment OpenTech Flow traite les informations que vous transmettez via ce site." path="confidentialite/">
@@ -11,7 +9,7 @@ const updated = new Date(SITE.lastUpdate).toLocaleDateString('fr-FR', { day: 'nu
     <div class="section-head">
       <Breadcrumb current="Confidentialité" />
       <h1>Vos données, <span class="title-muted">en toute transparence.</span></h1>
-      <p class="lead">Ce site est volontairement sobre : il ne crée pas de compte, ne dépose pas de cookie publicitaire et ne stocke pas vos messages.</p>
+      <p class="lead">Ce site est volontairement sobre : il ne crée pas de compte, ne dépose pas de cookie publicitaire et ne stocke pas vos messages ; la mesure d'audience dépend de votre accord.</p>
     </div>
 
     <section>
@@ -20,11 +18,15 @@ const updated = new Date(SITE.lastUpdate).toLocaleDateString('fr-FR', { day: 'nu
     </section>
     <section>
       <h2>Mesure d'audience</h2>
-      <p>Le site prépare des événements de mesure (clics sur les boutons de contact, par exemple) destinés à un éventuel outil de mesure d'audience. À la date du {updated}, aucun outil de ce type n'est activé.</p>
+      <div class="privacy__text">
+        <p>Avec votre accord, le site utilise Google Analytics, chargé par Google Tag Manager, pour compter les visites et les clics utiles : boutons de contact, demandes de devis, téléchargement du CV. Google reçoit alors des informations techniques (adresse IP, appareil, pages consultées) et dépose des cookies dont le nom commence par « _ga ».</p>
+        <p>Sans votre accord, rien n'est chargé ni mesuré. Le contenu du formulaire n'est pas transmis à Google Analytics, et les fonctions publicitaires restent désactivées.</p>
+        <button type="button" class="btn btn-secondary" data-consent-open hidden>Modifier mon choix</button>
+      </div>
     </section>
     <section>
       <h2>Stockage local</h2>
-      <p>Deux informations sont enregistrées dans votre navigateur : votre choix de thème (clair ou sombre) et, sur téléphone, le fait que la proposition d'ajout à vos contacts a déjà été affichée. Elles ne sont jamais transmises.</p>
+      <p>Trois informations sont enregistrées dans votre navigateur : votre choix de thème (clair ou sombre), votre réponse sur la mesure d'audience et, sur téléphone, le fait que la proposition d'ajout à vos contacts a déjà été affichée. Elles ne sont jamais transmises.</p>
     </section>
     <section>
       <h2>Carte Google Maps</h2>
@@ -47,6 +49,7 @@ const updated = new Date(SITE.lastUpdate).toLocaleDateString('fr-FR', { day: 'nu
   section:last-child { border-bottom: 1px solid var(--border-strong); }
   h2 { font-size: var(--fs-h3); letter-spacing: -0.03em; line-height: 1.15; }
   section p { max-width: 65ch; color: var(--text-2); }
+  .privacy__text { display: grid; justify-items: start; gap: var(--space-4); }
   section a { overflow-wrap: anywhere; }
   @media (max-width: 800px) { section { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -72,7 +72,7 @@ Ne renseigner `results` qu'avec des résultats constatés et vérifiables.
 ## Sécurité
 
 - CSP injectée en `<meta>` par Astro (`astro.config.mjs`), avec empreintes des scripts internes ;
-- aucune ressource tierce chargée à l'ouverture (polices auto-hébergées, icônes intégrées) ; la carte Google Maps ne se charge qu'à la demande du visiteur ;
+- aucune ressource tierce chargée à l'ouverture (polices auto-hébergées, icônes intégrées) ; la carte Google Maps et la mesure d'audience ne se chargent qu'avec l'accord du visiteur ;
 - formulaire sans serveur : le message est préparé dans WhatsApp ou la messagerie de l'utilisateur ; les saisies sont nettoyées, limitées en longueur et encodées dans l'URL ;
 - console de démonstration : saisie traitée uniquement comme du texte ;
 - `npm audit` et Dependabot surveillent les dépendances.
@@ -83,9 +83,9 @@ GitHub Pages ne permet pas d'en-têtes HTTP personnalisés : `frame-ancestors`, 
 
 Le workflow `.github/workflows/deploy.yml` exécute les tests à chaque pull request et à chaque push sur `main`, puis compile et publie sur GitHub Pages si les tests réussissent.
 
-## Mesure d'audience (facultatif)
+## Mesure d'audience
 
-Les clics importants (devis, WhatsApp, téléphone, email, études de cas) sont poussés dans `window.dataLayer`. Pour les exploiter avec Google Tag Manager, il faut ajouter le conteneur et élargir la CSP aux domaines Google concernés, puis mettre à jour la page de confidentialité.
+`src/scripts/analytics.ts` charge le conteneur Google Tag Manager `GTM-NTHD3T4S`, relié à Google Analytics, uniquement après l'accord du visiteur (`ConsentBanner.astro`). Les clics marqués `data-track` et les demandes (`generate_lead`) sont envoyés par `track()`. La publicité et les données personnelles restent refusées dans le mode consentement ; la CSP n'autorise que les domaines Google de mesure.
 
 ## Documentation
 

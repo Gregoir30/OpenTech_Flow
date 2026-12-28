@@ -7,6 +7,7 @@ import '../styles/components.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactPrompt from '../components/ContactPrompt.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { withBase } from '../utils/urls';
 import { SITE, CONTACT, PAYMENT, HOURS } from '../data/site';
 
@@ -155,6 +156,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [...baseGra
     </main>
     <Footer />
     <ContactPrompt />
+    <ConsentBanner />
     <script>
       import '../scripts/main';
     </script>

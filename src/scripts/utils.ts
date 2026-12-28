@@ -25,10 +25,8 @@ export function openWhatsApp(text: string) {
   if (!win) window.location.href = url;
 }
 
-/** Suivi des conversions : événements poussés dans dataLayer, prêts pour Google Tag Manager */
+/** Suivi des actions utiles : transmis à Google Analytics seulement si le visiteur l'a accepté (voir analytics.ts) */
 type Params = Record<string, string | number | undefined>;
-declare global { interface Window { dataLayer?: Array<Record<string, unknown>> } }
 export function track(event: string, params: Params = {}) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, ...params });
+  window.gtag?.('event', event, params);
 }

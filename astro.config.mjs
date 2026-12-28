@@ -16,9 +16,9 @@ export default defineConfig({
     csp: {
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com",
         "font-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
         "frame-src https://www.google.com",
         "object-src 'none'",
         "base-uri 'self'",
@@ -26,6 +26,7 @@ export default defineConfig({
         'upgrade-insecure-requests',
       ],
       // Balise de style vide, puis règle vide « :root{} », que la bibliothèque COBE (globe) ajoute à la page
+      scriptDirective: { resources: ["'self'", 'https://www.googletagmanager.com'] },
       styleDirective: { hashes: ['sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=', 'sha256-h3GYPBFE6Av6zUWOZYeC83lN95g5tnhsj1pyM3woz/c='] },
     },
   },

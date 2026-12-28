@@ -17,6 +17,7 @@ import { initCareerFlow } from './careerFlow';
 import { initProjectStack } from './projectStack';
 import { initLetterRoll } from './letterRoll';
 import { initContactPrompt } from './contactPrompt';
+import { initAnalytics } from './analytics';
 import { track } from './utils';
 
 const settling = initSettle();
@@ -30,7 +31,7 @@ initProjectStack();
 initFolds();
 
 // Le reste s'initialise par tâches courtes, pour laisser la page répondre entre deux
-const later = [...settling, initProgress, initFooter, initFilters, initEstimator, initContact, initContactMap, initConsole, initCareerFlow, initToolDial, initClientMap, initGlobe, initContactPrompt];
+const later = [...settling, initProgress, initFooter, initFilters, initEstimator, initContact, initContactMap, initConsole, initCareerFlow, initToolDial, initClientMap, initGlobe, initContactPrompt, initAnalytics];
 const next = () => {
   later.shift()?.();
   if (later.length) setTimeout(next);
