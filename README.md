@@ -72,7 +72,7 @@ Ne renseigner `results` qu'avec des résultats constatés et vérifiables.
 ## Sécurité
 
 - CSP injectée en `<meta>` par Astro (`astro.config.mjs`), avec empreintes des scripts internes ;
-- aucune ressource tierce chargée (polices auto-hébergées, icônes intégrées, carte remplacée par un lien) ;
+- aucune ressource tierce chargée à l'ouverture (polices auto-hébergées, icônes intégrées) ; la carte Google Maps ne se charge qu'à la demande du visiteur ;
 - formulaire sans serveur : le message est préparé dans WhatsApp ou la messagerie de l'utilisateur ; les saisies sont nettoyées, limitées en longueur et encodées dans l'URL ;
 - console de démonstration : saisie traitée uniquement comme du texte ;
 - `npm audit` et Dependabot surveillent les dépendances.

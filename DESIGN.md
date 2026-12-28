@@ -281,7 +281,7 @@ En attendant, détourer `src/assets/profile.jpg` : cadrer de la tête au haut de
 - conserver Astro 7, le site statique, TypeScript et le sous-répertoire `/OpenTech_Flow/` (`withBase()` pour tous les liens internes) ;
 - `src/data/site.ts` reste la source unique du contenu ;
 - la politique CSP interdit les styles et scripts en ligne : pas d'attribut `style=""` dans le HTML ; décaler les lettres par des classes ou `:nth-child`, et poser les valeurs dynamiques en JavaScript avec `element.style.setProperty()` ;
-- aucune ressource tierce : ni CDN, ni police distante, ni service externe ;
+- aucune ressource tierce : ni CDN, ni police distante, ni service externe ; seule exception, la carte Google Maps, chargée au clic du visiteur ;
 - pas de bibliothèque d'animation : `position: sticky`, `IntersectionObserver`, une seule boucle `requestAnimationFrame` partagée et active seulement quand une séquence est visible ;
 - un module par séquence dans `src/scripts/` (`letterRoll.ts`, `projectStack.ts`, `careerFlow.ts`, `toolDial.ts`, `clientMap.ts`), chargé depuis `main.ts` ;
 - conserver le référencement : données structurées, titres, descriptions, URL, sitemap et `llms.txt` ;
