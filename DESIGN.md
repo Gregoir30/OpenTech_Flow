@@ -226,9 +226,9 @@ La référence montre des témoignages. Le site n'en possède aucun de vérifiab
 
 **Titre** : « Des organisations d'ici, » puis « des outils en ligne. »
 
-- fond : carte de l'Afrique de l'Ouest en points gris, avec un point plus grand et un libellé mono sur Lomé ;
+- fond : globe en volume, terres en points, entièrement visible entre les cartes, avec un point plus grand et un libellé mono sur Lomé ; il fait un tour complet, puis se balance autour de Lomé, et se laisse tourner à la main ; un clic l'arrête ou le relance ; version fixe sans animation ;
 - quatre cartes de type instantané : visuel du projet, nom du client, secteur, besoin en une phrase, lien vers le site ;
-- chaque carte entre en grand au centre, inclinée de 3 à 5 degrés, puis rejoint sa place, reliée à Lomé par un fil en pointillés ;
+- chaque carte entre en grand au centre, inclinée de 3 à 5 degrés, puis rejoint sa place, reliée à Lomé par un fil en pointillés qui suit la rotation et s'efface quand la ville passe derrière ;
 - fil et épingle prennent une couleur propre à chaque client.
 
 L'animation se déclenche à l'entrée dans l'écran, sans épingler la section. Sur mobile, les cartes forment un carrousel natif (`scroll-snap`).
@@ -281,7 +281,7 @@ En attendant, détourer `src/assets/profile.jpg` : cadrer de la tête au haut de
 - conserver Astro 7, le site statique, TypeScript et le sous-répertoire `/OpenTech_Flow/` (`withBase()` pour tous les liens internes) ;
 - `src/data/site.ts` reste la source unique du contenu ;
 - la politique CSP interdit les styles et scripts en ligne : pas d'attribut `style=""` dans le HTML ; décaler les lettres par des classes ou `:nth-child`, et poser les valeurs dynamiques en JavaScript avec `element.style.setProperty()` ;
-- aucune ressource tierce : ni CDN, ni police distante, ni service externe ;
+- aucune ressource tierce : ni CDN, ni police distante, ni service externe ; seule exception, la carte Google Maps, chargée au clic du visiteur ;
 - pas de bibliothèque d'animation : `position: sticky`, `IntersectionObserver`, une seule boucle `requestAnimationFrame` partagée et active seulement quand une séquence est visible ;
 - un module par séquence dans `src/scripts/` (`letterRoll.ts`, `projectStack.ts`, `careerFlow.ts`, `toolDial.ts`, `clientMap.ts`), chargé depuis `main.ts` ;
 - conserver le référencement : données structurées, titres, descriptions, URL, sitemap et `llms.txt` ;

@@ -72,6 +72,16 @@ const options = [...SERVICES.map((s) => ({ id: s.id, label: s.title })), { id: '
       </p>
       <p class="contact__status" role="status" data-contact-status></p>
     </form>
+
+    <div class="contact__map" data-map={CONTACT.mapsEmbed} data-map-title={`Carte Google Maps : ${CONTACT.district}, ${CONTACT.city}`}>
+      <Icon name="map-pin" size={28} />
+      <h3>{CONTACT.district}, {CONTACT.city}</h3>
+      <p class="small">La carte est fournie par Google, qui reçoit votre adresse IP quand vous l'affichez. <a href={withBase('confidentialite/')}>Confidentialité</a></p>
+      <div class="contact__pills">
+        <button type="button" class="btn btn-primary contact__show" data-map-load data-track="affiche_carte">Afficher la carte</button>
+        <a class="btn btn-secondary" href={CONTACT.mapsUrl} target="_blank" rel="noopener" data-track="click_itineraire">Ouvrir Google Maps<span class="visually-hidden"> (nouvel onglet)</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -88,6 +98,12 @@ const options = [...SERVICES.map((s) => ({ id: s.id, label: s.title })), { id: '
   .contact__more a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; color: var(--text); font-size: var(--fs-sm); font-weight: 600; text-decoration: none; }
   .contact__more a:hover { text-decoration: underline; }
   .contact__form { max-width: 820px; margin: var(--space-8) auto 0; display: grid; gap: var(--space-5); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .contact__map { display: grid; justify-items: center; align-content: center; gap: var(--space-2); max-width: 820px; min-height: 380px; margin: var(--space-6) auto 0; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); text-align: center; }
+  .contact__map > :not(:global(iframe)) { margin-inline: var(--space-5); }
+  .contact__map p { max-width: 46ch; color: var(--text-2); }
+  .contact__map .contact__pills { margin-top: var(--space-4); }
+  .contact__map :global(iframe) { justify-self: stretch; align-self: stretch; width: 100%; height: 100%; min-height: 380px; border: 0; }
+  :global(html:not(.js)) .contact__show { display: none; }
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   legend { margin-bottom: var(--space-3); padding: 0; }
   .contact__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }

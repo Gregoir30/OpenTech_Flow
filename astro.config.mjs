@@ -19,12 +19,14 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self'",
         "connect-src 'self'",
-        "frame-src 'none'",
+        "frame-src https://www.google.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
         'upgrade-insecure-requests',
       ],
+      // Balise de style vide, puis règle vide « :root{} », que la bibliothèque COBE (globe) ajoute à la page
+      styleDirective: { hashes: ['sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=', 'sha256-h3GYPBFE6Av6zUWOZYeC83lN95g5tnhsj1pyM3woz/c='] },
     },
   },
 });

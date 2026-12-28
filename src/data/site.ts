@@ -28,7 +28,9 @@ export const CONTACT = {
   country: 'TG',
   countryName: 'Togo',
   geo: { lat: 6.2056, lng: 1.1813 },
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av%C3%A9dji%2C%20Lom%C3%A9%2C%20Togo',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=6.2057609%2C1.180628',
+  /** Carte intégrée, fournie par Grégoir (Google Maps, « Intégrer une carte ») */
+  mapsEmbed: 'https://www.google.com/maps/embed?pb=!1m21!1m12!1m3!1d495.80479801356086!2d1.1806279890338216!3d6.205760866038144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m6!3e6!4m3!3m2!1d6.2057609!2d1.180628!4m0!5e0!3m2!1sfr!2stg!4v1798492488674!5m2!1sfr!2stg',
   github: 'https://github.com/Gregoir30',
   linkedin: 'https://www.linkedin.com/in/gregoirsaba/',
   cv: 'asset/CV_Gregoir_SABA.pdf',

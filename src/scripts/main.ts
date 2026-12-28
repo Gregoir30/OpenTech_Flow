@@ -7,10 +7,12 @@ import { initReveal } from './reveal';
 import { initFilters } from './filters';
 import { initEstimator } from './estimator';
 import { initContact } from './contact';
+import { initContactMap } from './contactMap';
 import { initConsole } from './console';
 import { initFolds } from './folds';
 import { initToolDial } from './toolDial';
 import { initClientMap } from './clientMap';
+import { initGlobe } from './globe';
 import { initCareerFlow } from './careerFlow';
 import { initProjectStack } from './projectStack';
 import { initLetterRoll } from './letterRoll';
@@ -28,7 +30,7 @@ initProjectStack();
 initFolds();
 
 // Le reste s'initialise par tâches courtes, pour laisser la page répondre entre deux
-const later = [...settling, initProgress, initFooter, initFilters, initEstimator, initContact, initConsole, initCareerFlow, initToolDial, initClientMap, initContactPrompt];
+const later = [...settling, initProgress, initFooter, initFilters, initEstimator, initContact, initContactMap, initConsole, initCareerFlow, initToolDial, initClientMap, initGlobe, initContactPrompt];
 const next = () => {
   later.shift()?.();
   if (later.length) setTimeout(next);

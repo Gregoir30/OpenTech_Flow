@@ -2,8 +2,14 @@
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { CLIENT_PROJECTS, CONTACT } from '../../data/site';
-import { WEST_AFRICA_DOTS } from '../../data/westAfrica';
+import { LOME, gridLines, landPoints, projector } from '../../utils/globe';
 import { projectImage } from '../../utils/projectImages';
+
+// Globe fixe, face à Lomé : affiché sans JavaScript ou sans animation (sinon, voir scripts/globe.ts)
+const project = projector(LOME.lon);
+const at = (p: { x: number; y: number }) => `${Math.round(500 + p.x * 300)} ${Math.round(400 + p.y * 300)}`;
+const land = landPoints().map(project).filter((p) => p.depth > 0.1).map((p) => `M${at(p)}h0`).join('');
+const grid = gridLines().map((line) => line.map(project).map((p, i, all) => (p.depth < 0 ? '' : `${i && all[i - 1].depth >= 0 ? 'L' : 'M'}${at(p)}`)).join('')).join('');
 
 // Départ des fils (coin intérieur de chaque carte), en % de la largeur entre la carte et Lomé
 const threads = [
@@ -22,14 +28,27 @@ const threads = [
 
   <div class="container">
     <div class="board" data-clients>
-      <svg class="board__map" viewBox="0 -100 1000 860" fill="none" aria-hidden="true">
-        <path d={WEST_AFRICA_DOTS} />
-        <circle class="board__halo" cx="500" cy="430" r="15" />
-        <circle class="board__lome" cx="500" cy="430" r="8" />
-        <text x="500" y="474" text-anchor="middle">{CONTACT.city}</text>
-      </svg>
+      <div class="globe" data-globe>
+        <svg class="globe__still" viewBox="190 90 620 620" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="globe-light" cx="0.5" cy="0.5" r="0.5" fx="0.3" fy="0.28">
+              <stop class="globe__lit" offset="0" /><stop class="globe__mid" offset="0.6" /><stop class="globe__shade" offset="1" />
+            </radialGradient>
+          </defs>
+          <circle cx="500" cy="400" r="300" fill="url(#globe-light)" />
+          <path class="globe__grid" d={grid} />
+          <path class="globe__land" d={land} />
+          <circle class="globe__halo" cx="500" cy="430" r="17" />
+          <circle class="globe__city" cx="500" cy="430" r="9" />
+          <text x="500" y="474" text-anchor="middle">{CONTACT.city}</text>
+        </svg>
+        <div class="globe__live" aria-hidden="true">
+          <canvas class="globe__canvas"></canvas>
+          <span class="globe__label" data-globe-label>{CONTACT.city}</span>
+        </div>
+      </div>
       {threads.slice(0, CLIENT_PROJECTS.length).map((t, i) => (
-        <svg class:list={['thread', `thread--${t.side}`, `tone-${i + 1}`]} viewBox="0 0 100 860" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d={t.d} /></svg>
+        <svg class:list={['thread', `thread--${t.side}`, `tone-${i + 1}`]} viewBox="0 0 100 860" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d={t.d} data-thread /></svg>
       ))}
 
       <ul class="board__cards">
@@ -61,11 +80,30 @@ const threads = [
 <style>
   .clients { overflow: clip; }
   .board__cards { list-style: none; }
-  .board__map path { stroke: var(--border-strong); stroke-width: 7; stroke-linecap: round; }
-  .board__halo { fill: var(--surface); stroke: var(--violet); stroke-width: 2; }
-  .board__lome { fill: var(--violet); }
-  :global([data-theme='dark']) .board__halo { stroke: #c99bd3; }
-  .board__map text { fill: var(--text); stroke: var(--bg); stroke-width: 6; paint-order: stroke; font-family: var(--font-mono); font-size: 17px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  /* Globe : dessin fixe en SVG, remplacé par le globe animé (COBE) quand il est disponible */
+  .globe {
+    --globe-lit: #ffffff; --globe-mid: #ebe8f1; --globe-shade: #a5a0b4; --globe-land: #2a2833; --globe-line: rgb(11 10 15 / 0.16);
+    --globe-city: var(--violet); --globe-halo: var(--violet); --globe-text: #0b0a0f; position: relative;
+  }
+  :global([data-theme='dark']) .globe {
+    --globe-lit: #3a3747; --globe-mid: #211f2a; --globe-shade: #0d0c12; --globe-land: #d9d5e3; --globe-line: rgb(251 249 253 / 0.16);
+    --globe-city: #c99bd3; --globe-halo: #c99bd3; --globe-text: #fbf9fd;
+  }
+  .globe::before { content: ''; position: absolute; inset: 1.6% 1.6% auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 50px 70px -30px rgb(11 10 15 / 0.45); }
+  .globe__still, .globe__canvas { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .globe__live, .globe:global(.is-live) .globe__still { display: none; }
+  .globe:global(.is-live) .globe__live { position: relative; display: block; aspect-ratio: 1; }
+  .globe__canvas { height: 100%; clip-path: circle(48.4%); cursor: grab; touch-action: pan-y; }
+  .globe__canvas:active { cursor: grabbing; }
+  .globe__label { position: absolute; z-index: 1; top: 50%; left: 50%; margin-top: 1rem; color: var(--globe-text); font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; text-shadow: 0 0 3px var(--globe-lit), 0 0 3px var(--globe-lit), 0 0 6px var(--globe-lit); text-transform: uppercase; pointer-events: none; }
+  .globe__lit { stop-color: var(--globe-lit); }
+  .globe__mid { stop-color: var(--globe-mid); }
+  .globe__shade { stop-color: var(--globe-shade); }
+  .globe__grid { stroke: var(--globe-line); stroke-width: 1; }
+  .globe__land { stroke: var(--globe-land); stroke-width: 9; stroke-linecap: round; }
+  .globe__halo { fill: var(--globe-lit); stroke: var(--globe-halo); stroke-width: 2; }
+  .globe__city { fill: var(--globe-city); }
+  .globe text { fill: var(--globe-text); stroke: var(--globe-lit); stroke-width: 8; paint-order: stroke; font-family: var(--font-mono); font-size: 20px; font-weight: 600; text-transform: uppercase; }
 
   /* Une couleur par client, pour le fil et l'épingle */
   .tone-1 { --tone: #2563eb; }
@@ -73,7 +111,7 @@ const threads = [
   .tone-3 { --tone: #dc2626; }
   .tone-4 { --tone: #15803d; }
   .thread { display: none; }
-  .thread path { stroke: var(--tone); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .thread path { stroke: var(--tone); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
   .snap article { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
   .snap :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--radius-sm); }
@@ -90,8 +128,8 @@ const threads = [
 
   /* ── Mobile et tablette : carte, puis carrousel natif ── */
   @media (max-width: 1099px) {
-    .board__map { width: 100%; max-width: 620px; margin: 0 auto calc(-0.2 * min(100vw, 620px)); }
-    .board__map text { font-size: 34px; }
+    .globe { width: 100%; max-width: 480px; margin: 0 auto var(--space-6); text-align: center; }
+    .globe text { font-size: 30px; }
     .board__cards {
       display: flex; gap: var(--space-4); margin-inline: calc(-1 * var(--gutter)); padding: var(--space-4) var(--gutter) var(--space-7);
       overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain;
@@ -102,11 +140,12 @@ const threads = [
   /* ── Desktop : cartes épinglées autour de Lomé ── */
   @media (min-width: 1100px) {
     .board { position: relative; height: 900px; container-type: inline-size; }
-    .board__map { position: absolute; top: 0; left: calc(50% - 500px); width: 1000px; max-width: none; height: 860px; }
-    .thread { position: absolute; z-index: 2; top: 0; display: block; width: calc(50% - 276px); max-width: none; height: 860px; pointer-events: none; }
+    /* Le globe tient entre les deux colonnes de cartes ; Lomé reste à l'arrivée des fils (50 %, 530px) */
+    .globe { --d: min(620px, 100cqi - 612px); position: absolute; z-index: 1; top: calc(530px - 0.5484 * var(--d)); left: calc(50% - 0.5 * var(--d)); width: var(--d); }
+    .thread { position: absolute; z-index: 2; top: 0; display: block; width: calc(50% - 276px); max-width: none; height: 860px; overflow: visible; pointer-events: none; }
     .thread--left { left: 276px; }
     .thread--right { right: 276px; }
-    .snap { position: absolute; width: 300px; }
+    .snap { position: absolute; z-index: 3; width: 300px; }
     .snap:nth-child(odd) { left: 0; --dx: calc(50cqi - 150px); }
     .snap:nth-child(even) { right: 0; --dx: calc(150px - 50cqi); }
     .snap:nth-child(odd) .snap__pin { left: auto; right: 16px; }
