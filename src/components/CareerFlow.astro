@@ -4,13 +4,14 @@ import LogoMark from './LogoMark.astro';
 import portrait from '../assets/portrait-face.png';
 import dtc from '../assets/entreprises/DTC.png';
 import emge from '../assets/entreprises/emge-embleme.png';
+import innove from '../assets/entreprises/innove-corp.png';
 import { EXPERIENCE, SITE } from '../data/site';
 
 /**
  * Schéma du parcours. Une seule structure HTML, trois présentations :
  * liste ordinaire (base, sans JavaScript ou sans animation), onglets (mobile), scène épinglée (desktop).
  */
-const logos = { dtc, emge };
+const logos = { dtc, emge, innove };
 const pad = (n: number) => String(n).padStart(2, '0');
 // Hauteur du centre de chaque carte, sur 400 (voir grid-template-rows de .step__facts)
 const curves = [35.6, 120.9, 206.2, 325.3];
@@ -92,7 +93,7 @@ const curves = [35.6, 120.9, 206.2, 325.3];
 
   /* ── Mobile et tablette : onglets ── */
   @media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
-    :global(.js) .flow__tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); max-width: 640px; margin: 0 auto var(--space-6); }
+    :global(.js) .flow__tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--space-2); max-width: 640px; margin: 0 auto var(--space-6); }
     .flow__tabs button {
       display: grid; justify-items: center; align-content: start; gap: var(--space-2); min-width: 0; padding: 0.625rem 0.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
       color: var(--text-2); font-size: var(--fs-xs); font-weight: 600; line-height: 1.25; cursor: pointer; transition: background-color var(--dur-pill) var(--ease), color var(--dur-pill) var(--ease);

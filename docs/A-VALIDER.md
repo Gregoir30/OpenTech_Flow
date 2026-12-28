@@ -7,7 +7,8 @@ Les informations ci-dessous sont incertaines ou ont été rédigées pendant la 
 | Élément | Situation actuelle | Action attendue |
 | --- | --- | --- |
 | Activité indépendante « depuis 2021 » | Reprise de l'ancien site | Confirmer l'année |
-| Licence en sciences informatiques, option sécurité informatique | Obtenue en 2026 (confirmé par Grégoir) ; année de début 2023 déduite de l'attestation de 2e année (septembre 2024) | Confirmer l'année de début |
+| Licence en sciences informatiques, option sécurité informatique | Intitulé des attestations, conservé ; le CV de décembre 2026 écrit « licence professionnelle en sécurité informatique » | Confirmer l'intitulé exact du diplôme |
+| INNOVE CORP | Présenté à la fois comme employeur (parcours) et comme client (réalisations, clients) | Confirmer cette double présentation |
 | Portrait (`src/assets/portrait-hero.png` et `portrait-face.png`) | Photo de face fournie par Grégoir, détourée et passée en noir et blanc ; 1080 px de haut | Facultatif : fournir l'original en 1600 px de haut ou plus |
 | Images de trois réalisations (gestionnaire de projets, analyse Wireshark, serveur Linux) | Images d'illustration, signalées comme telles sur les études de cas | Fournir de vraies captures |
 | Capture de la plateforme de vidéo à la demande | Le logo Netflix y est visible | Fournir une capture sans marque tierce |

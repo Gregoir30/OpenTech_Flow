@@ -207,10 +207,11 @@ export interface Experience {
   /** Nom court, pour les onglets et le texte alternatif du logo */
   short: string;
   /** Logo fourni par l'organisation ; à défaut, le symbole d'OpenTech Flow */
-  logo?: 'dtc' | 'emge';
+  logo?: 'dtc' | 'emge' | 'innove';
   text: string;
 }
 
+/** Établi d'après le CV de décembre 2026. */
 export const EXPERIENCE: Experience[] = [
   {
     period: '2021 à aujourd’hui',
@@ -221,13 +222,22 @@ export const EXPERIENCE: Experience[] = [
     text: "Sites et applications pour des organisations de Lomé (INNOVE CORP, ETTIAM, Business Connect, TopClean), applications Flutter, sécurisation de serveurs et maintenance informatique.",
   },
   {
+    period: 'Mai 2026 à aujourd’hui',
+    start: '2026-05',
+    title: 'Ingénieur des travaux informatiques',
+    org: 'INNOVE CORP, Lomé',
+    short: 'INNOVE CORP',
+    logo: 'innove',
+    text: "Administration des bases MySQL et PostgreSQL ; maintenance, supervision et sécurisation du réseau et des postes de travail ; refonte du site innove-corp.com avec Laravel et Livewire.",
+  },
+  {
     period: 'Septembre 2022 à avril 2026',
     start: '2022-09',
-    title: "Enseignant d'informatique",
+    title: 'Formateur en informatique',
     org: 'Complexe scolaire bilingue E.M.G.E, Vakpossito (Lomé)',
     short: 'E.M.G.E',
     logo: 'emge',
-    text: "Enseignement de l'informatique aux élèves du primaire et du collège.",
+    text: "Initiation des élèves du primaire et du collège à l'ordinateur, à la bureautique et à internet ; cours pratiques adaptés à chaque niveau et sensibilisation aux bons usages du numérique.",
   },
   {
     period: 'Mai à septembre 2025',
@@ -236,12 +246,21 @@ export const EXPERIENCE: Experience[] = [
     org: 'Darollo Technologies Corporation (DTC), Lomé',
     short: 'DTC',
     logo: 'dtc',
-    text: "Développement d'une application web au département informatique, de la conception des interfaces à l'intégration des principales fonctionnalités et aux tests techniques.",
+    text: "Développement et maintenance d'applications web avec .NET (C#), Blazor et PostgreSQL, de la conception des interfaces aux tests ; travail en méthode agile et gestion de versions avec Git.",
+  },
+  {
+    period: 'Septembre à novembre 2023',
+    start: '2023-09',
+    title: 'Stagiaire en développement web et maintenance informatique',
+    org: 'INNOVE CORP, Lomé',
+    short: 'INNOVE CORP (stage)',
+    logo: 'innove',
+    text: 'Développement de fonctionnalités web, côté interface et côté serveur ; installation, configuration et dépannage des postes de travail et du réseau local.',
   },
 ];
 
 /**
- * Établi d'après les attestations (voir docs/A-VALIDER.md).
+ * Établi d'après les attestations et le CV de décembre 2026 (voir docs/A-VALIDER.md).
  * `kind` distingue diplôme, formation certifiante, certificat et formation pratique.
  */
 export const EDUCATION = [
@@ -250,7 +269,7 @@ export const EDUCATION = [
     period: '2023 à 2026',
     title: 'Licence en sciences informatiques, option sécurité informatique',
     org: 'Lucas University College, Lomé',
-    text: 'Diplôme obtenu en 2026.',
+    text: "Diplôme obtenu en 2026 ; mémoire consacré à Nufiala, une plateforme d'apprentissage en ligne.",
   },
   {
     kind: 'Formation certifiante',
@@ -267,10 +286,16 @@ export const EDUCATION = [
   },
   {
     kind: 'Formation pratique',
-    period: '2022',
+    period: '2021 à 2022',
     title: 'Maintenance et réseau informatique',
     org: 'IFAID, Lomé',
     text: 'Formation de neuf mois, validée avec la mention Très bien.',
+  },
+  {
+    kind: 'Diplôme',
+    period: '2022',
+    title: 'Baccalauréat, série D',
+    org: 'Lycée Kouvahey Djidjolé, Lomé',
   },
 ];
 

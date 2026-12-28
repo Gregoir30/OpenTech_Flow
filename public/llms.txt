@@ -1,6 +1,6 @@
 # OpenTech Flow · Grégoir SABA
 
-> OpenTech Flow est l'activité de Grégoir SABA, développeur web et mobile basé à Lomé (Togo), en formation de sécurité informatique. Conception de sites web professionnels, d'applications métier et mobiles, audits de sécurité applicative, réseaux et administration de serveurs.
+> OpenTech Flow est l'activité de Grégoir SABA, développeur web et mobile basé à Lomé (Togo), diplômé en sécurité informatique (licence, 2026). Conception de sites web professionnels, d'applications métier et mobiles, audits de sécurité applicative, réseaux et administration de serveurs.
 
 ## Services (prix de départ indicatifs)
 - Développement web et applications métier : à partir de 150 000 FCFA
