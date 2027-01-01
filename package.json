@@ -17,7 +17,7 @@
   "dependencies": {
     "@fontsource-variable/inter-tight": "^6.0.1",
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
-    "astro": "^7.3.8",
+    "astro": "^7.5.4",
     "cobe": "^2.2.1",
     "lucide-static": "^1.87.0"
   },
